@@ -4,6 +4,6 @@ export const CONFIG = Object.freeze({
   endpoint: null,
   // pedidos: servicio que cuenta «Súmate al pedido» (Worker de Cloudflare, ver docs/cloudflare.md).
   // Si es null se usa `endpoint` (la API PHP, que también lo atiende).
-  pedidos: 'https://municipios-pedidos.municipios-colombia.workers.dev',
+  pedidos: 'https://municipios-pedidos.soyangelromero.workers.dev',
   version: '0.1.0',
 });

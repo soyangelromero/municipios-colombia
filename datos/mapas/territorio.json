@@ -1,0 +1,7863 @@
+{
+ "generado": "2026-10-20T15:30:43+00:00",
+ "notas": {
+  "sin_geometria": []
+ },
+ "sin_cruce": {},
+ "observaciones": [
+  {
+   "divipola": "05001",
+   "indicador": "superficie_km2",
+   "valor": 374.74,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05002",
+   "indicador": "superficie_km2",
+   "valor": 506.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05004",
+   "indicador": "superficie_km2",
+   "valor": 296.97,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05021",
+   "indicador": "superficie_km2",
+   "valor": 128.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05030",
+   "indicador": "superficie_km2",
+   "valor": 84.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05031",
+   "indicador": "superficie_km2",
+   "valor": 1208.35,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05034",
+   "indicador": "superficie_km2",
+   "valor": 402.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05036",
+   "indicador": "superficie_km2",
+   "valor": 81.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05038",
+   "indicador": "superficie_km2",
+   "valor": 338.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05040",
+   "indicador": "superficie_km2",
+   "valor": 1412.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05042",
+   "indicador": "superficie_km2",
+   "valor": 525.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05044",
+   "indicador": "superficie_km2",
+   "valor": 255.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05045",
+   "indicador": "superficie_km2",
+   "valor": 535.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05051",
+   "indicador": "superficie_km2",
+   "valor": 754.28,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05055",
+   "indicador": "superficie_km2",
+   "valor": 245.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05059",
+   "indicador": "superficie_km2",
+   "valor": 110.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05079",
+   "indicador": "superficie_km2",
+   "valor": 205.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05086",
+   "indicador": "superficie_km2",
+   "valor": 295.86,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05088",
+   "indicador": "superficie_km2",
+   "valor": 147.7,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05091",
+   "indicador": "superficie_km2",
+   "valor": 180.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05093",
+   "indicador": "superficie_km2",
+   "valor": 262.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05101",
+   "indicador": "superficie_km2",
+   "valor": 263.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05107",
+   "indicador": "superficie_km2",
+   "valor": 376.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05113",
+   "indicador": "superficie_km2",
+   "valor": 355.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05120",
+   "indicador": "superficie_km2",
+   "valor": 1872.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05125",
+   "indicador": "superficie_km2",
+   "valor": 200.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05129",
+   "indicador": "superficie_km2",
+   "valor": 132.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05134",
+   "indicador": "superficie_km2",
+   "valor": 232.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05138",
+   "indicador": "superficie_km2",
+   "valor": 364.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05142",
+   "indicador": "superficie_km2",
+   "valor": 262.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05145",
+   "indicador": "superficie_km2",
+   "valor": 92.06,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05147",
+   "indicador": "superficie_km2",
+   "valor": 387.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05148",
+   "indicador": "superficie_km2",
+   "valor": 409.13,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05150",
+   "indicador": "superficie_km2",
+   "valor": 149.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05154",
+   "indicador": "superficie_km2",
+   "valor": 1428.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05172",
+   "indicador": "superficie_km2",
+   "valor": 721.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05190",
+   "indicador": "superficie_km2",
+   "valor": 46.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05197",
+   "indicador": "superficie_km2",
+   "valor": 257.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05206",
+   "indicador": "superficie_km2",
+   "valor": 201.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05209",
+   "indicador": "superficie_km2",
+   "valor": 247.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05212",
+   "indicador": "superficie_km2",
+   "valor": 67.84,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05234",
+   "indicador": "superficie_km2",
+   "valor": 1957.7,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05237",
+   "indicador": "superficie_km2",
+   "valor": 198.05,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05240",
+   "indicador": "superficie_km2",
+   "valor": 237.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05250",
+   "indicador": "superficie_km2",
+   "valor": 1558.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05264",
+   "indicador": "superficie_km2",
+   "valor": 214.23,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05266",
+   "indicador": "superficie_km2",
+   "valor": 79.51,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05282",
+   "indicador": "superficie_km2",
+   "valor": 254.07,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05284",
+   "indicador": "superficie_km2",
+   "valor": 1384.44,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05306",
+   "indicador": "superficie_km2",
+   "valor": 93.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05308",
+   "indicador": "superficie_km2",
+   "valor": 82.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05310",
+   "indicador": "superficie_km2",
+   "valor": 332.03,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05313",
+   "indicador": "superficie_km2",
+   "valor": 190.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05315",
+   "indicador": "superficie_km2",
+   "valor": 118.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05318",
+   "indicador": "superficie_km2",
+   "valor": 151.79,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05321",
+   "indicador": "superficie_km2",
+   "valor": 83.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05347",
+   "indicador": "superficie_km2",
+   "valor": 114.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05353",
+   "indicador": "superficie_km2",
+   "valor": 54.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05360",
+   "indicador": "superficie_km2",
+   "valor": 19.64,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05361",
+   "indicador": "superficie_km2",
+   "valor": 2840.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05364",
+   "indicador": "superficie_km2",
+   "valor": 201.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05368",
+   "indicador": "superficie_km2",
+   "valor": 204.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05376",
+   "indicador": "superficie_km2",
+   "valor": 132.67,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05380",
+   "indicador": "superficie_km2",
+   "valor": 36.79,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05390",
+   "indicador": "superficie_km2",
+   "valor": 54.28,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05400",
+   "indicador": "superficie_km2",
+   "valor": 167.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05411",
+   "indicador": "superficie_km2",
+   "valor": 216.39,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05425",
+   "indicador": "superficie_km2",
+   "valor": 455.27,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05440",
+   "indicador": "superficie_km2",
+   "valor": 112.24,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05467",
+   "indicador": "superficie_km2",
+   "valor": 76.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05475",
+   "indicador": "superficie_km2",
+   "valor": 1266.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05480",
+   "indicador": "superficie_km2",
+   "valor": 1075.02,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05483",
+   "indicador": "superficie_km2",
+   "valor": 316.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05490",
+   "indicador": "superficie_km2",
+   "valor": 1255.87,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05495",
+   "indicador": "superficie_km2",
+   "valor": 936.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05501",
+   "indicador": "superficie_km2",
+   "valor": 86.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05541",
+   "indicador": "superficie_km2",
+   "valor": 118.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05543",
+   "indicador": "superficie_km2",
+   "valor": 434.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05576",
+   "indicador": "superficie_km2",
+   "valor": 75.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05579",
+   "indicador": "superficie_km2",
+   "valor": 1218.94,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05585",
+   "indicador": "superficie_km2",
+   "valor": 579.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05591",
+   "indicador": "superficie_km2",
+   "valor": 369.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05604",
+   "indicador": "superficie_km2",
+   "valor": 1965.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05607",
+   "indicador": "superficie_km2",
+   "valor": 241.92,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05615",
+   "indicador": "superficie_km2",
+   "valor": 195.87,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05628",
+   "indicador": "superficie_km2",
+   "valor": 265.73,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05631",
+   "indicador": "superficie_km2",
+   "valor": 15.66,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05642",
+   "indicador": "superficie_km2",
+   "valor": 288.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05647",
+   "indicador": "superficie_km2",
+   "valor": 206.82,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05649",
+   "indicador": "superficie_km2",
+   "valor": 716.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05652",
+   "indicador": "superficie_km2",
+   "valor": 354.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05656",
+   "indicador": "superficie_km2",
+   "valor": 152.14,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05658",
+   "indicador": "superficie_km2",
+   "valor": 126.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05659",
+   "indicador": "superficie_km2",
+   "valor": 252.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05660",
+   "indicador": "superficie_km2",
+   "valor": 518.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05664",
+   "indicador": "superficie_km2",
+   "valor": 235.25,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05665",
+   "indicador": "superficie_km2",
+   "valor": 602.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05667",
+   "indicador": "superficie_km2",
+   "valor": 363.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05670",
+   "indicador": "superficie_km2",
+   "valor": 424.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05674",
+   "indicador": "superficie_km2",
+   "valor": 230.39,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05679",
+   "indicador": "superficie_km2",
+   "valor": 196.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05686",
+   "indicador": "superficie_km2",
+   "valor": 864.46,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05690",
+   "indicador": "superficie_km2",
+   "valor": 265.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05697",
+   "indicador": "superficie_km2",
+   "valor": 83.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05736",
+   "indicador": "superficie_km2",
+   "valor": 1132.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05756",
+   "indicador": "superficie_km2",
+   "valor": 1345.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05761",
+   "indicador": "superficie_km2",
+   "valor": 219.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05789",
+   "indicador": "superficie_km2",
+   "valor": 252.19,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05790",
+   "indicador": "superficie_km2",
+   "valor": 1148.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05792",
+   "indicador": "superficie_km2",
+   "valor": 120.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05809",
+   "indicador": "superficie_km2",
+   "valor": 140.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05819",
+   "indicador": "superficie_km2",
+   "valor": 134.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05837",
+   "indicador": "superficie_km2",
+   "valor": 2923.24,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05842",
+   "indicador": "superficie_km2",
+   "valor": 265.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05847",
+   "indicador": "superficie_km2",
+   "valor": 2563.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05854",
+   "indicador": "superficie_km2",
+   "valor": 567.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05856",
+   "indicador": "superficie_km2",
+   "valor": 126.15,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05858",
+   "indicador": "superficie_km2",
+   "valor": 540.3,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05861",
+   "indicador": "superficie_km2",
+   "valor": 143.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05873",
+   "indicador": "superficie_km2",
+   "valor": 1662.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05885",
+   "indicador": "superficie_km2",
+   "valor": 440.55,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05887",
+   "indicador": "superficie_km2",
+   "valor": 712.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05890",
+   "indicador": "superficie_km2",
+   "valor": 943.34,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05893",
+   "indicador": "superficie_km2",
+   "valor": 1892.71,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "05895",
+   "indicador": "superficie_km2",
+   "valor": 1166.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08001",
+   "indicador": "superficie_km2",
+   "valor": 154.13,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08078",
+   "indicador": "superficie_km2",
+   "valor": 121.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08137",
+   "indicador": "superficie_km2",
+   "valor": 99.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08141",
+   "indicador": "superficie_km2",
+   "valor": 135.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08296",
+   "indicador": "superficie_km2",
+   "valor": 97.48,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08372",
+   "indicador": "superficie_km2",
+   "valor": 167.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08421",
+   "indicador": "superficie_km2",
+   "valor": 223.6,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08433",
+   "indicador": "superficie_km2",
+   "valor": 97.87,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08436",
+   "indicador": "superficie_km2",
+   "valor": 214.11,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08520",
+   "indicador": "superficie_km2",
+   "valor": 92.26,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08549",
+   "indicador": "superficie_km2",
+   "valor": 262.68,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08558",
+   "indicador": "superficie_km2",
+   "valor": 73.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08560",
+   "indicador": "superficie_km2",
+   "valor": 206.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08573",
+   "indicador": "superficie_km2",
+   "valor": 69.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08606",
+   "indicador": "superficie_km2",
+   "valor": 361.18,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08634",
+   "indicador": "superficie_km2",
+   "valor": 43.07,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08638",
+   "indicador": "superficie_km2",
+   "valor": 395.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08675",
+   "indicador": "superficie_km2",
+   "valor": 57.29,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08685",
+   "indicador": "superficie_km2",
+   "valor": 64.96,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08758",
+   "indicador": "superficie_km2",
+   "valor": 59.31,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08770",
+   "indicador": "superficie_km2",
+   "valor": 42.46,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08832",
+   "indicador": "superficie_km2",
+   "valor": 182.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "08849",
+   "indicador": "superficie_km2",
+   "valor": 101.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "11001",
+   "indicador": "superficie_km2",
+   "valor": 1620.54,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13001",
+   "indicador": "superficie_km2",
+   "valor": 597.12,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13006",
+   "indicador": "superficie_km2",
+   "valor": 950.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13030",
+   "indicador": "superficie_km2",
+   "valor": 303.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13042",
+   "indicador": "superficie_km2",
+   "valor": 461.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13052",
+   "indicador": "superficie_km2",
+   "valor": 587.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13062",
+   "indicador": "superficie_km2",
+   "valor": 163.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13074",
+   "indicador": "superficie_km2",
+   "valor": 430.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13140",
+   "indicador": "superficie_km2",
+   "valor": 255.26,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13160",
+   "indicador": "superficie_km2",
+   "valor": 880.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13188",
+   "indicador": "superficie_km2",
+   "valor": 133.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13212",
+   "indicador": "superficie_km2",
+   "valor": 596.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13222",
+   "indicador": "superficie_km2",
+   "valor": 85.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13244",
+   "indicador": "superficie_km2",
+   "valor": 945.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13248",
+   "indicador": "superficie_km2",
+   "valor": 382.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13268",
+   "indicador": "superficie_km2",
+   "valor": 318.5,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13300",
+   "indicador": "superficie_km2",
+   "valor": 194.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13430",
+   "indicador": "superficie_km2",
+   "valor": 1129.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13433",
+   "indicador": "superficie_km2",
+   "valor": 432.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13440",
+   "indicador": "superficie_km2",
+   "valor": 293.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13442",
+   "indicador": "superficie_km2",
+   "valor": 561.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13458",
+   "indicador": "superficie_km2",
+   "valor": 2090.72,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13468",
+   "indicador": "superficie_km2",
+   "valor": 651.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13473",
+   "indicador": "superficie_km2",
+   "valor": 1345.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13490",
+   "indicador": "superficie_km2",
+   "valor": 415.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13549",
+   "indicador": "superficie_km2",
+   "valor": 774.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13580",
+   "indicador": "superficie_km2",
+   "valor": 183.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13600",
+   "indicador": "superficie_km2",
+   "valor": 844.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13620",
+   "indicador": "superficie_km2",
+   "valor": 42.26,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13647",
+   "indicador": "superficie_km2",
+   "valor": 211.58,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13650",
+   "indicador": "superficie_km2",
+   "valor": 317.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13654",
+   "indicador": "superficie_km2",
+   "valor": 442.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13655",
+   "indicador": "superficie_km2",
+   "valor": 569.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13657",
+   "indicador": "superficie_km2",
+   "valor": 630.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13667",
+   "indicador": "superficie_km2",
+   "valor": 449.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13670",
+   "indicador": "superficie_km2",
+   "valor": 2018.57,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13673",
+   "indicador": "superficie_km2",
+   "valor": 164.58,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13683",
+   "indicador": "superficie_km2",
+   "valor": 154.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13688",
+   "indicador": "superficie_km2",
+   "valor": 2380.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13744",
+   "indicador": "superficie_km2",
+   "valor": 1352.86,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13760",
+   "indicador": "superficie_km2",
+   "valor": 92.53,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13780",
+   "indicador": "superficie_km2",
+   "valor": 249.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13810",
+   "indicador": "superficie_km2",
+   "valor": 762.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13836",
+   "indicador": "superficie_km2",
+   "valor": 202.49,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13838",
+   "indicador": "superficie_km2",
+   "valor": 191.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13873",
+   "indicador": "superficie_km2",
+   "valor": 133.03,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "13894",
+   "indicador": "superficie_km2",
+   "valor": 308.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15001",
+   "indicador": "superficie_km2",
+   "valor": 119.48,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15022",
+   "indicador": "superficie_km2",
+   "valor": 57.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15047",
+   "indicador": "superficie_km2",
+   "valor": 940.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15051",
+   "indicador": "superficie_km2",
+   "valor": 137.67,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15087",
+   "indicador": "superficie_km2",
+   "valor": 162.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15090",
+   "indicador": "superficie_km2",
+   "valor": 57.9,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15092",
+   "indicador": "superficie_km2",
+   "valor": 101.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15097",
+   "indicador": "superficie_km2",
+   "valor": 144.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15104",
+   "indicador": "superficie_km2",
+   "valor": 47.94,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15106",
+   "indicador": "superficie_km2",
+   "valor": 64.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15109",
+   "indicador": "superficie_km2",
+   "valor": 110.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15114",
+   "indicador": "superficie_km2",
+   "valor": 25.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15131",
+   "indicador": "superficie_km2",
+   "valor": 78.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15135",
+   "indicador": "superficie_km2",
+   "valor": 298.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15162",
+   "indicador": "superficie_km2",
+   "valor": 63.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15172",
+   "indicador": "superficie_km2",
+   "valor": 136.14,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15176",
+   "indicador": "superficie_km2",
+   "valor": 164.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15180",
+   "indicador": "superficie_km2",
+   "valor": 657.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15183",
+   "indicador": "superficie_km2",
+   "valor": 675.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15185",
+   "indicador": "superficie_km2",
+   "valor": 158.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15187",
+   "indicador": "superficie_km2",
+   "valor": 49.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15189",
+   "indicador": "superficie_km2",
+   "valor": 53.9,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15204",
+   "indicador": "superficie_km2",
+   "valor": 138.04,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15212",
+   "indicador": "superficie_km2",
+   "valor": 149.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15215",
+   "indicador": "superficie_km2",
+   "valor": 60.73,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15218",
+   "indicador": "superficie_km2",
+   "valor": 102.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15223",
+   "indicador": "superficie_km2",
+   "valor": 1153.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15224",
+   "indicador": "superficie_km2",
+   "valor": 42.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15226",
+   "indicador": "superficie_km2",
+   "valor": 44.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15232",
+   "indicador": "superficie_km2",
+   "valor": 116.32,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15236",
+   "indicador": "superficie_km2",
+   "valor": 108.49,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15238",
+   "indicador": "superficie_km2",
+   "valor": 233.58,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15244",
+   "indicador": "superficie_km2",
+   "valor": 237.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15248",
+   "indicador": "superficie_km2",
+   "valor": 69.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15272",
+   "indicador": "superficie_km2",
+   "valor": 109.13,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15276",
+   "indicador": "superficie_km2",
+   "valor": 87.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15293",
+   "indicador": "superficie_km2",
+   "valor": 88.03,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15296",
+   "indicador": "superficie_km2",
+   "valor": 123.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15299",
+   "indicador": "superficie_km2",
+   "valor": 193.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15317",
+   "indicador": "superficie_km2",
+   "valor": 57.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15322",
+   "indicador": "superficie_km2",
+   "valor": 36.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15325",
+   "indicador": "superficie_km2",
+   "valor": 99.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15332",
+   "indicador": "superficie_km2",
+   "valor": 949.9,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15362",
+   "indicador": "superficie_km2",
+   "valor": 34.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15367",
+   "indicador": "superficie_km2",
+   "valor": 58.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15368",
+   "indicador": "superficie_km2",
+   "valor": 131.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15377",
+   "indicador": "superficie_km2",
+   "valor": 579.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15380",
+   "indicador": "superficie_km2",
+   "valor": 56.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15401",
+   "indicador": "superficie_km2",
+   "valor": 27.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15403",
+   "indicador": "superficie_km2",
+   "valor": 161.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15407",
+   "indicador": "superficie_km2",
+   "valor": 126.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15425",
+   "indicador": "superficie_km2",
+   "valor": 199.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15442",
+   "indicador": "superficie_km2",
+   "valor": 160.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15455",
+   "indicador": "superficie_km2",
+   "valor": 258.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15464",
+   "indicador": "superficie_km2",
+   "valor": 360.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15466",
+   "indicador": "superficie_km2",
+   "valor": 68.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15469",
+   "indicador": "superficie_km2",
+   "valor": 217.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15476",
+   "indicador": "superficie_km2",
+   "valor": 59.94,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15480",
+   "indicador": "superficie_km2",
+   "valor": 137.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15491",
+   "indicador": "superficie_km2",
+   "valor": 55.39,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15494",
+   "indicador": "superficie_km2",
+   "valor": 51.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15500",
+   "indicador": "superficie_km2",
+   "valor": 60.2,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15507",
+   "indicador": "superficie_km2",
+   "valor": 474.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15511",
+   "indicador": "superficie_km2",
+   "valor": 66.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15514",
+   "indicador": "superficie_km2",
+   "valor": 338.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15516",
+   "indicador": "superficie_km2",
+   "valor": 304.54,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15518",
+   "indicador": "superficie_km2",
+   "valor": 313.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15522",
+   "indicador": "superficie_km2",
+   "valor": 39.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15531",
+   "indicador": "superficie_km2",
+   "valor": 252.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15533",
+   "indicador": "superficie_km2",
+   "valor": 442.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15537",
+   "indicador": "superficie_km2",
+   "valor": 122.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15542",
+   "indicador": "superficie_km2",
+   "valor": 262.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15550",
+   "indicador": "superficie_km2",
+   "valor": 463.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15572",
+   "indicador": "superficie_km2",
+   "valor": 1512.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15580",
+   "indicador": "superficie_km2",
+   "valor": 167.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15599",
+   "indicador": "superficie_km2",
+   "valor": 125.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15600",
+   "indicador": "superficie_km2",
+   "valor": 220.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15621",
+   "indicador": "superficie_km2",
+   "valor": 205.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15632",
+   "indicador": "superficie_km2",
+   "valor": 248.29,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15638",
+   "indicador": "superficie_km2",
+   "valor": 63.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15646",
+   "indicador": "superficie_km2",
+   "valor": 167.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15660",
+   "indicador": "superficie_km2",
+   "valor": 109.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15664",
+   "indicador": "superficie_km2",
+   "valor": 74.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15667",
+   "indicador": "superficie_km2",
+   "valor": 468.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15673",
+   "indicador": "superficie_km2",
+   "valor": 123.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15676",
+   "indicador": "superficie_km2",
+   "valor": 93.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15681",
+   "indicador": "superficie_km2",
+   "valor": 195.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15686",
+   "indicador": "superficie_km2",
+   "valor": 67.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15690",
+   "indicador": "superficie_km2",
+   "valor": 309.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15693",
+   "indicador": "superficie_km2",
+   "valor": 116.48,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15696",
+   "indicador": "superficie_km2",
+   "valor": 77.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15720",
+   "indicador": "superficie_km2",
+   "valor": 161.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15723",
+   "indicador": "superficie_km2",
+   "valor": 54.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15740",
+   "indicador": "superficie_km2",
+   "valor": 119.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15753",
+   "indicador": "superficie_km2",
+   "valor": 122.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15755",
+   "indicador": "superficie_km2",
+   "valor": 602.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15757",
+   "indicador": "superficie_km2",
+   "valor": 149.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15759",
+   "indicador": "superficie_km2",
+   "valor": 207.28,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15761",
+   "indicador": "superficie_km2",
+   "valor": 58.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15762",
+   "indicador": "superficie_km2",
+   "valor": 47.77,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15763",
+   "indicador": "superficie_km2",
+   "valor": 291.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15764",
+   "indicador": "superficie_km2",
+   "valor": 55.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15774",
+   "indicador": "superficie_km2",
+   "valor": 182.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15776",
+   "indicador": "superficie_km2",
+   "valor": 103.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15778",
+   "indicador": "superficie_km2",
+   "valor": 41.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15790",
+   "indicador": "superficie_km2",
+   "valor": 209.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15798",
+   "indicador": "superficie_km2",
+   "valor": 45.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15804",
+   "indicador": "superficie_km2",
+   "valor": 121.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15806",
+   "indicador": "superficie_km2",
+   "valor": 93.58,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15808",
+   "indicador": "superficie_km2",
+   "valor": 79.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15810",
+   "indicador": "superficie_km2",
+   "valor": 71.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15814",
+   "indicador": "superficie_km2",
+   "valor": 167.94,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15816",
+   "indicador": "superficie_km2",
+   "valor": 101.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15820",
+   "indicador": "superficie_km2",
+   "valor": 33.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15822",
+   "indicador": "superficie_km2",
+   "valor": 195.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15832",
+   "indicador": "superficie_km2",
+   "valor": 29.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15835",
+   "indicador": "superficie_km2",
+   "valor": 79.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15837",
+   "indicador": "superficie_km2",
+   "valor": 165.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15839",
+   "indicador": "superficie_km2",
+   "valor": 121.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15842",
+   "indicador": "superficie_km2",
+   "valor": 145.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15861",
+   "indicador": "superficie_km2",
+   "valor": 159.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15879",
+   "indicador": "superficie_km2",
+   "valor": 62.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "15897",
+   "indicador": "superficie_km2",
+   "valor": 251.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17001",
+   "indicador": "superficie_km2",
+   "valor": 440.86,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17013",
+   "indicador": "superficie_km2",
+   "valor": 475.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17042",
+   "indicador": "superficie_km2",
+   "valor": 209.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17050",
+   "indicador": "superficie_km2",
+   "valor": 149.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17088",
+   "indicador": "superficie_km2",
+   "valor": 113.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17174",
+   "indicador": "superficie_km2",
+   "valor": 109.35,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17272",
+   "indicador": "superficie_km2",
+   "valor": 192.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17380",
+   "indicador": "superficie_km2",
+   "valor": 548.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17388",
+   "indicador": "superficie_km2",
+   "valor": 88.58,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17433",
+   "indicador": "superficie_km2",
+   "valor": 197.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17442",
+   "indicador": "superficie_km2",
+   "valor": 36.85,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17444",
+   "indicador": "superficie_km2",
+   "valor": 90.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17446",
+   "indicador": "superficie_km2",
+   "valor": 376.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17486",
+   "indicador": "superficie_km2",
+   "valor": 369.22,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17495",
+   "indicador": "superficie_km2",
+   "valor": 227.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17513",
+   "indicador": "superficie_km2",
+   "valor": 257.19,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17524",
+   "indicador": "superficie_km2",
+   "valor": 112.22,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17541",
+   "indicador": "superficie_km2",
+   "valor": 498.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17614",
+   "indicador": "superficie_km2",
+   "valor": 384.11,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17616",
+   "indicador": "superficie_km2",
+   "valor": 89.88,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17653",
+   "indicador": "superficie_km2",
+   "valor": 387.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17662",
+   "indicador": "superficie_km2",
+   "valor": 757.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17665",
+   "indicador": "superficie_km2",
+   "valor": 60.94,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17777",
+   "indicador": "superficie_km2",
+   "valor": 121.42,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17867",
+   "indicador": "superficie_km2",
+   "valor": 558.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17873",
+   "indicador": "superficie_km2",
+   "valor": 454.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "17877",
+   "indicador": "superficie_km2",
+   "valor": 112.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18001",
+   "indicador": "superficie_km2",
+   "valor": 2546.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18029",
+   "indicador": "superficie_km2",
+   "valor": 412.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18094",
+   "indicador": "superficie_km2",
+   "valor": 1191.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18150",
+   "indicador": "superficie_km2",
+   "valor": 12771.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18205",
+   "indicador": "superficie_km2",
+   "valor": 399.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18247",
+   "indicador": "superficie_km2",
+   "valor": 1105.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18256",
+   "indicador": "superficie_km2",
+   "valor": 1234.14,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18410",
+   "indicador": "superficie_km2",
+   "valor": 1700.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18460",
+   "indicador": "superficie_km2",
+   "valor": 1220.11,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18479",
+   "indicador": "superficie_km2",
+   "valor": 462.39,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18592",
+   "indicador": "superficie_km2",
+   "valor": 4143.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18610",
+   "indicador": "superficie_km2",
+   "valor": 1310.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18753",
+   "indicador": "superficie_km2",
+   "valor": 20170.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18756",
+   "indicador": "superficie_km2",
+   "valor": 42233.53,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18785",
+   "indicador": "superficie_km2",
+   "valor": 476.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "18860",
+   "indicador": "superficie_km2",
+   "valor": 1329.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19001",
+   "indicador": "superficie_km2",
+   "valor": 480.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19022",
+   "indicador": "superficie_km2",
+   "valor": 236.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19050",
+   "indicador": "superficie_km2",
+   "valor": 776.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19075",
+   "indicador": "superficie_km2",
+   "valor": 413.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19100",
+   "indicador": "superficie_km2",
+   "valor": 798.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19110",
+   "indicador": "superficie_km2",
+   "valor": 435.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19130",
+   "indicador": "superficie_km2",
+   "valor": 552.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19137",
+   "indicador": "superficie_km2",
+   "valor": 354.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19142",
+   "indicador": "superficie_km2",
+   "valor": 264.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19212",
+   "indicador": "superficie_km2",
+   "valor": 325.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19256",
+   "indicador": "superficie_km2",
+   "valor": 2741.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19290",
+   "indicador": "superficie_km2",
+   "valor": 56.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19300",
+   "indicador": "superficie_km2",
+   "valor": 100.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19318",
+   "indicador": "superficie_km2",
+   "valor": 2570.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19355",
+   "indicador": "superficie_km2",
+   "valor": 866.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19364",
+   "indicador": "superficie_km2",
+   "valor": 234.49,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19392",
+   "indicador": "superficie_km2",
+   "valor": 208.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19397",
+   "indicador": "superficie_km2",
+   "valor": 516.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19418",
+   "indicador": "superficie_km2",
+   "valor": 3370.43,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19450",
+   "indicador": "superficie_km2",
+   "valor": 698.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19455",
+   "indicador": "superficie_km2",
+   "valor": 189.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19473",
+   "indicador": "superficie_km2",
+   "valor": 511.74,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19513",
+   "indicador": "superficie_km2",
+   "valor": 69.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19517",
+   "indicador": "superficie_km2",
+   "valor": 1793.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19532",
+   "indicador": "superficie_km2",
+   "valor": 755.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19533",
+   "indicador": "superficie_km2",
+   "valor": 1105.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19548",
+   "indicador": "superficie_km2",
+   "valor": 181.34,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19573",
+   "indicador": "superficie_km2",
+   "valor": 109.22,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19585",
+   "indicador": "superficie_km2",
+   "valor": 848.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19622",
+   "indicador": "superficie_km2",
+   "valor": 169.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19693",
+   "indicador": "superficie_km2",
+   "valor": 419.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19698",
+   "indicador": "superficie_km2",
+   "valor": 518.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19701",
+   "indicador": "superficie_km2",
+   "valor": 3620.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19743",
+   "indicador": "superficie_km2",
+   "valor": 681.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19760",
+   "indicador": "superficie_km2",
+   "valor": 516.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19780",
+   "indicador": "superficie_km2",
+   "valor": 392.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19785",
+   "indicador": "superficie_km2",
+   "valor": 135.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19807",
+   "indicador": "superficie_km2",
+   "valor": 201.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19809",
+   "indicador": "superficie_km2",
+   "valor": 2059.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19821",
+   "indicador": "superficie_km2",
+   "valor": 492.22,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19824",
+   "indicador": "superficie_km2",
+   "valor": 404.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "19845",
+   "indicador": "superficie_km2",
+   "valor": 81.61,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20001",
+   "indicador": "superficie_km2",
+   "valor": 4181.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20011",
+   "indicador": "superficie_km2",
+   "valor": 876.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20013",
+   "indicador": "superficie_km2",
+   "valor": 1749.94,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20032",
+   "indicador": "superficie_km2",
+   "valor": 637.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20045",
+   "indicador": "superficie_km2",
+   "valor": 1223.22,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20060",
+   "indicador": "superficie_km2",
+   "valor": 585.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20175",
+   "indicador": "superficie_km2",
+   "valor": 1374.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20178",
+   "indicador": "superficie_km2",
+   "valor": 1112.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20228",
+   "indicador": "superficie_km2",
+   "valor": 913.7,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20238",
+   "indicador": "superficie_km2",
+   "valor": 955.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20250",
+   "indicador": "superficie_km2",
+   "valor": 812.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20295",
+   "indicador": "superficie_km2",
+   "valor": 326.39,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20310",
+   "indicador": "superficie_km2",
+   "valor": 72.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20383",
+   "indicador": "superficie_km2",
+   "valor": 801.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20400",
+   "indicador": "superficie_km2",
+   "valor": 754.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20443",
+   "indicador": "superficie_km2",
+   "valor": 136.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20517",
+   "indicador": "superficie_km2",
+   "valor": 530.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20550",
+   "indicador": "superficie_km2",
+   "valor": 422.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20570",
+   "indicador": "superficie_km2",
+   "valor": 742.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20614",
+   "indicador": "superficie_km2",
+   "valor": 517.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20621",
+   "indicador": "superficie_km2",
+   "valor": 1071.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20710",
+   "indicador": "superficie_km2",
+   "valor": 549.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20750",
+   "indicador": "superficie_km2",
+   "valor": 644.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20770",
+   "indicador": "superficie_km2",
+   "valor": 991.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "20787",
+   "indicador": "superficie_km2",
+   "valor": 512.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23001",
+   "indicador": "superficie_km2",
+   "valor": 3136.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23068",
+   "indicador": "superficie_km2",
+   "valor": 1963.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23079",
+   "indicador": "superficie_km2",
+   "valor": 834.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23090",
+   "indicador": "superficie_km2",
+   "valor": 420.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23162",
+   "indicador": "superficie_km2",
+   "valor": 290.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23168",
+   "indicador": "superficie_km2",
+   "valor": 323.89,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23182",
+   "indicador": "superficie_km2",
+   "valor": 625.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23189",
+   "indicador": "superficie_km2",
+   "valor": 641.07,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23300",
+   "indicador": "superficie_km2",
+   "valor": 88.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23350",
+   "indicador": "superficie_km2",
+   "valor": 286.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23417",
+   "indicador": "superficie_km2",
+   "valor": 950.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23419",
+   "indicador": "superficie_km2",
+   "valor": 366.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23464",
+   "indicador": "superficie_km2",
+   "valor": 158.72,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23466",
+   "indicador": "superficie_km2",
+   "valor": 1550.76,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23500",
+   "indicador": "superficie_km2",
+   "valor": 203.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23555",
+   "indicador": "superficie_km2",
+   "valor": 1140.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23570",
+   "indicador": "superficie_km2",
+   "valor": 848.95,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23574",
+   "indicador": "superficie_km2",
+   "valor": 411.17,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23580",
+   "indicador": "superficie_km2",
+   "valor": 1647.27,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23586",
+   "indicador": "superficie_km2",
+   "valor": 117.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23660",
+   "indicador": "superficie_km2",
+   "valor": 964.46,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23670",
+   "indicador": "superficie_km2",
+   "valor": 206.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23672",
+   "indicador": "superficie_km2",
+   "valor": 207.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23675",
+   "indicador": "superficie_km2",
+   "valor": 315.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23678",
+   "indicador": "superficie_km2",
+   "valor": 446.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23682",
+   "indicador": "superficie_km2",
+   "valor": 525.5,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23686",
+   "indicador": "superficie_km2",
+   "valor": 445.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23807",
+   "indicador": "superficie_km2",
+   "valor": 4938.16,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23815",
+   "indicador": "superficie_km2",
+   "valor": 106.35,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "23855",
+   "indicador": "superficie_km2",
+   "valor": 919.48,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25001",
+   "indicador": "superficie_km2",
+   "valor": 85.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25019",
+   "indicador": "superficie_km2",
+   "valor": 50.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25035",
+   "indicador": "superficie_km2",
+   "valor": 123.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25040",
+   "indicador": "superficie_km2",
+   "valor": 120.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25053",
+   "indicador": "superficie_km2",
+   "valor": 142.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25086",
+   "indicador": "superficie_km2",
+   "valor": 176.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25095",
+   "indicador": "superficie_km2",
+   "valor": 60.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25099",
+   "indicador": "superficie_km2",
+   "valor": 102.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25120",
+   "indicador": "superficie_km2",
+   "valor": 421.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25123",
+   "indicador": "superficie_km2",
+   "valor": 53.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25126",
+   "indicador": "superficie_km2",
+   "valor": 50.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25148",
+   "indicador": "superficie_km2",
+   "valor": 615.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25151",
+   "indicador": "superficie_km2",
+   "valor": 111.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25154",
+   "indicador": "superficie_km2",
+   "valor": 298.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25168",
+   "indicador": "superficie_km2",
+   "valor": 171.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25175",
+   "indicador": "superficie_km2",
+   "valor": 80.4,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25178",
+   "indicador": "superficie_km2",
+   "valor": 150.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25181",
+   "indicador": "superficie_km2",
+   "valor": 212.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25183",
+   "indicador": "superficie_km2",
+   "valor": 299.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25200",
+   "indicador": "superficie_km2",
+   "valor": 132.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25214",
+   "indicador": "superficie_km2",
+   "valor": 53.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25224",
+   "indicador": "superficie_km2",
+   "valor": 109.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25245",
+   "indicador": "superficie_km2",
+   "valor": 118.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25258",
+   "indicador": "superficie_km2",
+   "valor": 133.94,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25260",
+   "indicador": "superficie_km2",
+   "valor": 87.14,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25269",
+   "indicador": "superficie_km2",
+   "valor": 157.82,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25279",
+   "indicador": "superficie_km2",
+   "valor": 459.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25281",
+   "indicador": "superficie_km2",
+   "valor": 111.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25286",
+   "indicador": "superficie_km2",
+   "valor": 67.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25288",
+   "indicador": "superficie_km2",
+   "valor": 77.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25290",
+   "indicador": "superficie_km2",
+   "valor": 193.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25293",
+   "indicador": "superficie_km2",
+   "valor": 384.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25295",
+   "indicador": "superficie_km2",
+   "valor": 42.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25297",
+   "indicador": "superficie_km2",
+   "valor": 258.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25299",
+   "indicador": "superficie_km2",
+   "valor": 107.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25307",
+   "indicador": "superficie_km2",
+   "valor": 130.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25312",
+   "indicador": "superficie_km2",
+   "valor": 60.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25317",
+   "indicador": "superficie_km2",
+   "valor": 169.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25320",
+   "indicador": "superficie_km2",
+   "valor": 763.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25322",
+   "indicador": "superficie_km2",
+   "valor": 360.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25324",
+   "indicador": "superficie_km2",
+   "valor": 90.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25326",
+   "indicador": "superficie_km2",
+   "valor": 252.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25328",
+   "indicador": "superficie_km2",
+   "valor": 61.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25335",
+   "indicador": "superficie_km2",
+   "valor": 222.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25339",
+   "indicador": "superficie_km2",
+   "valor": 452.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25368",
+   "indicador": "superficie_km2",
+   "valor": 221.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25372",
+   "indicador": "superficie_km2",
+   "valor": 343.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25377",
+   "indicador": "superficie_km2",
+   "valor": 326.51,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25386",
+   "indicador": "superficie_km2",
+   "valor": 148.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25394",
+   "indicador": "superficie_km2",
+   "valor": 190.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25398",
+   "indicador": "superficie_km2",
+   "valor": 128.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25402",
+   "indicador": "superficie_km2",
+   "valor": 155.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25407",
+   "indicador": "superficie_km2",
+   "valor": 155.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25426",
+   "indicador": "superficie_km2",
+   "valor": 228.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25430",
+   "indicador": "superficie_km2",
+   "valor": 119.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25436",
+   "indicador": "superficie_km2",
+   "valor": 107.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25438",
+   "indicador": "superficie_km2",
+   "valor": 1194.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25473",
+   "indicador": "superficie_km2",
+   "valor": 105.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25483",
+   "indicador": "superficie_km2",
+   "valor": 55.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25486",
+   "indicador": "superficie_km2",
+   "valor": 98.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25488",
+   "indicador": "superficie_km2",
+   "valor": 224.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25489",
+   "indicador": "superficie_km2",
+   "valor": 59.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25491",
+   "indicador": "superficie_km2",
+   "valor": 68.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25506",
+   "indicador": "superficie_km2",
+   "valor": 122.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25513",
+   "indicador": "superficie_km2",
+   "valor": 402.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25518",
+   "indicador": "superficie_km2",
+   "valor": 173.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25524",
+   "indicador": "superficie_km2",
+   "valor": 71.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25530",
+   "indicador": "superficie_km2",
+   "valor": 883.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25535",
+   "indicador": "superficie_km2",
+   "valor": 271.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25572",
+   "indicador": "superficie_km2",
+   "valor": 515.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25580",
+   "indicador": "superficie_km2",
+   "valor": 197.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25592",
+   "indicador": "superficie_km2",
+   "valor": 79.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25594",
+   "indicador": "superficie_km2",
+   "valor": 137.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25596",
+   "indicador": "superficie_km2",
+   "valor": 127.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25599",
+   "indicador": "superficie_km2",
+   "valor": 121.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25612",
+   "indicador": "superficie_km2",
+   "valor": 128.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25645",
+   "indicador": "superficie_km2",
+   "valor": 88.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25649",
+   "indicador": "superficie_km2",
+   "valor": 246.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25653",
+   "indicador": "superficie_km2",
+   "valor": 287.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25658",
+   "indicador": "superficie_km2",
+   "valor": 118.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25662",
+   "indicador": "superficie_km2",
+   "valor": 313.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25718",
+   "indicador": "superficie_km2",
+   "valor": 111.5,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25736",
+   "indicador": "superficie_km2",
+   "valor": 140.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25740",
+   "indicador": "superficie_km2",
+   "valor": 122.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25743",
+   "indicador": "superficie_km2",
+   "valor": 162.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25745",
+   "indicador": "superficie_km2",
+   "valor": 96.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25754",
+   "indicador": "superficie_km2",
+   "valor": 187.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25758",
+   "indicador": "superficie_km2",
+   "valor": 110.95,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25769",
+   "indicador": "superficie_km2",
+   "valor": 208.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25772",
+   "indicador": "superficie_km2",
+   "valor": 173.02,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25777",
+   "indicador": "superficie_km2",
+   "valor": 130.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25779",
+   "indicador": "superficie_km2",
+   "valor": 104.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25781",
+   "indicador": "superficie_km2",
+   "valor": 64.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25785",
+   "indicador": "superficie_km2",
+   "valor": 75.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25793",
+   "indicador": "superficie_km2",
+   "valor": 201.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25797",
+   "indicador": "superficie_km2",
+   "valor": 51.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25799",
+   "indicador": "superficie_km2",
+   "valor": 114.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25805",
+   "indicador": "superficie_km2",
+   "valor": 84.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25807",
+   "indicador": "superficie_km2",
+   "valor": 56.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25815",
+   "indicador": "superficie_km2",
+   "valor": 245.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25817",
+   "indicador": "superficie_km2",
+   "valor": 73.14,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25823",
+   "indicador": "superficie_km2",
+   "valor": 143.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25839",
+   "indicador": "superficie_km2",
+   "valor": 521.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25841",
+   "indicador": "superficie_km2",
+   "valor": 106.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25843",
+   "indicador": "superficie_km2",
+   "valor": 102.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25845",
+   "indicador": "superficie_km2",
+   "valor": 208.87,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25851",
+   "indicador": "superficie_km2",
+   "valor": 91.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25862",
+   "indicador": "superficie_km2",
+   "valor": 144.49,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25867",
+   "indicador": "superficie_km2",
+   "valor": 67.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25871",
+   "indicador": "superficie_km2",
+   "valor": 62.9,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25873",
+   "indicador": "superficie_km2",
+   "valor": 225.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25875",
+   "indicador": "superficie_km2",
+   "valor": 140.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25878",
+   "indicador": "superficie_km2",
+   "valor": 201.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25885",
+   "indicador": "superficie_km2",
+   "valor": 955.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25898",
+   "indicador": "superficie_km2",
+   "valor": 54.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "25899",
+   "indicador": "superficie_km2",
+   "valor": 194.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27001",
+   "indicador": "superficie_km2",
+   "valor": 3508.64,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27006",
+   "indicador": "superficie_km2",
+   "valor": 798.06,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27025",
+   "indicador": "superficie_km2",
+   "valor": 2051.88,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27050",
+   "indicador": "superficie_km2",
+   "valor": 421.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27073",
+   "indicador": "superficie_km2",
+   "valor": 807.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27075",
+   "indicador": "superficie_km2",
+   "valor": 896.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27077",
+   "indicador": "superficie_km2",
+   "valor": 3482.12,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27099",
+   "indicador": "superficie_km2",
+   "valor": 3633.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27135",
+   "indicador": "superficie_km2",
+   "valor": 380.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27150",
+   "indicador": "superficie_km2",
+   "valor": 3369.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27160",
+   "indicador": "superficie_km2",
+   "valor": 423.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27205",
+   "indicador": "superficie_km2",
+   "valor": 467.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27245",
+   "indicador": "superficie_km2",
+   "valor": 830.29,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27250",
+   "indicador": "superficie_km2",
+   "valor": 4137.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27361",
+   "indicador": "superficie_km2",
+   "valor": 1881.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27372",
+   "indicador": "superficie_km2",
+   "valor": 1253.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27413",
+   "indicador": "superficie_km2",
+   "valor": 843.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27425",
+   "indicador": "superficie_km2",
+   "valor": 1813.75,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27430",
+   "indicador": "superficie_km2",
+   "valor": 1372.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27450",
+   "indicador": "superficie_km2",
+   "valor": 663.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27491",
+   "indicador": "superficie_km2",
+   "valor": 945.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27493",
+   "indicador": "superficie_km2",
+   "valor": 1289.26,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27495",
+   "indicador": "superficie_km2",
+   "valor": 704.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27580",
+   "indicador": "superficie_km2",
+   "valor": 325.22,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27600",
+   "indicador": "superficie_km2",
+   "valor": 699.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27615",
+   "indicador": "superficie_km2",
+   "valor": 6139.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27660",
+   "indicador": "superficie_km2",
+   "valor": 1582.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27745",
+   "indicador": "superficie_km2",
+   "valor": 1577.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27787",
+   "indicador": "superficie_km2",
+   "valor": 714.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27800",
+   "indicador": "superficie_km2",
+   "valor": 1191.16,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "27810",
+   "indicador": "superficie_km2",
+   "valor": 177.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41001",
+   "indicador": "superficie_km2",
+   "valor": 1269.22,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41006",
+   "indicador": "superficie_km2",
+   "valor": 521.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41013",
+   "indicador": "superficie_km2",
+   "valor": 273.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41016",
+   "indicador": "superficie_km2",
+   "valor": 795.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41020",
+   "indicador": "superficie_km2",
+   "valor": 589.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41026",
+   "indicador": "superficie_km2",
+   "valor": 180.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41078",
+   "indicador": "superficie_km2",
+   "valor": 785.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41132",
+   "indicador": "superficie_km2",
+   "valor": 462.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41206",
+   "indicador": "superficie_km2",
+   "valor": 1583.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41244",
+   "indicador": "superficie_km2",
+   "valor": 80.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41298",
+   "indicador": "superficie_km2",
+   "valor": 606.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41306",
+   "indicador": "superficie_km2",
+   "valor": 503.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41319",
+   "indicador": "superficie_km2",
+   "valor": 249.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41349",
+   "indicador": "superficie_km2",
+   "valor": 194.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41357",
+   "indicador": "superficie_km2",
+   "valor": 356.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41359",
+   "indicador": "superficie_km2",
+   "valor": 370.73,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41378",
+   "indicador": "superficie_km2",
+   "valor": 356.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41396",
+   "indicador": "superficie_km2",
+   "valor": 814.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41483",
+   "indicador": "superficie_km2",
+   "valor": 131.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41503",
+   "indicador": "superficie_km2",
+   "valor": 155.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41518",
+   "indicador": "superficie_km2",
+   "valor": 278.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41524",
+   "indicador": "superficie_km2",
+   "valor": 883.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41530",
+   "indicador": "superficie_km2",
+   "valor": 196.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41548",
+   "indicador": "superficie_km2",
+   "valor": 193.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41551",
+   "indicador": "superficie_km2",
+   "valor": 630.73,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41615",
+   "indicador": "superficie_km2",
+   "valor": 251.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41660",
+   "indicador": "superficie_km2",
+   "valor": 466.73,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41668",
+   "indicador": "superficie_km2",
+   "valor": 1390.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41676",
+   "indicador": "superficie_km2",
+   "valor": 339.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41770",
+   "indicador": "superficie_km2",
+   "valor": 429.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41791",
+   "indicador": "superficie_km2",
+   "valor": 362.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41797",
+   "indicador": "superficie_km2",
+   "valor": 366.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41799",
+   "indicador": "superficie_km2",
+   "valor": 530.12,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41801",
+   "indicador": "superficie_km2",
+   "valor": 471.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41807",
+   "indicador": "superficie_km2",
+   "valor": 185.72,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41872",
+   "indicador": "superficie_km2",
+   "valor": 543.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "41885",
+   "indicador": "superficie_km2",
+   "valor": 332.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44001",
+   "indicador": "superficie_km2",
+   "valor": 3082.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44035",
+   "indicador": "superficie_km2",
+   "valor": 544.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44078",
+   "indicador": "superficie_km2",
+   "valor": 799.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44090",
+   "indicador": "superficie_km2",
+   "valor": 1746.82,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44098",
+   "indicador": "superficie_km2",
+   "valor": 231.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44110",
+   "indicador": "superficie_km2",
+   "valor": 241.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44279",
+   "indicador": "superficie_km2",
+   "valor": 472.54,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44378",
+   "indicador": "superficie_km2",
+   "valor": 214.19,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44420",
+   "indicador": "superficie_km2",
+   "valor": 179.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44430",
+   "indicador": "superficie_km2",
+   "valor": 1764.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44560",
+   "indicador": "superficie_km2",
+   "valor": 1615.55,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44650",
+   "indicador": "superficie_km2",
+   "valor": 1308.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44847",
+   "indicador": "superficie_km2",
+   "valor": 7866.02,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44855",
+   "indicador": "superficie_km2",
+   "valor": 245.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "44874",
+   "indicador": "superficie_km2",
+   "valor": 259.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47001",
+   "indicador": "superficie_km2",
+   "valor": 2343.9,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47030",
+   "indicador": "superficie_km2",
+   "valor": 405.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47053",
+   "indicador": "superficie_km2",
+   "valor": 1738.42,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47058",
+   "indicador": "superficie_km2",
+   "valor": 1130.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47161",
+   "indicador": "superficie_km2",
+   "valor": 177.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47170",
+   "indicador": "superficie_km2",
+   "valor": 536.03,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47189",
+   "indicador": "superficie_km2",
+   "valor": 1329.36,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47205",
+   "indicador": "superficie_km2",
+   "valor": 109.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47245",
+   "indicador": "superficie_km2",
+   "valor": 813.8,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47258",
+   "indicador": "superficie_km2",
+   "valor": 556.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47268",
+   "indicador": "superficie_km2",
+   "valor": 261.89,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47288",
+   "indicador": "superficie_km2",
+   "valor": 970.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47318",
+   "indicador": "superficie_km2",
+   "valor": 563.84,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47460",
+   "indicador": "superficie_km2",
+   "valor": 841.14,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47541",
+   "indicador": "superficie_km2",
+   "valor": 305.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47545",
+   "indicador": "superficie_km2",
+   "valor": 660.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47551",
+   "indicador": "superficie_km2",
+   "valor": 1638.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47555",
+   "indicador": "superficie_km2",
+   "valor": 1455.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47570",
+   "indicador": "superficie_km2",
+   "valor": 679.04,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47605",
+   "indicador": "superficie_km2",
+   "valor": 594.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47660",
+   "indicador": "superficie_km2",
+   "valor": 1237.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47675",
+   "indicador": "superficie_km2",
+   "valor": 170.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47692",
+   "indicador": "superficie_km2",
+   "valor": 437.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47703",
+   "indicador": "superficie_km2",
+   "valor": 268.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47707",
+   "indicador": "superficie_km2",
+   "valor": 1119.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47720",
+   "indicador": "superficie_km2",
+   "valor": 494.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47745",
+   "indicador": "superficie_km2",
+   "valor": 970.02,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47798",
+   "indicador": "superficie_km2",
+   "valor": 491.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47960",
+   "indicador": "superficie_km2",
+   "valor": 372.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "47980",
+   "indicador": "superficie_km2",
+   "valor": 435.42,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50001",
+   "indicador": "superficie_km2",
+   "valor": 1283.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50006",
+   "indicador": "superficie_km2",
+   "valor": 1121.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50110",
+   "indicador": "superficie_km2",
+   "valor": 403.03,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50124",
+   "indicador": "superficie_km2",
+   "valor": 911.85,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50150",
+   "indicador": "superficie_km2",
+   "valor": 513.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50223",
+   "indicador": "superficie_km2",
+   "valor": 1156.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50226",
+   "indicador": "superficie_km2",
+   "valor": 623.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50245",
+   "indicador": "superficie_km2",
+   "valor": 269.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50251",
+   "indicador": "superficie_km2",
+   "valor": 567.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50270",
+   "indicador": "superficie_km2",
+   "valor": 117.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50287",
+   "indicador": "superficie_km2",
+   "valor": 570.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50313",
+   "indicador": "superficie_km2",
+   "valor": 347.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50318",
+   "indicador": "superficie_km2",
+   "valor": 594.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50325",
+   "indicador": "superficie_km2",
+   "valor": 11917.48,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50330",
+   "indicador": "superficie_km2",
+   "valor": 2277.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50350",
+   "indicador": "superficie_km2",
+   "valor": 8108.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50370",
+   "indicador": "superficie_km2",
+   "valor": 6454.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50400",
+   "indicador": "superficie_km2",
+   "valor": 814.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50450",
+   "indicador": "superficie_km2",
+   "valor": 1256.28,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50568",
+   "indicador": "superficie_km2",
+   "valor": 17200.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50573",
+   "indicador": "superficie_km2",
+   "valor": 6898.24,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50577",
+   "indicador": "superficie_km2",
+   "valor": 2531.21,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50590",
+   "indicador": "superficie_km2",
+   "valor": 3405.72,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50606",
+   "indicador": "superficie_km2",
+   "valor": 364.54,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50680",
+   "indicador": "superficie_km2",
+   "valor": 806.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50683",
+   "indicador": "superficie_km2",
+   "valor": 1165.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50686",
+   "indicador": "superficie_km2",
+   "valor": 244.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50689",
+   "indicador": "superficie_km2",
+   "valor": 5922.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "50711",
+   "indicador": "superficie_km2",
+   "valor": 4813.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52001",
+   "indicador": "superficie_km2",
+   "valor": 1100.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52019",
+   "indicador": "superficie_km2",
+   "valor": 38.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52022",
+   "indicador": "superficie_km2",
+   "valor": 47.69,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52036",
+   "indicador": "superficie_km2",
+   "valor": 68.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52051",
+   "indicador": "superficie_km2",
+   "valor": 60.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52079",
+   "indicador": "superficie_km2",
+   "valor": 2736.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52083",
+   "indicador": "superficie_km2",
+   "valor": 41.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52110",
+   "indicador": "superficie_km2",
+   "valor": 636.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52203",
+   "indicador": "superficie_km2",
+   "valor": 61.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52207",
+   "indicador": "superficie_km2",
+   "valor": 119.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52210",
+   "indicador": "superficie_km2",
+   "valor": 43.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52215",
+   "indicador": "superficie_km2",
+   "valor": 304.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52224",
+   "indicador": "superficie_km2",
+   "valor": 57.19,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52227",
+   "indicador": "superficie_km2",
+   "valor": 916.54,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52233",
+   "indicador": "superficie_km2",
+   "valor": 355.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52240",
+   "indicador": "superficie_km2",
+   "valor": 146.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52250",
+   "indicador": "superficie_km2",
+   "valor": 2493.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52254",
+   "indicador": "superficie_km2",
+   "valor": 121.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52256",
+   "indicador": "superficie_km2",
+   "valor": 520.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52258",
+   "indicador": "superficie_km2",
+   "valor": 307.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52260",
+   "indicador": "superficie_km2",
+   "valor": 246.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52287",
+   "indicador": "superficie_km2",
+   "valor": 395.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52317",
+   "indicador": "superficie_km2",
+   "valor": 155.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52320",
+   "indicador": "superficie_km2",
+   "valor": 116.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52323",
+   "indicador": "superficie_km2",
+   "valor": 29.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52352",
+   "indicador": "superficie_km2",
+   "valor": 80.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52354",
+   "indicador": "superficie_km2",
+   "valor": 81.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52356",
+   "indicador": "superficie_km2",
+   "valor": 1573.22,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52378",
+   "indicador": "superficie_km2",
+   "valor": 239.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52381",
+   "indicador": "superficie_km2",
+   "valor": 136.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52385",
+   "indicador": "superficie_km2",
+   "valor": 245.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52390",
+   "indicador": "superficie_km2",
+   "valor": 416.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52399",
+   "indicador": "superficie_km2",
+   "valor": 142.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52405",
+   "indicador": "superficie_km2",
+   "valor": 310.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52411",
+   "indicador": "superficie_km2",
+   "valor": 135.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52418",
+   "indicador": "superficie_km2",
+   "valor": 957.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52427",
+   "indicador": "superficie_km2",
+   "valor": 1810.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52435",
+   "indicador": "superficie_km2",
+   "valor": 569.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52473",
+   "indicador": "superficie_km2",
+   "valor": 769.31,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52480",
+   "indicador": "superficie_km2",
+   "valor": 25.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52490",
+   "indicador": "superficie_km2",
+   "valor": 1004.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52506",
+   "indicador": "superficie_km2",
+   "valor": 64.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52520",
+   "indicador": "superficie_km2",
+   "valor": 526.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52540",
+   "indicador": "superficie_km2",
+   "valor": 434.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52560",
+   "indicador": "superficie_km2",
+   "valor": 388.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52565",
+   "indicador": "superficie_km2",
+   "valor": 40.03,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52573",
+   "indicador": "superficie_km2",
+   "valor": 350.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52585",
+   "indicador": "superficie_km2",
+   "valor": 129.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52612",
+   "indicador": "superficie_km2",
+   "valor": 1057.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52621",
+   "indicador": "superficie_km2",
+   "valor": 1460.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52678",
+   "indicador": "superficie_km2",
+   "valor": 605.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52683",
+   "indicador": "superficie_km2",
+   "valor": 101.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52685",
+   "indicador": "superficie_km2",
+   "valor": 65.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52687",
+   "indicador": "superficie_km2",
+   "valor": 249.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52693",
+   "indicador": "superficie_km2",
+   "valor": 111.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52694",
+   "indicador": "superficie_km2",
+   "valor": 55.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52696",
+   "indicador": "superficie_km2",
+   "valor": 1226.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52699",
+   "indicador": "superficie_km2",
+   "valor": 541.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52720",
+   "indicador": "superficie_km2",
+   "valor": 115.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52786",
+   "indicador": "superficie_km2",
+   "valor": 234.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52788",
+   "indicador": "superficie_km2",
+   "valor": 218.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52835",
+   "indicador": "superficie_km2",
+   "valor": 3617.46,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52838",
+   "indicador": "superficie_km2",
+   "valor": 216.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "52885",
+   "indicador": "superficie_km2",
+   "valor": 102.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54001",
+   "indicador": "superficie_km2",
+   "valor": 1131.22,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54003",
+   "indicador": "superficie_km2",
+   "valor": 1379.9,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54051",
+   "indicador": "superficie_km2",
+   "valor": 455.22,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54099",
+   "indicador": "superficie_km2",
+   "valor": 169.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54109",
+   "indicador": "superficie_km2",
+   "valor": 270.25,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54125",
+   "indicador": "superficie_km2",
+   "valor": 138.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54128",
+   "indicador": "superficie_km2",
+   "valor": 614.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54172",
+   "indicador": "superficie_km2",
+   "valor": 165.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54174",
+   "indicador": "superficie_km2",
+   "valor": 1182.51,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54206",
+   "indicador": "superficie_km2",
+   "valor": 930.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54223",
+   "indicador": "superficie_km2",
+   "valor": 374.13,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54239",
+   "indicador": "superficie_km2",
+   "valor": 174.62,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54245",
+   "indicador": "superficie_km2",
+   "valor": 1724.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54250",
+   "indicador": "superficie_km2",
+   "valor": 702.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54261",
+   "indicador": "superficie_km2",
+   "valor": 504.22,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54313",
+   "indicador": "superficie_km2",
+   "valor": 148.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54344",
+   "indicador": "superficie_km2",
+   "valor": 418.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54347",
+   "indicador": "superficie_km2",
+   "valor": 106.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54377",
+   "indicador": "superficie_km2",
+   "valor": 255.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54385",
+   "indicador": "superficie_km2",
+   "valor": 668.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54398",
+   "indicador": "superficie_km2",
+   "valor": 241.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54405",
+   "indicador": "superficie_km2",
+   "valor": 126.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54418",
+   "indicador": "superficie_km2",
+   "valor": 86.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54480",
+   "indicador": "superficie_km2",
+   "valor": 158.49,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54498",
+   "indicador": "superficie_km2",
+   "valor": 552.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54518",
+   "indicador": "superficie_km2",
+   "valor": 297.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54520",
+   "indicador": "superficie_km2",
+   "valor": 170.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54553",
+   "indicador": "superficie_km2",
+   "valor": 44.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54599",
+   "indicador": "superficie_km2",
+   "valor": 97.5,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54660",
+   "indicador": "superficie_km2",
+   "valor": 492.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54670",
+   "indicador": "superficie_km2",
+   "valor": 397.29,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54673",
+   "indicador": "superficie_km2",
+   "valor": 138.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54680",
+   "indicador": "superficie_km2",
+   "valor": 172.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54720",
+   "indicador": "superficie_km2",
+   "valor": 1464.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54743",
+   "indicador": "superficie_km2",
+   "valor": 391.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54800",
+   "indicador": "superficie_km2",
+   "valor": 925.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54810",
+   "indicador": "superficie_km2",
+   "valor": 2674.51,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54820",
+   "indicador": "superficie_km2",
+   "valor": 1498.12,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54871",
+   "indicador": "superficie_km2",
+   "valor": 400.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "54874",
+   "indicador": "superficie_km2",
+   "valor": 91.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63001",
+   "indicador": "superficie_km2",
+   "valor": 121.25,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63111",
+   "indicador": "superficie_km2",
+   "valor": 38.26,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63130",
+   "indicador": "superficie_km2",
+   "valor": 220.04,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63190",
+   "indicador": "superficie_km2",
+   "valor": 90.69,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63212",
+   "indicador": "superficie_km2",
+   "valor": 93.8,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63272",
+   "indicador": "superficie_km2",
+   "valor": 106.56,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63302",
+   "indicador": "superficie_km2",
+   "valor": 295.69,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63401",
+   "indicador": "superficie_km2",
+   "valor": 89.39,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63470",
+   "indicador": "superficie_km2",
+   "valor": 149.26,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63548",
+   "indicador": "superficie_km2",
+   "valor": 247.93,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63594",
+   "indicador": "superficie_km2",
+   "valor": 133.28,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "63690",
+   "indicador": "superficie_km2",
+   "valor": 347.0,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66001",
+   "indicador": "superficie_km2",
+   "valor": 607.9,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66045",
+   "indicador": "superficie_km2",
+   "valor": 149.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66075",
+   "indicador": "superficie_km2",
+   "valor": 119.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66088",
+   "indicador": "superficie_km2",
+   "valor": 180.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66170",
+   "indicador": "superficie_km2",
+   "valor": 70.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66318",
+   "indicador": "superficie_km2",
+   "valor": 100.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66383",
+   "indicador": "superficie_km2",
+   "valor": 92.48,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66400",
+   "indicador": "superficie_km2",
+   "valor": 32.94,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66440",
+   "indicador": "superficie_km2",
+   "valor": 149.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66456",
+   "indicador": "superficie_km2",
+   "valor": 564.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66572",
+   "indicador": "superficie_km2",
+   "valor": 613.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66594",
+   "indicador": "superficie_km2",
+   "valor": 140.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66682",
+   "indicador": "superficie_km2",
+   "valor": 543.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "66687",
+   "indicador": "superficie_km2",
+   "valor": 190.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68001",
+   "indicador": "superficie_km2",
+   "valor": 153.5,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68013",
+   "indicador": "superficie_km2",
+   "valor": 75.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68020",
+   "indicador": "superficie_km2",
+   "valor": 165.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68051",
+   "indicador": "superficie_km2",
+   "valor": 169.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68077",
+   "indicador": "superficie_km2",
+   "valor": 46.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68079",
+   "indicador": "superficie_km2",
+   "valor": 137.03,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68081",
+   "indicador": "superficie_km2",
+   "valor": 1324.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68092",
+   "indicador": "superficie_km2",
+   "valor": 430.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68101",
+   "indicador": "superficie_km2",
+   "valor": 1008.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68121",
+   "indicador": "superficie_km2",
+   "valor": 65.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68132",
+   "indicador": "superficie_km2",
+   "valor": 44.92,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68147",
+   "indicador": "superficie_km2",
+   "valor": 85.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68152",
+   "indicador": "superficie_km2",
+   "valor": 258.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68160",
+   "indicador": "superficie_km2",
+   "valor": 107.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68162",
+   "indicador": "superficie_km2",
+   "valor": 420.06,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68167",
+   "indicador": "superficie_km2",
+   "valor": 418.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68169",
+   "indicador": "superficie_km2",
+   "valor": 126.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68176",
+   "indicador": "superficie_km2",
+   "valor": 172.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68179",
+   "indicador": "superficie_km2",
+   "valor": 94.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68190",
+   "indicador": "superficie_km2",
+   "valor": 3170.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68207",
+   "indicador": "superficie_km2",
+   "valor": 336.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68209",
+   "indicador": "superficie_km2",
+   "valor": 71.29,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68211",
+   "indicador": "superficie_km2",
+   "valor": 136.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68217",
+   "indicador": "superficie_km2",
+   "valor": 576.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68229",
+   "indicador": "superficie_km2",
+   "valor": 243.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68235",
+   "indicador": "superficie_km2",
+   "valor": 922.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68245",
+   "indicador": "superficie_km2",
+   "valor": 92.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68250",
+   "indicador": "superficie_km2",
+   "valor": 397.68,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68255",
+   "indicador": "superficie_km2",
+   "valor": 454.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68264",
+   "indicador": "superficie_km2",
+   "valor": 399.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68266",
+   "indicador": "superficie_km2",
+   "valor": 74.65,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68271",
+   "indicador": "superficie_km2",
+   "valor": 176.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68276",
+   "indicador": "superficie_km2",
+   "valor": 99.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68296",
+   "indicador": "superficie_km2",
+   "valor": 201.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68298",
+   "indicador": "superficie_km2",
+   "valor": 607.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68307",
+   "indicador": "superficie_km2",
+   "valor": 491.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68318",
+   "indicador": "superficie_km2",
+   "valor": 268.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68320",
+   "indicador": "superficie_km2",
+   "valor": 146.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68322",
+   "indicador": "superficie_km2",
+   "valor": 67.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68324",
+   "indicador": "superficie_km2",
+   "valor": 83.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68327",
+   "indicador": "superficie_km2",
+   "valor": 30.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68344",
+   "indicador": "superficie_km2",
+   "valor": 168.73,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68368",
+   "indicador": "superficie_km2",
+   "valor": 89.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68370",
+   "indicador": "superficie_km2",
+   "valor": 39.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68377",
+   "indicador": "superficie_km2",
+   "valor": 334.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68385",
+   "indicador": "superficie_km2",
+   "valor": 589.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68397",
+   "indicador": "superficie_km2",
+   "valor": 283.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68406",
+   "indicador": "superficie_km2",
+   "valor": 549.49,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68418",
+   "indicador": "superficie_km2",
+   "valor": 289.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68425",
+   "indicador": "superficie_km2",
+   "valor": 102.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68432",
+   "indicador": "superficie_km2",
+   "valor": 57.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68444",
+   "indicador": "superficie_km2",
+   "valor": 235.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68464",
+   "indicador": "superficie_km2",
+   "valor": 483.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68468",
+   "indicador": "superficie_km2",
+   "valor": 180.1,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68498",
+   "indicador": "superficie_km2",
+   "valor": 75.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68500",
+   "indicador": "superficie_km2",
+   "valor": 287.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68502",
+   "indicador": "superficie_km2",
+   "valor": 488.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68522",
+   "indicador": "superficie_km2",
+   "valor": 19.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68524",
+   "indicador": "superficie_km2",
+   "valor": 58.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68533",
+   "indicador": "superficie_km2",
+   "valor": 72.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68547",
+   "indicador": "superficie_km2",
+   "valor": 483.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68549",
+   "indicador": "superficie_km2",
+   "valor": 55.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68572",
+   "indicador": "superficie_km2",
+   "valor": 251.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68573",
+   "indicador": "superficie_km2",
+   "valor": 761.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68575",
+   "indicador": "superficie_km2",
+   "valor": 1479.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68615",
+   "indicador": "superficie_km2",
+   "valor": 1166.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68655",
+   "indicador": "superficie_km2",
+   "valor": 1426.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68669",
+   "indicador": "superficie_km2",
+   "valor": 280.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68673",
+   "indicador": "superficie_km2",
+   "valor": 59.02,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68679",
+   "indicador": "superficie_km2",
+   "valor": 146.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68682",
+   "indicador": "superficie_km2",
+   "valor": 142.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68684",
+   "indicador": "superficie_km2",
+   "valor": 75.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68686",
+   "indicador": "superficie_km2",
+   "valor": 71.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68689",
+   "indicador": "superficie_km2",
+   "valor": 1114.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68705",
+   "indicador": "superficie_km2",
+   "valor": 178.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68720",
+   "indicador": "superficie_km2",
+   "valor": 373.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68745",
+   "indicador": "superficie_km2",
+   "valor": 903.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68755",
+   "indicador": "superficie_km2",
+   "valor": 127.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68770",
+   "indicador": "superficie_km2",
+   "valor": 282.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68773",
+   "indicador": "superficie_km2",
+   "valor": 521.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68780",
+   "indicador": "superficie_km2",
+   "valor": 362.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68820",
+   "indicador": "superficie_km2",
+   "valor": 330.12,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68855",
+   "indicador": "superficie_km2",
+   "valor": 80.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68861",
+   "indicador": "superficie_km2",
+   "valor": 447.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68867",
+   "indicador": "superficie_km2",
+   "valor": 92.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68872",
+   "indicador": "superficie_km2",
+   "valor": 97.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "68895",
+   "indicador": "superficie_km2",
+   "valor": 363.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70001",
+   "indicador": "superficie_km2",
+   "valor": 279.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70110",
+   "indicador": "superficie_km2",
+   "valor": 146.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70124",
+   "indicador": "superficie_km2",
+   "valor": 412.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70204",
+   "indicador": "superficie_km2",
+   "valor": 131.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70215",
+   "indicador": "superficie_km2",
+   "valor": 285.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70221",
+   "indicador": "superficie_km2",
+   "valor": 56.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70230",
+   "indicador": "superficie_km2",
+   "valor": 83.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70233",
+   "indicador": "superficie_km2",
+   "valor": 198.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70235",
+   "indicador": "superficie_km2",
+   "valor": 321.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70265",
+   "indicador": "superficie_km2",
+   "valor": 361.55,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70400",
+   "indicador": "superficie_km2",
+   "valor": 232.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70418",
+   "indicador": "superficie_km2",
+   "valor": 198.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70429",
+   "indicador": "superficie_km2",
+   "valor": 844.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70473",
+   "indicador": "superficie_km2",
+   "valor": 169.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70508",
+   "indicador": "superficie_km2",
+   "valor": 459.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70523",
+   "indicador": "superficie_km2",
+   "valor": 174.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70670",
+   "indicador": "superficie_km2",
+   "valor": 213.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70678",
+   "indicador": "superficie_km2",
+   "valor": 1493.15,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70702",
+   "indicador": "superficie_km2",
+   "valor": 168.02,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70708",
+   "indicador": "superficie_km2",
+   "valor": 969.83,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70713",
+   "indicador": "superficie_km2",
+   "valor": 1034.98,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70717",
+   "indicador": "superficie_km2",
+   "valor": 212.86,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70742",
+   "indicador": "superficie_km2",
+   "valor": 418.73,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70771",
+   "indicador": "superficie_km2",
+   "valor": 1130.34,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70820",
+   "indicador": "superficie_km2",
+   "valor": 302.44,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "70823",
+   "indicador": "superficie_km2",
+   "valor": 284.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73001",
+   "indicador": "superficie_km2",
+   "valor": 1376.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73024",
+   "indicador": "superficie_km2",
+   "valor": 501.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73026",
+   "indicador": "superficie_km2",
+   "valor": 344.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73030",
+   "indicador": "superficie_km2",
+   "valor": 237.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73043",
+   "indicador": "superficie_km2",
+   "valor": 469.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73055",
+   "indicador": "superficie_km2",
+   "valor": 440.3,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73067",
+   "indicador": "superficie_km2",
+   "valor": 1017.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73124",
+   "indicador": "superficie_km2",
+   "valor": 508.38,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73148",
+   "indicador": "superficie_km2",
+   "valor": 190.67,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73152",
+   "indicador": "superficie_km2",
+   "valor": 174.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73168",
+   "indicador": "superficie_km2",
+   "valor": 2101.54,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73200",
+   "indicador": "superficie_km2",
+   "valor": 343.36,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73217",
+   "indicador": "superficie_km2",
+   "valor": 668.69,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73226",
+   "indicador": "superficie_km2",
+   "valor": 507.09,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73236",
+   "indicador": "superficie_km2",
+   "valor": 651.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73268",
+   "indicador": "superficie_km2",
+   "valor": 216.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73270",
+   "indicador": "superficie_km2",
+   "valor": 181.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73275",
+   "indicador": "superficie_km2",
+   "valor": 96.72,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73283",
+   "indicador": "superficie_km2",
+   "valor": 219.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73319",
+   "indicador": "superficie_km2",
+   "valor": 505.41,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73347",
+   "indicador": "superficie_km2",
+   "valor": 322.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73349",
+   "indicador": "superficie_km2",
+   "valor": 304.64,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73352",
+   "indicador": "superficie_km2",
+   "valor": 214.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73408",
+   "indicador": "superficie_km2",
+   "valor": 271.77,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73411",
+   "indicador": "superficie_km2",
+   "valor": 282.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73443",
+   "indicador": "superficie_km2",
+   "valor": 293.14,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73449",
+   "indicador": "superficie_km2",
+   "valor": 202.03,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73461",
+   "indicador": "superficie_km2",
+   "valor": 423.72,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73483",
+   "indicador": "superficie_km2",
+   "valor": 859.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73504",
+   "indicador": "superficie_km2",
+   "valor": 953.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73520",
+   "indicador": "superficie_km2",
+   "valor": 64.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73547",
+   "indicador": "superficie_km2",
+   "valor": 354.18,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73555",
+   "indicador": "superficie_km2",
+   "valor": 1753.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73563",
+   "indicador": "superficie_km2",
+   "valor": 422.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73585",
+   "indicador": "superficie_km2",
+   "valor": 401.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73616",
+   "indicador": "superficie_km2",
+   "valor": 2046.07,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73622",
+   "indicador": "superficie_km2",
+   "valor": 775.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73624",
+   "indicador": "superficie_km2",
+   "valor": 739.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73671",
+   "indicador": "superficie_km2",
+   "valor": 193.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73675",
+   "indicador": "superficie_km2",
+   "valor": 383.29,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73678",
+   "indicador": "superficie_km2",
+   "valor": 411.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73686",
+   "indicador": "superficie_km2",
+   "valor": 270.05,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73770",
+   "indicador": "superficie_km2",
+   "valor": 189.93,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73854",
+   "indicador": "superficie_km2",
+   "valor": 197.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73861",
+   "indicador": "superficie_km2",
+   "valor": 334.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73870",
+   "indicador": "superficie_km2",
+   "valor": 279.06,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "73873",
+   "indicador": "superficie_km2",
+   "valor": 430.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76001",
+   "indicador": "superficie_km2",
+   "valor": 563.27,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76020",
+   "indicador": "superficie_km2",
+   "valor": 62.35,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76036",
+   "indicador": "superficie_km2",
+   "valor": 110.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76041",
+   "indicador": "superficie_km2",
+   "valor": 305.46,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76054",
+   "indicador": "superficie_km2",
+   "valor": 90.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76100",
+   "indicador": "superficie_km2",
+   "valor": 743.76,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76109",
+   "indicador": "superficie_km2",
+   "valor": 6300.99,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76111",
+   "indicador": "superficie_km2",
+   "valor": 825.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76113",
+   "indicador": "superficie_km2",
+   "valor": 396.81,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76122",
+   "indicador": "superficie_km2",
+   "valor": 166.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76126",
+   "indicador": "superficie_km2",
+   "valor": 793.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76130",
+   "indicador": "superficie_km2",
+   "valor": 296.56,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76147",
+   "indicador": "superficie_km2",
+   "valor": 248.21,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76233",
+   "indicador": "superficie_km2",
+   "valor": 917.04,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76243",
+   "indicador": "superficie_km2",
+   "valor": 187.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76246",
+   "indicador": "superficie_km2",
+   "valor": 214.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76248",
+   "indicador": "superficie_km2",
+   "valor": 441.96,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76250",
+   "indicador": "superficie_km2",
+   "valor": 236.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76275",
+   "indicador": "superficie_km2",
+   "valor": 401.61,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76306",
+   "indicador": "superficie_km2",
+   "valor": 268.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76318",
+   "indicador": "superficie_km2",
+   "valor": 162.52,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76364",
+   "indicador": "superficie_km2",
+   "valor": 629.36,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76377",
+   "indicador": "superficie_km2",
+   "valor": 255.51,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76400",
+   "indicador": "superficie_km2",
+   "valor": 120.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76403",
+   "indicador": "superficie_km2",
+   "valor": 264.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76497",
+   "indicador": "superficie_km2",
+   "valor": 214.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76520",
+   "indicador": "superficie_km2",
+   "valor": 1005.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76563",
+   "indicador": "superficie_km2",
+   "valor": 356.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76606",
+   "indicador": "superficie_km2",
+   "valor": 137.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76616",
+   "indicador": "superficie_km2",
+   "valor": 308.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76622",
+   "indicador": "superficie_km2",
+   "valor": 234.98,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76670",
+   "indicador": "superficie_km2",
+   "valor": 202.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76736",
+   "indicador": "superficie_km2",
+   "valor": 537.14,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76823",
+   "indicador": "superficie_km2",
+   "valor": 175.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76828",
+   "indicador": "superficie_km2",
+   "valor": 307.72,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76834",
+   "indicador": "superficie_km2",
+   "valor": 909.4,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76845",
+   "indicador": "superficie_km2",
+   "valor": 41.86,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76863",
+   "indicador": "superficie_km2",
+   "valor": 200.63,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76869",
+   "indicador": "superficie_km2",
+   "valor": 112.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76890",
+   "indicador": "superficie_km2",
+   "valor": 327.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76892",
+   "indicador": "superficie_km2",
+   "valor": 230.67,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "76895",
+   "indicador": "superficie_km2",
+   "valor": 367.97,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81001",
+   "indicador": "superficie_km2",
+   "valor": 5767.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81065",
+   "indicador": "superficie_km2",
+   "valor": 3037.58,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81220",
+   "indicador": "superficie_km2",
+   "valor": 5192.41,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81300",
+   "indicador": "superficie_km2",
+   "valor": 1155.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81591",
+   "indicador": "superficie_km2",
+   "valor": 2273.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81736",
+   "indicador": "superficie_km2",
+   "valor": 942.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "81794",
+   "indicador": "superficie_km2",
+   "valor": 5403.88,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85001",
+   "indicador": "superficie_km2",
+   "valor": 2476.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85010",
+   "indicador": "superficie_km2",
+   "valor": 1439.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85015",
+   "indicador": "superficie_km2",
+   "valor": 309.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85125",
+   "indicador": "superficie_km2",
+   "valor": 5492.27,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85136",
+   "indicador": "superficie_km2",
+   "valor": 199.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85139",
+   "indicador": "superficie_km2",
+   "valor": 3745.28,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85162",
+   "indicador": "superficie_km2",
+   "valor": 777.57,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85225",
+   "indicador": "superficie_km2",
+   "valor": 1099.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85230",
+   "indicador": "superficie_km2",
+   "valor": 4739.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85250",
+   "indicador": "superficie_km2",
+   "valor": 12074.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85263",
+   "indicador": "superficie_km2",
+   "valor": 779.39,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85279",
+   "indicador": "superficie_km2",
+   "valor": 180.85,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85300",
+   "indicador": "superficie_km2",
+   "valor": 400.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85315",
+   "indicador": "superficie_km2",
+   "valor": 311.47,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85325",
+   "indicador": "superficie_km2",
+   "valor": 2980.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85400",
+   "indicador": "superficie_km2",
+   "valor": 1088.53,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85410",
+   "indicador": "superficie_km2",
+   "valor": 2380.17,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85430",
+   "indicador": "superficie_km2",
+   "valor": 2959.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "85440",
+   "indicador": "superficie_km2",
+   "valor": 832.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86001",
+   "indicador": "superficie_km2",
+   "valor": 1305.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86219",
+   "indicador": "superficie_km2",
+   "valor": 64.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86320",
+   "indicador": "superficie_km2",
+   "valor": 1940.59,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86568",
+   "indicador": "superficie_km2",
+   "valor": 2819.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86569",
+   "indicador": "superficie_km2",
+   "valor": 926.84,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86571",
+   "indicador": "superficie_km2",
+   "valor": 4576.35,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86573",
+   "indicador": "superficie_km2",
+   "valor": 10900.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86749",
+   "indicador": "superficie_km2",
+   "valor": 97.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86755",
+   "indicador": "superficie_km2",
+   "valor": 407.6,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86757",
+   "indicador": "superficie_km2",
+   "valor": 379.97,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86760",
+   "indicador": "superficie_km2",
+   "valor": 342.16,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86865",
+   "indicador": "superficie_km2",
+   "valor": 815.66,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "86885",
+   "indicador": "superficie_km2",
+   "valor": 1397.7,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "88001",
+   "indicador": "superficie_km2",
+   "valor": 27.27,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "88564",
+   "indicador": "superficie_km2",
+   "valor": 22.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91001",
+   "indicador": "superficie_km2",
+   "valor": 6158.33,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91263",
+   "indicador": "superficie_km2",
+   "valor": 10874.26,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91405",
+   "indicador": "superficie_km2",
+   "valor": 12641.45,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91407",
+   "indicador": "superficie_km2",
+   "valor": 13614.8,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91430",
+   "indicador": "superficie_km2",
+   "valor": 1428.2,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91460",
+   "indicador": "superficie_km2",
+   "valor": 16814.37,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91530",
+   "indicador": "superficie_km2",
+   "valor": 8481.82,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91536",
+   "indicador": "superficie_km2",
+   "valor": 13806.08,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91540",
+   "indicador": "superficie_km2",
+   "valor": 1503.75,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91669",
+   "indicador": "superficie_km2",
+   "valor": 14691.99,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "91798",
+   "indicador": "superficie_km2",
+   "valor": 9159.78,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94001",
+   "indicador": "superficie_km2",
+   "valor": 15891.23,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94343",
+   "indicador": "superficie_km2",
+   "valor": 14343.0,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94883",
+   "indicador": "superficie_km2",
+   "valor": 2909.71,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94884",
+   "indicador": "superficie_km2",
+   "valor": 15620.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94885",
+   "indicador": "superficie_km2",
+   "valor": 1171.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94886",
+   "indicador": "superficie_km2",
+   "valor": 2322.43,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94887",
+   "indicador": "superficie_km2",
+   "valor": 10180.95,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "94888",
+   "indicador": "superficie_km2",
+   "valor": 8513.79,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "95001",
+   "indicador": "superficie_km2",
+   "valor": 16712.39,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "95015",
+   "indicador": "superficie_km2",
+   "valor": 13510.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "95025",
+   "indicador": "superficie_km2",
+   "valor": 12405.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "95200",
+   "indicador": "superficie_km2",
+   "valor": 12774.74,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "97001",
+   "indicador": "superficie_km2",
+   "valor": 16156.42,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "97161",
+   "indicador": "superficie_km2",
+   "valor": 6349.04,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "97511",
+   "indicador": "superficie_km2",
+   "valor": 13946.84,
+   "periodo": "2025",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "97666",
+   "indicador": "superficie_km2",
+   "valor": 6484.24,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "97777",
+   "indicador": "superficie_km2",
+   "valor": 5531.91,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "97889",
+   "indicador": "superficie_km2",
+   "valor": 4640.89,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "99001",
+   "indicador": "superficie_km2",
+   "valor": 12142.32,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "99524",
+   "indicador": "superficie_km2",
+   "valor": 18492.11,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "99624",
+   "indicador": "superficie_km2",
+   "valor": 3679.01,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  },
+  {
+   "divipola": "99773",
+   "indicador": "superficie_km2",
+   "valor": 65319.29,
+   "periodo": "2024",
+   "fuente": "dane_mgn"
+  }
+ ]
+}

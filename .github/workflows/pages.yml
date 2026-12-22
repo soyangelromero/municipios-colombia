@@ -1,16 +1,16 @@
 name: Publicar sitio
 
 # Genera los datos con el pipeline, arma el sitio en dist/ y lo publica en GitHub Pages.
-# Solo las descargas pesadas y estables (MGN ~240 MB, Excel de población del DANE) quedan en la
-# caché de Actions; las consultas a datos.gov.co se hacen frescas en cada ejecución.
-# Para forzar una nueva descarga del MGN o del Excel, sube la versión de la clave de caché.
+# Los mapas van versionados en datos/mapas/: aquí no se descarga el MGN del DANE.
 #
-# Además, el resultado del pipeline (datos/intermedios y los mapas) se guarda en caché con una clave
-# que incluye el mes y un hash del código que calcula datos. Así un push que solo toca la web, los
-# textos o el generador de páginas arma el sitio en ~1 minuto en vez de ~10: no vuelve a descargar ni a
-# recalcular. Los datos se refrescan solos el día 1 (cambia el mes) o a mano con «Run workflow» y la
-# casilla «refrescar». Si alguna fuente falla, esa corrida no guarda caché para no arrastrar datos
-# incompletos todo el mes.
+# El resultado del pipeline (datos/intermedios) se guarda en caché con una clave que incluye el mes y
+# un hash del código que calcula datos. Así un push que solo toca la web, los textos o el generador de
+# páginas arma el sitio en ~1 minuto en vez de ~10. Los datos se refrescan solos el día 1 (cambia el
+# mes) o a mano con «Run workflow» y la casilla «refrescar».
+#
+# Si una fuente falla, se usa su última descarga buena, que se guarda 90 días en el artefacto
+# «datos-buenos» (la caché de Actions se borra a los 7 días sin uso). Si no hay ninguna, o si el índice
+# cambia de golpe, la corrida falla y queda publicado lo anterior (ver docs/despliegue.md).
 
 on:
   push:
@@ -23,8 +23,13 @@ on:
         description: "Volver a descargar y recalcular todos los datos (ignora la caché del mes)"
         type: boolean
         default: false
+      aceptar_cambios:
+        description: "Publicar aunque falten datos o el índice cambie de golpe (revísalo antes)"
+        type: boolean
+        default: false
 
 permissions:
+  actions: read # para leer el artefacto «datos-buenos»
   contents: read
   pages: write
   id-token: write
@@ -52,30 +57,45 @@ jobs:
       - name: Restaurar descargas pesadas
         uses: actions/cache@v6
         with:
-          path: |
-            datos/crudos/mgn
-            datos/crudos/dane
-          key: crudos-pesados-v1
+          path: datos/crudos/dane
+          key: crudos-dane-v1
 
       - name: Calcular la clave de los datos
         id: clave
         run: |
-          echo "clave=datos-v1-$(date -u +%Y-%m)-${{ hashFiles('pipeline/municipios/fuentes/**', 'pipeline/municipios/indice/**', 'pipeline/municipios/comun/**', 'pipeline/config/**', 'pipeline/pyproject.toml') }}${{ inputs.refrescar && format('-{0}', github.run_id) || '' }}" >> "$GITHUB_OUTPUT"
+          echo "clave=datos-v2-$(date -u +%Y-%m)-${{ hashFiles('pipeline/municipios/fuentes/**', 'pipeline/municipios/indice/**', 'pipeline/municipios/comun/**', 'pipeline/config/**', 'pipeline/pyproject.toml', 'datos/mapas/territorio.json') }}${{ inputs.refrescar && format('-{0}', github.run_id) || '' }}" >> "$GITHUB_OUTPUT"
 
       - name: Restaurar los datos ya calculados
         id: datos
         uses: actions/cache/restore@v6
         with:
-          path: |
-            datos/intermedios
-            dist/data/mapas
+          path: datos/intermedios
           key: ${{ steps.clave.outputs.clave }}
+
+      # Solo se aceptan artefactos de este repositorio (no de forks) y de la rama main.
+      - name: Traer los últimos datos buenos
+        if: steps.datos.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=datos-buenos&per_page=100" --jq \
+            '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | sort_by(.created_at) | last | .id // empty') || id=""
+          if [ -z "$id" ]; then
+            echo "::warning::No hay datos anteriores: si una fuente falla, no se publicará."
+            exit 0
+          fi
+          mkdir -p datos/intermedios
+          if ! { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/datos.zip" \
+            && unzip -oq "$RUNNER_TEMP/datos.zip" -d datos/intermedios; }; then
+            rm -rf datos/intermedios
+            echo "::warning::No se pudieron leer los datos anteriores."
+          fi
 
       - name: Correr el pipeline completo
         if: steps.datos.outputs.cache-hit != 'true'
         env:
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
-        run: python -m municipios --tolerante todo
+        run: python -m municipios --tolerante ${{ inputs.aceptar_cambios && '--aceptar-cambios' || '' }} todo
 
       - name: Armar el sitio con los datos en caché
         if: steps.datos.outputs.cache-hit == 'true'
@@ -86,8 +106,13 @@ jobs:
         if: steps.datos.outputs.cache-hit != 'true'
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          fallidas = json.load(open("datos/intermedios/estado.json", encoding="utf-8")).get("fallidas", {})
+          import json, sys
+          estado = json.load(open("datos/intermedios/estado.json", encoding="utf-8"))
+          fallidas = estado["fallidas"]
+          for nombre in fallidas:
+              fecha = estado["conservadas"].get(nombre, "")[:10]
+              uso = f"se publican sus datos del {fecha}" if fecha else "se publica sin esos datos"
+              print(f"::warning::{nombre} falló: {uso}", file=sys.stderr)
           print("ok=" + ("true" if not fallidas else "false"))
           PY
 
@@ -95,10 +120,16 @@ jobs:
         if: steps.datos.outputs.cache-hit != 'true' && steps.completas.outputs.ok == 'true'
         uses: actions/cache/save@v6
         with:
-          path: |
-            datos/intermedios
-            dist/data/mapas
+          path: datos/intermedios
           key: ${{ steps.clave.outputs.clave }}
+
+      - name: Conservar los datos como «últimos buenos»
+        if: steps.datos.outputs.cache-hit != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: datos-buenos
+          path: datos/intermedios
+          retention-days: 90
 
       - uses: actions/configure-pages@v6
 

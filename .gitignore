@@ -7,6 +7,8 @@ privado/*
 !privado/config.example.php
 *.sqlite
 *.sqlite3
+# Caché y cuenta de wrangler (Cloudflare)
+.wrangler/
 
 # Datos descargados o intermedios (se regeneran con el pipeline)
 datos/crudos/

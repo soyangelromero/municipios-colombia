@@ -38,9 +38,10 @@ Fases siguientes: `indice/` (pares, puntajes, sensibilidad), más exportaciones 
 
 - Fuente: MGN 2025 del DANE, en Web Mercator (la misma proyección de casi todos los mapas web).
 - Al leer cada entidad se pre-simplifica a 10 m para no tener millones de puntos en memoria. Luego cada mapa se simplifica a su escala: 0,6 unidades del viewBox de 1.000 de ancho. Se descartan islotes de menos de 2 unidades², pero ninguna entidad queda sin dibujo.
-- Salida en `web/data/mapas/`:
+- Salida en `datos/mapas/`, **versionada** (el MGN cambia una vez al año y su servidor falla a menudo). `sitio` la copia a `dist/data/mapas/`; `todo` no descarga el MGN. Para renovarla: `python -m municipios --refrescar mapas` y commit.
   - `colombia.svg` (departamentos) y `<departamento>.svg` (municipios), de entre 4 y 110 KB cada uno;
-  - `index.html`, una vista previa para revisar.
+  - `index.html`, una vista previa para revisar;
+  - `territorio.json`, la superficie oficial de cada municipio (no se publica).
 - Cada `<path>` lleva `data-codigo` (DIVIPOLA) y `data-slug`. Los colores los pone la web con CSS. El SVG trae un estilo base con `:where()` (especificidad cero), fácil de reemplazar.
 - San Andrés y Providencia va en un recuadro en el mapa nacional, con una celda por isla principal y sin cayos lejanos. En su mapa departamental, cada municipio va en su propio panel.
 
@@ -72,9 +73,8 @@ Fases siguientes: `indice/` (pares, puntajes, sensibilidad), más exportaciones 
 
 ## Despliegue
 
-- **GitHub Pages (hoy):** el workflow `.github/workflows/pages.yml` publica `web/` en https://soyangelromero.github.io/municipios-colombia/.
+- **GitHub Pages (hoy):** el workflow `.github/workflows/pages.yml` publica `dist/` en https://soyangelromero.github.io/municipios-colombia/.
   - Corre en cada push a `main`, el día 1 de cada mes y a mano.
-  - En cada ejecución corre el pipeline completo y genera los mapas.
-  - Las descargas pesadas (MGN y Excel del DANE) quedan en la caché de Actions. Para renovarlas, sube la versión de la clave `crudos-pesados-vN`.
-  - Las consultas a datos.gov.co se hacen siempre frescas.
+  - Corre el pipeline completo una vez al mes o si cambia el código de datos; si no, usa la caché.
+  - Si una fuente falla o el índice cambia de golpe, protege lo publicado (`control.py`; ver [despliegue.md](despliegue.md)).
 - **Hosting propio con PHP (fase 7):** se sube el contenido de `dist/` por SFTP con `.github/workflows/deploy.yml` (manual). La configuración y la base viven en `privado/`, fuera de la carpeta pública, y las credenciales en los *secrets* de GitHub, nunca en el repositorio. Paso a paso en [despliegue.md](despliegue.md).

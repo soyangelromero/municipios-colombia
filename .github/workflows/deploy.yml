@@ -30,10 +30,8 @@ jobs:
       - name: Restaurar descargas pesadas
         uses: actions/cache@v6
         with:
-          path: |
-            datos/crudos/mgn
-            datos/crudos/dane
-          key: crudos-pesados-v1
+          path: datos/crudos/dane
+          key: crudos-dane-v1
 
       - name: Correr el pipeline
         env:

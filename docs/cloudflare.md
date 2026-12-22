@@ -6,7 +6,8 @@ conteos. Este Worker hace lo mismo que `web/api/apoyos.php` y `web/api/pedidos-r
 mejor ese (ver `docs/despliegue.md`); no hacen falta los dos.
 
 **Qué guarda:** municipio, dato y un hash HMAC de la IP (con una sal secreta). Nunca la IP, ni
-texto, ni contacto. Cada persona cuenta una vez por municipio y dato; los apoyos se borran a los
+texto, ni contacto. Cada conexión cuenta una vez por municipio y dato (en IPv6, por red /64), y solo se
+aceptan los municipios y datos de `worker/src/validos.js`; los apoyos se borran a los
 365 días. Cloudflare sí ve la IP de quien consulta el servicio: por eso la página de privacidad lo
 declara.
 

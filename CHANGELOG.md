@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Corregido: la publicación mensual ya no depende del DANE ni publica datos incompletos
+- La actualización del 1 de noviembre y la del 2 de diciembre de 2026 fallaron: `todo` descargaba el MGN (~240 MB) y el servidor del DANE no respondió. Los mapas y la superficie se versionan ahora en `datos/mapas/`; `mapas` sale de `todo` y se corre a mano.
+- Si una fuente falla o llega incompleta, se conserva su última descarga buena (en GitHub, artefacto `datos-buenos`, 90 días). Antes se publicaba el índice sin esos datos: sin el FURAG, por ejemplo, 422 municipios habrían salido en rojo.
+- `todo` se detiene sin armar el sitio si una fuente no tiene ningún dato o si el índice cambia de golpe (`control.py`). `--aceptar-cambios` lo permite tras revisarlo.
+- «Datos actualizados el…» muestra la fecha de la fuente descargada hace más tiempo, no la del armado del sitio.
+- «Súmate al pedido» vuelve a conectar: el subdominio de Cloudflare cambió y el sitio seguía llamando a la dirección anterior.
+
+### Seguridad
+- Worker de pedidos: solo acepta municipios y datos que existen, y en IPv6 cuenta por red /64 (antes una misma conexión podía sumar muchas veces).
+- `worker/.wrangler/` (caché local de Cloudflare, con el identificador de la cuenta) deja de versionarse.
+
 ### Agregado: alcalde de cada municipio
 - `python -m municipios alcaldes` descarga las «Personas Expuestas Políticamente» de SIGEP II (Función Pública) y deja en `datos/intermedios/alcaldes.json` el alcalde vigente de cada municipio, unido por nombre de entidad, NIT y el mapa del ITA. Va dentro de `todo`; si falla, el sitio sale sin el nombre.
 - Solo se publica un nombre cuando hay una única persona vigente (sin fecha de desvinculación) posesionada desde el 1 de enero de 2024. Con dos o más, o ninguna, el municipio no muestra alcalde: 637 de 1.104 al día de hoy (61 dudosos).

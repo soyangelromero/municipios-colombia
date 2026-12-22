@@ -17,6 +17,7 @@ class Contexto:
     dir_crudos: Path
     refrescar: bool = False
     tolerante: bool = False  # en `todo`, seguir aunque una fuente falle
+    aceptar_cambios: bool = False  # en `todo`, armar el sitio aunque los controles lo frenen
     alcance: str = "capitales"  # en `relevamiento`: «capitales» o «todos»
     reanudar: bool = False  # en `relevamiento`: saltar lo ya revisado hoy
     solo_cruces: bool = False  # en `relevamiento`: reaplicar cruces sin rastrear

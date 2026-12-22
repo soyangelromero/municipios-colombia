@@ -24,7 +24,7 @@ def _escribir(destino: Path, pagina: Pagina, sitio: dict) -> None:
     ruta.write_text(documento(pagina, sitio), encoding="utf-8")
 
 
-def construir(datos: DatosSitio, dir_web: Path, destino: Path) -> int:
+def construir(datos: DatosSitio, dir_web: Path, destino: Path, origen_mapas: Path) -> int:
     """Genera dist/ completo y devuelve el número de páginas escritas."""
     destino.mkdir(parents=True, exist_ok=True)
     for viejo in ("m", "d"):  # fichas de municipios que ya no existan no deben quedar publicadas
@@ -34,6 +34,8 @@ def construir(datos: DatosSitio, dir_web: Path, destino: Path) -> int:
     _copiar_fotos(datos, destino / "assets" / "fotos")
 
     dir_mapas = destino / "data" / "mapas"
+    shutil.rmtree(dir_mapas, ignore_errors=True)
+    shutil.copytree(origen_mapas, dir_mapas, ignore=shutil.ignore_patterns("*.json"))
     lista = [
         paginas.inicio(datos, dir_mapas),
         paginas.ranking(datos),

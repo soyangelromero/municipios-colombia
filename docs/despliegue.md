@@ -9,10 +9,12 @@ Es la que está activa hoy en <https://soyangelromero.github.io/municipios-colom
 
 - El workflow `.github/workflows/pages.yml` corre en cada push a `main`, el día 1 de cada mes
   y a mano.
-- Corre el pipeline completo (`python -m municipios --tolerante todo`), genera `dist/` y lo publica.
+- Corre el pipeline completo (`python -m municipios --tolerante todo`), genera `dist/` y lo publica (o reutiliza
+  los datos del mes, ver abajo).
 - Las fotos van versionadas en `datos/fotos/`, así que el build no depende de la red para la web.
-- Las descargas pesadas (MGN y Excel del DANE) quedan en la caché de Actions; para renovarlas,
-  sube la versión de la clave `crudos-pesados-vN` en el workflow.
+- Los mapas también van versionados, en `datos/mapas/`: el MGN no se descarga al publicar.
+- El Excel de población del DANE queda en la caché de Actions; para renovarlo, sube la versión de la
+  clave `crudos-dane-vN` en el workflow.
 - En esta vía los formularios **no envían a un servidor**: caen al issue de GitHub prellenado
   o al correo del proyecto. No hace falta configurar nada.
 
@@ -109,6 +111,20 @@ Los datos oficiales cambian: el pipeline se corre cada mes y se vuelve a publica
 - Para actualizar la revisión automática de transparencia de las capitales (no está en `todo`): `python -m municipios relevamiento` (necesita `scrapling install`) y haz commit de `datos/relevamiento/`.
 - Para actualizar las fotos de los municipios: `python -m municipios fotos` y haz commit de `datos/fotos/`.
 
+## Qué pasa si una fuente falla
+
+`todo` (con `--tolerante`, como en los workflows) protege lo publicado (`pipeline/municipios/control.py`):
+
+- **La fuente falla, llega vacía o un indicador pierde más del 20 % de sus municipios:** se conserva su
+  última descarga buena y se avisa. «Datos actualizados el…» muestra la fecha de la fuente más antigua.
+- **No hay una descarga anterior de esa fuente:** no se arma el sitio y sigue publicado lo anterior.
+- **El índice salta** (más de 3 puntos en el promedio, más del 20 % de los municipios cambian de color o
+  más del 5 % se queda sin índice): tampoco se arma. Al cambiar `version` en `indice.toml` no se compara.
+
+En GitHub Pages, la última descarga buena se guarda 90 días en el artefacto `datos-buenos`. Si revisaste el
+cambio y es legítimo: «Run workflow» → «aceptar_cambios», o `python -m municipios --tolerante --aceptar-cambios todo`.
+El despliegue por SFTP no tiene descarga anterior: si una fuente falla, se detiene.
+
 ## Revisión antes de publicar
 
 `python -m municipios enlaces` recorre `dist/` y falla si algún enlace o ancla interna apunta a algo que no existe.
@@ -127,7 +143,7 @@ Lo que depende de ti:
 ## Por qué «Publicar sitio» a veces tarda ~10 minutos y a veces ~2
 
 El workflow `.github/workflows/pages.yml` guarda el resultado del pipeline en la caché de Actions
-(`datos/intermedios` y `dist/data/mapas`) con la clave `datos-v1-AAAA-MM-<hash del código de datos>`:
+(`datos/intermedios`) con la clave `datos-v2-AAAA-MM-<hash del código de datos>`:
 
 - **Push que solo toca `web/`, textos o el generador de páginas** (`exportar/`): la clave no cambia, se
   restaura la caché y solo se corre `python -m municipios sitio` (≈1–2 min).

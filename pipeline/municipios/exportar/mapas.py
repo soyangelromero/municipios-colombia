@@ -112,7 +112,7 @@ def _kb(ruta: Path) -> int:
 
 
 def _escribir_vista_previa(destino: Path, archivos: list[Path]) -> None:
-    """Página de revisión (generada, no versionada) con todos los mapas."""
+    """Página de revisión (datos/mapas/index.html) con todos los mapas."""
     figuras = "\n".join(
         f'<figure><img src="{escape(a.name)}" alt="" loading="lazy">'
         f"<figcaption>{escape(a.stem)} · {_kb(a)} KB</figcaption></figure>"

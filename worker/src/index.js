@@ -3,8 +3,7 @@
 // para que el sitio estático en GitHub Pages pueda contar pedidos sin hosting propio.
 // Guarda solo municipio, dato y un hash de la IP (HMAC con la sal secreta): nunca la IP.
 
-const RE_MUNICIPIO = /^\d{5}$/;
-const RE_DATO = /^[a-z0-9_]{1,60}$/;
+import { DATOS, MUNICIPIOS } from './validos.js';
 
 function cabeceras(env, extra = {}) {
   return {
@@ -20,6 +19,15 @@ function cabeceras(env, extra = {}) {
 
 function responder(env, codigo, cuerpo, extra) {
   return new Response(JSON.stringify(cuerpo), { status: codigo, headers: cabeceras(env, extra) });
+}
+
+/** Red de quien pide: la IPv4 completa o, en IPv6, el prefijo /64 (cada hogar tiene un /64 entero). */
+export function redDe(ip) {
+  if (!ip.includes(':')) return ip;
+  const [inicio, fin] = ip.split('::').map((parte) => (parte ? parte.split(':') : []));
+  const ceros = fin ? Array(Math.max(0, 8 - inicio.length - fin.length)).fill('0') : [];
+  const grupos = [...inicio, ...ceros, ...(fin ?? [])].slice(0, 4);
+  return `${grupos.map((g) => parseInt(g, 16).toString(16)).join(':')}::/64`;
 }
 
 /** HMAC-SHA256 de la IP con la sal secreta, en hexadecimal. */
@@ -55,9 +63,9 @@ async function sumar(request, env, ahora) {
   }
   const municipio = String(datos.municipio ?? '').trim();
   const dato = String(datos.dato ?? '').trim();
-  if (!RE_MUNICIPIO.test(municipio) || !RE_DATO.test(dato)) return responder(env, 422, { error: 'Municipio o dato no válido.' });
+  if (!MUNICIPIOS.has(municipio) || !DATOS.has(dato)) return responder(env, 422, { error: 'Municipio o dato no válido.' });
 
-  const ip = await hashIp(request.headers.get('CF-Connecting-IP') ?? '', env.SAL);
+  const ip = await hashIp(redDe(request.headers.get('CF-Connecting-IP') ?? ''), env.SAL);
   const dias = Number(env.DIAS_APOYOS) || 365;
   const maximo = Number(env.MAX_APOYOS_HORA) || 30;
   await env.DB.prepare('DELETE FROM apoyos WHERE creado < ?').bind(hace(dias * 86400, ahora)).run();
@@ -73,8 +81,8 @@ async function sumar(request, env, ahora) {
 
 async function detalleMunicipio(url, request, env) {
   const municipio = url.searchParams.get('municipio');
-  if (!RE_MUNICIPIO.test(municipio)) return responder(env, 422, { error: 'Municipio no válido.' });
-  const ip = await hashIp(request.headers.get('CF-Connecting-IP') ?? '', env.SAL);
+  if (!MUNICIPIOS.has(municipio)) return responder(env, 422, { error: 'Municipio no válido.' });
+  const ip = await hashIp(redDe(request.headers.get('CF-Connecting-IP') ?? ''), env.SAL);
   const filas = await env.DB.prepare('SELECT dato, COUNT(*) AS n FROM apoyos WHERE municipio = ? GROUP BY dato').bind(municipio).all();
   const mios = await env.DB.prepare('SELECT dato FROM apoyos WHERE municipio = ? AND ip_hash = ?').bind(municipio, ip).all();
   return responder(env, 200, {
