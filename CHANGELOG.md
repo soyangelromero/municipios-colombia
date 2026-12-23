@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Cambiado: logo
+- Logo nuevo: tres municipios vecinos que encajan como en un mapa. Sale de un solo archivo (`assets/img/icono.svg`) en la pestaña, el encabezado y la tarjeta para compartir. La imagen para redes se regeneró y hay ícono para la pantalla de inicio del iPhone.
+
 ### Corregido: «no publica contratos» era falso (índice 0.2)
 - El índice solo miraba SECOP II y ponía 0 a 337 alcaldías, aunque casi todas publican en SECOP I. Ahora se leen y se suman las dos plataformas, también para el número, el valor y la contratación directa. Quedan 5 sin contratos de la alcaldía en 2025: El Cantón del San Pablo, Río Iró, Sabanalarga (Atlántico), Talaigua Nuevo y Unguía.
 - De SECOP I se quitan los contratos repetidos (el 8 % de las filas de 2025) y el cruce es por municipio, porque muchas alcaldías aparecen con el NIT de otra.

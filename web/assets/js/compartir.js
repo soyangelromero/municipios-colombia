@@ -8,6 +8,11 @@ const FORMATOS = [
   { id: 'historias', nombre: 'Historias', ancho: 1080, alto: 1920 },
 ];
 
+// El logo sale del mismo archivo que usa todo el sitio.
+const logo = new Image();
+logo.src = new URL('../img/icono.svg', import.meta.url).href;
+const prepararLogo = () => logo.decode().catch(() => null);
+
 async function cargarFoto(src) {
   if (!src) return null;
   try {
@@ -173,11 +178,7 @@ function dibujar(ctx, info, ancho, alto, foto) {
   ctx.textAlign = 'left';
 
   // Cabecera: marca y departamento.
-  ctx.fillStyle = '#ffd21f';
-  rectRedondeado(ctx, margen, 44, 76, 76, 18);
-  ctx.fill();
-  ctx.fillStyle = '#10211d';
-  [46, 30, 39].forEach((largo, i) => ctx.fillRect(margen + 15, 63 + i * 15, largo, 8));
+  if (logo.naturalWidth) ctx.drawImage(logo, margen, 44, 76, 76);
   ctx.fillStyle = '#f4f5f7';
   ctx.font = '600 38px "Geist", system-ui, sans-serif';
   ctx.fillText('Municipios Colombia', margen + 98, 95);
@@ -272,7 +273,7 @@ function dibujar(ctx, info, ancho, alto, foto) {
 
 /** Vista previa rápida: la misma tarjeta a escala pequeña y sin codificar PNG. */
 export async function vistaPrevia(lienzo, info, ancho, alto, anchoVista = 300) {
-  const [foto] = await Promise.all([fotoDe(info.foto), prepararFuentes()]);
+  const [foto] = await Promise.all([fotoDe(info.foto), prepararFuentes(), prepararLogo()]);
   const escala = anchoVista / ancho;
   lienzo.width = anchoVista;
   lienzo.height = Math.round(alto * escala);
@@ -283,7 +284,7 @@ export async function vistaPrevia(lienzo, info, ancho, alto, anchoVista = 300) {
 
 /** Dibuja la tarjeta completa (ancho × alto) y devuelve un Blob JPEG (≈ 5 veces más liviano que PNG: se comparte más rápido). */
 export async function tarjeta(info, ancho = 1080, alto = 1350) {
-  const [foto] = await Promise.all([fotoDe(info.foto), prepararFuentes()]);
+  const [foto] = await Promise.all([fotoDe(info.foto), prepararFuentes(), prepararLogo()]);
   const lienzo = document.createElement('canvas');
   lienzo.width = ancho;
   lienzo.height = alto;

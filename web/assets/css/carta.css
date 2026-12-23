@@ -36,19 +36,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border-bottom: 1px solid var(--line);
 }
 .top::before { display: none; }
-.logo {
-  display: grid;
-  align-content: center;
-  gap: 3px;
-  width: 30px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: 7px;
-  background: var(--marca);
-}
-.logo i, .logo i:nth-child(n) { width: 100%; height: 3px; border-radius: 1px; background: var(--marca-fg); }
-.logo i:nth-child(2) { width: 65%; }
-.logo i:nth-child(3) { width: 85%; }
+.logo { display: block; width: 30px; height: 30px; }
 .top__nombre, .top__nombre span { font-weight: 650; color: var(--fg); }
 .top__nav { display: flex; align-items: center; gap: 4px; }
 .top__nav a, .top__menu summary, .top__tema {

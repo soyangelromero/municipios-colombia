@@ -94,6 +94,7 @@ def documento(pagina: Pagina, sitio: dict) -> str:
 <meta name="raiz" content="{raiz}">
 {datos_estructurados}
 <link rel="icon" href="{raiz}assets/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{raiz}assets/img/icono-180.png">
 <link rel="preload" href="{raiz}assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="{raiz}assets/css/tokens.css">
@@ -109,7 +110,7 @@ def documento(pagina: Pagina, sitio: dict) -> str:
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="top">
   <a class="top__marca" href="{raiz}" aria-label="{escape(sitio["nombre"])}, inicio">
-    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <img class="logo" src="{raiz}assets/img/icono.svg" width="30" height="30" alt="">
     <span class="top__nombre"><b>Municipios</b> <span>Colombia</span></span>
   </a>
   <nav class="top__nav" aria-label="Principal">
