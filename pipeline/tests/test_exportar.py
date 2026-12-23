@@ -3,6 +3,7 @@ import pytest
 from municipios.exportar import formato
 from municipios.exportar.paginas import sigla, tramo
 from municipios.exportar.plantillas import Pagina, barra, documento, semaforo
+from municipios.exportar.portada import _de_cada
 
 
 @pytest.mark.parametrize(
@@ -113,3 +114,7 @@ def test_documento_incluye_seo_basico():
     assert 'type="application/ld+json"' in html
     sin_indexar = documento(Pagina("404.html", "x", "y", "", indexar=False), sitio)
     assert 'name="robots" content="noindex, follow"' in sin_indexar
+
+
+def test_los_hallazgos_usan_proporciones_faciles_de_decir():
+    assert [_de_cada(x) for x in (0.588, 0.329, 0.874, 0.51)] == [(6, 10), (1, 3), (9, 10), (1, 2)]

@@ -11,6 +11,7 @@ from municipios.exportar.paginas import (
     _ld_sitio,
     _num,
     credito_foto,
+    enlaces_fuente,
     foto_img,
     lectura,
     mapa_en_linea,
@@ -19,75 +20,84 @@ from municipios.exportar.plantillas import Pagina, semaforo, tramo
 from municipios.exportar.silueta import Siluetas
 from municipios.fuentes.divipola import DEPARTAMENTOS
 
+PROPORCIONES = ((1, 4), (1, 3), (1, 2), (2, 3), (3, 4), *((n, 10) for n in range(1, 10)))
 
-def _completo(datos: DatosSitio, codigo: str) -> bool:
-    """Si el municipio tiene todos los componentes: con datos a medias no se destaca a nadie."""
-    pilares = datos.indice[codigo].get("pilares", {}).values()
-    return bool(pilares) and all((p.get("cobertura") or 0) >= 1 for p in pilares)
+
+def _de_cada(parte: float) -> tuple[int, int]:
+    """La proporción fácil de decir más cercana: 0,59 -> (6, 10); 0,33 -> (1, 3)."""
+    return min(PROPORCIONES, key=lambda p: abs(p[0] / p[1] - parte))
 
 
 def _hallazgos(datos: DatosSitio, ranking: list[str]) -> str:
-    """Cuatro lecturas calculadas con los datos vigentes; ninguna está escrita a mano."""
-    lista: list[tuple[str, str, str]] = []
-    # Servicios y Gestión se puntúan por percentil entre pares (promedian 50 por construcción):
-    # entre grupos solo se puede comparar un pilar absoluto, como Transparencia.
-    ciudades = datos.promedios_grupo.get("C", {}).get("T")
-    menores = datos.promedios_grupo.get("G5", {}).get("T")
-    if ciudades is not None and menores is not None and ciudades > menores:
+    """Cuatro hechos que se entienden sin conocer el índice; se calculan con los datos vigentes."""
+
+    def con(indicador: str) -> list[dict]:
+        filas = (datos.indice[c]["datos"] for c in ranking)
+        return [f[indicador] for f in filas if indicador in f]
+
+    lista: list[tuple[str, str, str, list[dict]]] = []
+
+    def proporcion(parte: float, singular: str, plural: str, usados: list[dict]) -> None:
+        n, de = _de_cada(parte)
+        lista.append((str(n), f"de cada {de}", singular if n == 1 else plural, usados))
+
+    contratan = [
+        (f["contratos_valor"], f["pct_contratacion_directa"])
+        for f in (datos.indice[c]["datos"] for c in ranking)
+        if "contratos_valor" in f and "pct_contratacion_directa" in f
+    ]
+    if total := sum(v["valor"] for v, _ in contratan):
+        directa = sum(v["valor"] * p["valor"] / 100 for v, p in contratan)
+        texto = (
+            "que contrataron las alcaldías se {} sin licitación ni concurso. "
+            "Es la contratación directa, que la ley permite en ciertos casos."
+        )
+        proporcion(
+            directa / total,
+            "peso " + texto.format("entregó"),
+            "pesos " + texto.format("entregaron"),
+            [p for _, p in contratan],
+        )
+    if auditadas := con("ita_auditoria"):
+        texto = "menos de 50 sobre 100 en publicar la información que exige la ley."
+        proporcion(
+            sum(d["valor"] < 50 for d in auditadas) / len(auditadas),
+            f"alcaldías que revisó la Procuraduría sacó {texto}",
+            f"alcaldías que revisó la Procuraduría sacaron {texto}",
+            auditadas,
+        )
+    if ingresos := con("dependencia_transferencias"):
+        texto = "de la plata que le giran: más de la mitad de sus ingresos son transferencias, como las de la Nación."
+        proporcion(
+            sum(d["valor"] > 50 for d in ingresos) / len(ingresos),
+            f"municipios vive {texto}",
+            f"municipios viven {texto.replace('le giran', 'les giran')}",
+            ingresos,
+        )
+    homicidios = con("tasa_homicidios")
+    if sin_homicidios := sum(d["valor"] == 0 for d in homicidios):
+        desde, _, hasta = homicidios[0]["periodo"].partition("-")
         lista.append(
             (
-                _num(ciudades - menores, 0),
-                f"puntos de Transparencia separan a las ciudades ({_num(ciudades, 0)}) de los "
-                f"municipios con menos capacidades ({_num(menores, 0)}).",
-                "metodologia/#pares",
-            )
-        )
-    altos = sum(1 for c in ranking if datos.indice[c]["semaforo"] == "verde")
-    if ranking:
-        lista.append(
-            (
-                f"{100 * altos / len(ranking):.0f} %",
-                f"de los municipios llega al nivel alto: {formato.numero(altos)} de "
-                f"{formato.numero(len(ranking))}.",
-                "ranking/",
-            )
-        )
-    con_menos = [c for c in ranking if datos.indice[c].get("grupo") == "G5"]
-    if con_menos:
-        c = con_menos[0]
-        m, puesto = datos.municipios[c], datos.indice[c]["puesto"]["nacional"]
-        lista.append(
-            (
-                f"{puesto}.º",
-                f"puesto del país para {m.nombre} ({m.departamento}), del grupo de "
-                "municipios con menos capacidades.",
-                f"m/{m.slug}/",
-            )
-        )
-    brechas = []
-    for cod, municipios in datos.por_departamento().items():
-        orden = sorted(
-            (v, m.divipola)
-            for m in municipios
-            if (v := datos.valor(m.divipola, "indice")) is not None and _completo(datos, m.divipola)
-        )
-        if len(orden) > 1:
-            brechas.append((orden[-1][0] - orden[0][0], cod, orden[0][1], orden[-1][1]))
-    if brechas:
-        brecha, cod, peor, mejor = max(brechas)
-        nombre, slug = DEPARTAMENTOS[cod]
-        lista.append(
-            (
-                _num(brecha, 0),
-                f"puntos separan a {datos.municipios[mejor].nombre} de {datos.municipios[peor].nombre}: "
-                f"{nombre} tiene la mayor brecha entre municipios con datos completos.",
-                f"d/{slug}/",
+                formato.numero(sin_homicidios),
+                "municipios" if sin_homicidios > 1 else "municipio",
+                f"sin un solo homicidio registrado entre {desde} y {hasta}.",
+                homicidios,
             )
         )
     return "".join(
-        f'<li><a href="{ruta}"><strong>{escape(cifra)}</strong><span>{escape(texto)}</span></a></li>'
-        for cifra, texto, ruta in lista
+        f"<li><strong>{escape(cifra)} <small>{escape(unidad)}</small></strong>"
+        f"<p>{escape(texto)}</p><small>{_origen(datos, usados)}</small></li>"
+        for cifra, unidad, texto, usados in lista
     )
+
+
+def _origen(datos: DatosSitio, usados: list[dict]) -> str:
+    """Fuentes y período de un hallazgo: «SECOP I · SECOP II, 2025»."""
+    claves = sorted({c for d in usados for c in d["fuentes"] if not c.startswith("dane_")})
+    anios = sorted({a for d in usados for a in d["periodo"].split("-")})
+    periodo = anios[0] if len(anios) == 1 else f"{anios[0]} a {anios[-1]}"
+    return f"{enlaces_fuente(datos, claves)}, {periodo}"
 
 
 def _departamentos(datos: DatosSitio) -> str:
@@ -179,8 +189,14 @@ def inicio(datos: DatosSitio, dir_mapas: Path) -> Pagina:
 </section>
 
 <section class="sc" aria-labelledby="t-hallazgos">
-  <h2 id="t-hallazgos">Lo que muestran los datos</h2>
+  <h2 id="t-hallazgos">Los municipios de Colombia en cuatro datos</h2>
   <ul class="hz">{_hallazgos(datos, ranking)}</ul>
+</section>
+
+<section class="sc" aria-labelledby="t-mide">
+  <div class="sc__cab"><h2 id="t-mide">Qué mide el índice</h2>
+    <p>A cada municipio le ponemos una nota de 0 a 100: entre más alta, mejor. Junta cuatro temas, y el ancho de cada bloque es lo que pesa. <a href="metodologia/">Cómo se calcula, paso a paso</a></p></div>
+  <ol class="ps">{pesos}</ol>
 </section>
 
 <section class="sc" aria-labelledby="t-dep">
@@ -202,12 +218,6 @@ def inicio(datos: DatosSitio, dir_mapas: Path) -> Pagina:
   <label class="vp-filtro"><span>Departamento</span><span class="sel"><select data-vp-dep><option value="">Todo el país</option></select></span></label>
   <div class="vp-tk" data-vp-cinta aria-live="polite" hidden></div>
   <div data-vp-cuerpo><p class="nota">Elige un municipio y pide los datos que quieres que su alcaldía publique. <a href="ranking/">Ver el ranking completo</a>.</p></div>
-</section>
-
-<section class="sc" aria-labelledby="t-mide">
-  <div class="sc__cab"><h2 id="t-mide">Qué mide el índice</h2>
-    <p>Un número de 0 a 100. El ancho de cada bloque es lo que pesa. <a href="metodologia/">Cómo se calcula, paso a paso</a></p></div>
-  <ol class="ps">{pesos}</ol>
 </section>
 """
     return Pagina(

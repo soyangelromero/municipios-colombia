@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Cambiado: la portada empieza por lo que se entiende sin conocer el índice
+- «Lo que muestran los datos» hablaba de puntos, niveles y grupos. Ahora son cuatro hechos en lenguaje común (contratación, transparencia, ingresos y homicidios), cada uno con su fuente. «Qué mide el índice» sube, antes de la primera sección que lo usa.
+
 ### Cambiado: logo
 - Logo nuevo: tres municipios vecinos que encajan como en un mapa. Sale de un solo archivo (`assets/img/icono.svg`) en la pestaña, el encabezado y la tarjeta para compartir. La imagen para redes se regeneró y hay ícono para la pantalla de inicio del iPhone.
 
