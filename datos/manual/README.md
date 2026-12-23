@@ -1,6 +1,6 @@
 # Datos curados a mano
 
-Aquí viven los archivos que **no salen de una API** y que revisa una persona. Se versionan con git y se publican bajo CC BY 4.0.
+Aquí viven los archivos que **no salen de una API** y que revisa una persona. Se versionan con git y se publican bajo CC BY-SA 4.0.
 
 | Archivo (fase) | Contenido |
 |---|---|

@@ -101,5 +101,5 @@ Sin token, la API de datos.gov.co funciona, pero con un límite de peticiones m�
 ## Licencias
 
 - Código: [MIT](LICENSE).
-- Datos propios (relevamientos, cálculos e índice): [CC BY 4.0](LICENSE-DATA.md).
+- Datos propios (relevamientos, cálculos e índice): [CC BY-SA 4.0](LICENSE-DATA.md).
 - Los datos de terceros conservan la licencia de su fuente, citada en cada valor.

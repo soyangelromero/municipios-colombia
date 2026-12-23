@@ -258,7 +258,7 @@ def _ld_sitio(datos: DatosSitio) -> list[dict]:
                 "municipios de Colombia, con la fuente oficial de cada dato."
             ),
             "url": base,
-            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
             "isAccessibleForFree": True,
             "inLanguage": s["idioma"],
             "dateModified": s["actualizado"],
@@ -1088,7 +1088,7 @@ def acerca(datos: DatosSitio) -> Pagina:
 </section>
 <section>
   <h2>Código y datos abiertos</h2>
-  <p>El código está en <a href="{escape(s["repositorio"])}">GitHub</a> bajo licencia MIT. Los datos propios (relevamientos, cálculos e índice) se publican bajo CC BY 4.0. Los datos de terceros conservan la licencia de su fuente.</p>
+  <p>El código está en <a href="{escape(s["repositorio"])}">GitHub</a> bajo licencia MIT. Los datos propios (relevamientos, cálculos e índice) se publican bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license noopener">CC BY-SA 4.0</a>: puedes usarlos y adaptarlos si citas la fuente y compartes lo que adaptes con la misma licencia. Los datos de terceros conservan la licencia de su fuente.</p>
   <p>¿Quieres ayudar? Lee la <a href="{escape(s["repositorio"])}/blob/main/CONTRIBUTING.md">guía para contribuir</a>.</p>
 </section>
 <section id="contacto">

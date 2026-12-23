@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Cambiado: licencia de los datos
+- Los datos propios (relevamientos, cálculos e índice) pasan de CC BY 4.0 a CC BY-SA 4.0, la misma licencia de los conjuntos de datos.gov.co con los que se calculan. El código sigue bajo MIT.
+
 ### Cambiado: identidad propia, «la carta geográfica»
 - Portada con el mapa de todos los municipios, cinco capas y acercamiento al departamento; hallazgos calculados con los datos; departamentos con su rango y el mejor municipio de cada grupo. Salen la introducción animada, el carrusel y la lista repetida.
 - Ficha con lo principal en la primera pantalla (índice, pilares, comparación con sus pares, lo más fuerte y lo más débil) e índice fijo de secciones.
