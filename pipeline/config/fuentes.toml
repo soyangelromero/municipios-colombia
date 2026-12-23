@@ -88,6 +88,14 @@ conjunto = "9axr-9gnb"
 licencia = "CC BY-SA 4.0"
 oficial = true
 
+[cce_secop1_procesos]
+organismo = "Agencia Nacional de Contratación Pública – Colombia Compra Eficiente"
+titulo = "SECOP I – Procesos de Compra Pública"
+url = "https://www.datos.gov.co/d/f789-7hwg"
+conjunto = "f789-7hwg"
+licencia = "CC BY-SA 4.0"
+oficial = true
+
 [cce_secop2_contratos]
 organismo = "Agencia Nacional de Contratación Pública – Colombia Compra Eficiente"
 titulo = "SECOP II – Contratos Electrónicos"

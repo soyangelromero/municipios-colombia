@@ -58,7 +58,7 @@ function fila(x, i) {
 
 function vacio() {
   return `<div class="vp-vacio"><h3>Sé el primero: <span>elige tu municipio</span></h3>
-    <p>Todavía hay pocos pedidos${estado.dep ? ' en este departamento' : ''}. Busca tu municipio, mira qué datos no encontramos en su sitio y súmate al pedido.</p>
+    <p>Todavía hay pocos pedidos${estado.dep ? ' en este departamento' : ''}. Busca tu municipio y pide los datos que quieres que su alcaldía publique.</p>
     <div class="vp-buscar"><input type="search" data-vp-q placeholder="Escribe el nombre de tu municipio" autocomplete="off" aria-label="Buscar municipio"><ul data-vp-ql hidden></ul></div></div>`;
 }
 

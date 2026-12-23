@@ -66,6 +66,10 @@ def contrato(nit, anio, modalidad, contratos, valor):
     }
 
 
+def por_nit(fila):
+    return {"890905211": "05001"}.get(fila["nit_entidad"])
+
+
 def test_secop_identifica_alcaldias_por_nombre_y_ciudad(cruce):
     entidades = [
         {"nit_entidad": "890905211", "nombre_entidad": "ALCALDIA DE MEDELLIN",
@@ -90,7 +94,7 @@ def test_secop_suma_por_alcaldia_y_separa_contratacion_directa():
         contrato("890905211", 2026, "Mínima cuantía", 1, 50),
         contrato("800000001", 2025, "Contratación directa", 99, 99),  # no es alcaldía
     ]
-    resultado = secop.normalizar(filas, {"890905211": "05001"}, hoy=date(2026, 10, 14))
+    resultado = secop.normalizar(filas, por_nit, hoy=date(2026, 10, 14))
     valores = {(o.indicador, o.periodo): o.valor for o in resultado.observaciones}
     assert valores[("contratos_numero", "2025")] == 12
     assert valores[("contratos_valor", "2025")] == 6000
@@ -98,3 +102,60 @@ def test_secop_suma_por_alcaldia_y_separa_contratacion_directa():
     assert valores[("contratos_directa_valor", "2025")] == 1000
     assert valores[("contratos_numero", "2026-01/2026-10")] == 1
     assert ("contratos_directa_numero", "2026-01/2026-10") not in valores
+
+
+def test_secop_no_suma_valores_imposibles_pero_si_cuenta_el_contrato():
+    cien_mil_millones = 100_000_000_000
+    filas = [contrato("890905211", 2025, "Contratación directa", 3, cien_mil_millones + 500)]
+    grandes = [contrato("890905211", 2025, "Contratación directa", 1, cien_mil_millones)]
+    resultado = secop.normalizar(
+        filas,
+        por_nit,
+        hoy=date(2026, 10, 14),
+        grandes=grandes,
+        gastos={("05001", 2025): 9_000_000_000},
+        prefijo="secop1_",
+        fuente=secop.FUENTE_1,
+    )
+    valores = {o.indicador: o.valor for o in resultado.observaciones}
+    assert valores["secop1_contratos_numero"] == 3
+    assert valores["secop1_contratos_valor"] == 500
+    assert valores["secop1_contratos_directa_valor"] == 500
+    assert valores["secop1_contratos_descartados"] == 1
+    assert {o.fuente for o in resultado.observaciones} == {secop.FUENTE_1}
+
+
+def test_secop_valor_imposible():
+    gasto = 50_000_000_000
+    assert secop.valor_imposible(gasto + 1, "Licitación pública", gasto)
+    assert not secop.valor_imposible(gasto - 1, "Licitación pública", gasto)
+    assert not secop.valor_imposible(gasto * 9, "Licitación pública", None)  # sin cuentas
+    assert secop.valor_imposible(1_200_000_000, "Mínima cuantía", gasto)
+    assert secop.valor_imposible(1_200_000_000, "Contratación Mínima Cuantía", gasto)
+
+
+def test_secop1_cuenta_una_vez_el_contrato_repetido():
+    filas = [{"uid": "a", "valor": "5"}, {"uid": "a", "valor": "5"}, {"uid": "b", "valor": "7"}]
+    assert [f["valor"] for f in secop.sin_repetir(filas).values()] == ["5", "7"]
+
+
+def test_secop1_cruza_por_municipio_aunque_el_nit_sea_de_otra_alcaldia(cruce):
+    fila = secop._como_secop2(
+        {
+            "nit_de_la_entidad": "890981150",  # el de Apartadó
+            "nombre_entidad": "ANTIOQUIA - ALCALDÍA MUNICIPIO DE MEDELLÍN",
+            "departamento_entidad": "Antioquia",
+            "municipio_entidad": "Medellín",
+            "anno_firma_contrato": "2025",
+            "modalidad_de_contratacion": "Contratación Directa (Ley 1150 de 2007)",
+            "valor": "80",
+        }
+    )
+    resultado = secop.normalizar([fila], lambda f: secop.alcaldia(f, cruce), hoy=date(2026, 10, 14))
+    assert {o.divipola for o in resultado.observaciones} == {"05001"}
+    assert {o.indicador: o.valor for o in resultado.observaciones} == {
+        "contratos_numero": 1,
+        "contratos_valor": 80,
+        "contratos_directa_numero": 1,
+        "contratos_directa_valor": 80,
+    }

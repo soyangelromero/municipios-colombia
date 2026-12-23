@@ -44,7 +44,7 @@ La lista completa, con etiqueta, unidad y sentido, está en [`pipeline/config/in
 | Transparencia | `ita_autodiagnostico`, `ita_auditoria`, `indice_gobierno_digital`, `politica_gobierno_digital` | año (`2019-S2` para el semestre del ITA) |
 | Institucional | `furag_desempeno_institucional`, `furag_control_interno`, `furag_publicacion_contractual`, `furag_estado_abierto` | vigencia |
 | Finanzas | `gasto_*`, `presupuesto_gastos_definitivo`, `ingresos_*`, `transferencias_corrientes`, `recursos_capital` | año o rango parcial |
-| Contratación | `contratos_numero`, `contratos_valor`, `contratos_directa_numero`, `contratos_directa_valor` | año o rango parcial |
+| Contratación | `contratos_numero`, `contratos_valor`, `contratos_directa_numero`, `contratos_directa_valor`, `contratos_descartados` (SECOP II) y los mismos con prefijo `secop1_` (SECOP I) | año o rango parcial |
 | Educación | `educacion_cobertura_neta`, `educacion_cobertura_bruta`, `educacion_desercion`, `educacion_reprobacion` | año |
 | Salud | `afiliados_subsidiado`, `afiliados_contributivo` | mes de actualización (`AAAA-MM`) |
 

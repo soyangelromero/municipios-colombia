@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Corregido: «no publica contratos» era falso (índice 0.2)
+- El índice solo miraba SECOP II y ponía 0 a 337 alcaldías, aunque casi todas publican en SECOP I. Ahora se leen y se suman las dos plataformas, también para el número, el valor y la contratación directa. Quedan 5 sin contratos de la alcaldía en 2025: El Cantón del San Pablo, Río Iró, Sabanalarga (Atlántico), Talaigua Nuevo y Unguía.
+- De SECOP I se quitan los contratos repetidos (el 8 % de las filas de 2025) y el cruce es por municipio, porque muchas alcaldías aparecen con el NIT de otra.
+- Efecto con los datos del 22 de diciembre de 2026: el promedio pasa de 63,0 a 65,0; 236 municipios suben más de 5 puntos, ninguno baja más de 5 y 82 cambian de nivel.
+- No se suma el valor de los contratos imposibles (más que todo el gasto anual del municipio, o mínimas cuantías de más de $1.000 millones). La ficha avisa cuántos quedaron fuera.
+- «Lo más fuerte» de cada ficha ya no muestra lo que cumple más de la mitad de los municipios.
+
+### Corregido: pedir datos sin haber revisado el sitio
+- «Súmate al pedido» decía «No encontramos estos datos» de alcaldías cuyo sitio web nadie había revisado. Ahora lo dice solo si hubo revisión; en las demás, pregunta qué quieres que se publique. Si la revisión encontró todo, también lo dice.
+
 ### Cambiado: licencia de los datos
 - Los datos propios (relevamientos, cálculos e índice) pasan de CC BY 4.0 a CC BY-SA 4.0, la misma licencia de los conjuntos de datos.gov.co con los que se calculan. El código sigue bajo MIT.
 

@@ -138,6 +138,19 @@ class DatosSitio:
             for grupo, lista in codigos.items()
         }
 
+    @cached_property
+    def cumplidos_por_casi_todos(self) -> set[str]:
+        """Componentes en los que más de la mitad de los municipios llega al máximo.
+
+        Cumplirlos no distingue a nadie: la ficha no los presenta como fortaleza.
+        """
+        puntajes: dict[str, list[float]] = defaultdict(list)
+        for fila in self.indice.values():
+            for id_, componente in fila.get("componentes", {}).items():
+                if componente.get("puntaje") is not None:
+                    puntajes[id_].append(componente["puntaje"])
+        return {id_ for id_, v in puntajes.items() if sum(x >= 99 for x in v) > len(v) / 2}
+
     def tramos(self, codigos: list[str], campo: str = "indice") -> list[int]:
         """Cuántos municipios hay en cada tramo de la escala de color (de menor a mayor)."""
         conteo = [0] * (len(CORTES_ESCALA) + 1)

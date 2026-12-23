@@ -76,7 +76,7 @@ FUENTES: dict[str, tuple[ModuleType, str]] = {
     "gobierno_digital": (gobierno_digital, "Índice de Gobierno Digital (MinTIC)"),
     "desempeno_institucional": (furag, "FURAG: desempeño institucional (Función Pública)"),
     "finanzas": (cuipo, "Ejecución presupuestal CUIPO (Contraloría)"),
-    "contratacion": (secop, "Contratos de las alcaldías en SECOP II"),
+    "contratacion": (secop, "Contratos de las alcaldías en SECOP I y II"),
     "educacion": (educacion, "Cobertura y deserción escolar (MEN)"),
     "salud": (salud, "Afiliados al sistema de salud (ADRES)"),
 }

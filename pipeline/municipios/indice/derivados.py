@@ -154,18 +154,31 @@ class Calculadora:
         if anio is None:
             return
         per = str(anio)
-        numero = self._anual(codigo, "contratos_numero", anio) or 0
-        d["publica_secop"] = Dato(100.0 if numero > 0 else 0.0, per, ("cce_secop2_contratos",))
-        if numero <= 0:
+        # Cada alcaldía publica en SECOP I, en SECOP II o en ambos: se suman.
+        plataformas = {"cce_secop1_procesos": "secop1_", "cce_secop2_contratos": ""}
+
+        def total(indicador: str) -> float:
+            return sum(self._anual(codigo, p + indicador, anio) or 0 for p in plataformas.values())
+
+        fuentes = tuple(
+            fuente
+            for fuente, prefijo in plataformas.items()
+            if self._anual(codigo, prefijo + "contratos_numero", anio)
+        )
+        numero = total("contratos_numero")
+        d["publica_secop"] = Dato(100.0 if fuentes else 0.0, per, fuentes or tuple(plataformas))
+        if not fuentes:
             return
-        valor = self._anual(codigo, "contratos_valor", anio) or 0
-        d["contratos_numero"] = Dato(numero, per, ("cce_secop2_contratos",))
-        d["contratos_valor"] = Dato(valor, per, ("cce_secop2_contratos",))
-        directa = self._anual(codigo, "contratos_directa_valor", anio) or 0
-        if valor > 0:
-            d["pct_contratacion_directa"] = Dato(
-                round(100 * directa / valor, 2), per, ("cce_secop2_contratos",)
-            )
+        d["contratos_numero"] = Dato(numero, per, fuentes)
+        valor = total("contratos_valor")
+        if valor <= 0:
+            return
+        d["contratos_valor"] = Dato(valor, per, fuentes)
+        d["pct_contratacion_directa"] = Dato(
+            round(100 * total("contratos_directa_valor") / valor, 2), per, fuentes
+        )
+        if descartados := total("contratos_descartados"):
+            d["contratos_descartados"] = Dato(descartados, per, fuentes)
 
     def _salud(self, codigo: str, d: dict[str, Dato]) -> None:
         sub = self.a.ultimo(codigo, "afiliados_subsidiado")

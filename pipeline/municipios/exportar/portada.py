@@ -198,10 +198,10 @@ def inicio(datos: DatosSitio, dir_mapas: Path) -> Pagina:
 
 <section class="sc vp" id="vecinos-piden" data-vecinos aria-labelledby="vp-t">
   <div class="sc__cab"><h2 id="vp-t">Lo que más piden los vecinos</h2>
-    <p>Datos que no encontramos en el sitio web de la alcaldía. Cada persona cuenta una vez. No mide calidad ni acusa a nadie.</p></div>
+    <p>Datos que la gente quiere que su alcaldía publique. Cada persona cuenta una vez. No mide calidad ni acusa a nadie.</p></div>
   <label class="vp-filtro"><span>Departamento</span><span class="sel"><select data-vp-dep><option value="">Todo el país</option></select></span></label>
   <div class="vp-tk" data-vp-cinta aria-live="polite" hidden></div>
-  <div data-vp-cuerpo><p class="nota">Elige un municipio, mira qué datos no encontramos en su sitio y súmate al pedido. <a href="ranking/">Ver el ranking completo</a>.</p></div>
+  <div data-vp-cuerpo><p class="nota">Elige un municipio y pide los datos que quieres que su alcaldía publique. <a href="ranking/">Ver el ranking completo</a>.</p></div>
 </section>
 
 <section class="sc" aria-labelledby="t-mide">

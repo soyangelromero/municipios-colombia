@@ -169,7 +169,7 @@ unidad = "pesos corrientes"
 sentido = "contexto"
 fuente = "cgr_cuipo_ingresos"
 
-# --- Contratación (SECOP II, alcaldía) ---
+# --- Contratación (SECOP I y II, alcaldía): el índice suma las dos plataformas ---
 [contratos_numero]
 etiqueta = "Contratos firmados"
 unidad = "contratos"
@@ -193,6 +193,42 @@ etiqueta = "Valor contratado por contratación directa"
 unidad = "pesos corrientes"
 sentido = "contexto"
 fuente = "cce_secop2_contratos"
+
+[contratos_descartados]
+etiqueta = "Contratos con un valor imposible, que no se suma"
+unidad = "contratos"
+sentido = "contexto"
+fuente = "cce_secop2_contratos"
+
+[secop1_contratos_numero]
+etiqueta = "Contratos firmados (SECOP I)"
+unidad = "contratos"
+sentido = "contexto"
+fuente = "cce_secop1_procesos"
+
+[secop1_contratos_valor]
+etiqueta = "Valor de los contratos firmados (SECOP I)"
+unidad = "pesos corrientes"
+sentido = "contexto"
+fuente = "cce_secop1_procesos"
+
+[secop1_contratos_directa_numero]
+etiqueta = "Contratos por contratación directa (SECOP I)"
+unidad = "contratos"
+sentido = "contexto"
+fuente = "cce_secop1_procesos"
+
+[secop1_contratos_directa_valor]
+etiqueta = "Valor contratado por contratación directa (SECOP I)"
+unidad = "pesos corrientes"
+sentido = "contexto"
+fuente = "cce_secop1_procesos"
+
+[secop1_contratos_descartados]
+etiqueta = "Contratos con un valor imposible, que no se suma (SECOP I)"
+unidad = "contratos"
+sentido = "contexto"
+fuente = "cce_secop1_procesos"
 
 # --- Educación (MEN) ---
 [educacion_cobertura_neta]
@@ -294,7 +330,7 @@ etiqueta = "Contratación directa"
 unidad = "% del valor contratado"
 sentido = "menor_mejor"
 fuente = "cce_secop2_contratos"
-descripcion = "Valor de los contratos por contratación directa ÷ valor total contratado × 100."
+descripcion = "Valor de los contratos por contratación directa ÷ valor total contratado × 100, en SECOP I y II."
 
 [reporta_cuipo]
 etiqueta = "Reporta su ejecución presupuestal (CUIPO)"
@@ -303,7 +339,7 @@ sentido = "mayor_mejor"
 fuente = "cgr_cuipo_gastos"
 
 [publica_secop]
-etiqueta = "Publica contratos en SECOP II"
+etiqueta = "Publica contratos en SECOP"
 unidad = "sí/no"
 sentido = "mayor_mejor"
 fuente = "cce_secop2_contratos"

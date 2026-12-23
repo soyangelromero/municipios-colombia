@@ -1,7 +1,7 @@
 # Índice municipal: única fuente de verdad. El cálculo (pipeline/municipios/indice/) y la página
 # de metodología se generan desde este archivo; cambiar algo aquí exige anotarlo en CHANGELOG.md.
 
-version = "0.1"
+version = "0.2"
 nombre = "Índice municipal"
 
 # Semáforo sobre el índice final (0 a 100).
@@ -60,7 +60,7 @@ si_falta = 0
 
 [[pilares.T.componentes]]
 id = "publica_secop"
-nombre = "Publica sus contratos en SECOP II"
+nombre = "Publica sus contratos en SECOP (I o II)"
 peso = 1
 puntaje = "absoluto"
 sentido = "mayor_mejor"

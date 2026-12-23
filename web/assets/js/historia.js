@@ -76,7 +76,8 @@ const SIGLAS = {
   mintic_: 'MinTIC',
   funcion_publica_: 'Función Pública',
   cgr_: 'Contraloría (CUIPO)',
-  cce_: 'SECOP II',
+  cce_secop1: 'SECOP I',
+  cce_secop2: 'SECOP II',
   men_: 'MinEducación',
   adres_: 'ADRES',
   dnp_: 'DNP',
@@ -175,12 +176,14 @@ function botonPedir() {
   return `<div class="hi-pedir"><button type="button" class="pill pill--claro" data-pedir>${ICONO_ALTAVOZ}<b>Súmate al pedido</b><span class="mono" data-pedir-n hidden></span></button></div>`;
 }
 
-/** Datos de transparencia que no encontramos: criterios no hallados por el robot y cifras sin dato. */
-function datosPendientes(m, idx) {
+/** ¿El robot alcanzó a leer el sitio de la alcaldía? Si no, no se puede decir que algo «no se encontró». */
+const sitioRevisado = (m) => (m.auto?.criterios ?? []).some(([, r]) => r === 'enlace_encontrado' || r === 'no_encontrado');
+
+/** Datos que se pueden pedir: los no hallados si el sitio se revisó; si no, todos, sin afirmar que falten. */
+function datosPendientes(m) {
   const faltan = new Set((m.auto?.criterios ?? []).filter(([, r]) => r === 'no_encontrado').map(([c]) => c));
-  const criterios = Object.keys(CRITERIOS).filter((c) => (m.auto ? faltan.has(c) : true)).map((c) => ({ id: c, nombre: CRITERIOS[c] }));
-  const cifras = (idx.pilares.find((p) => p.id === 'T')?.componentes ?? []).filter((c) => !m.datos[c.id]).map((c) => ({ id: c.id, nombre: c.nombre }));
-  return [...criterios, ...cifras];
+  const revisado = sitioRevisado(m);
+  return Object.keys(CRITERIOS).filter((c) => !revisado || faltan.has(c)).map((c) => ({ id: c, nombre: CRITERIOS[c] }));
 }
 
 async function mostrarPedidos() {
@@ -193,13 +196,13 @@ async function mostrarPedidos() {
 }
 
 async function pedirActual(boton) {
-  const { m, ctx } = abierta;
+  const { m } = abierta;
   const hayPausa = abierta.pausado;
   if (!hayPausa) pausa(true, true);
   boton.addEventListener('pedido', mostrarPedidos, { once: true });
   await abrirHojaPedido(
-    { codigo: m.codigo, nombre: m.nombre, slug: m.slug, revision: m.auto?.fecha, reportar: m.reportar },
-    datosPendientes(m, ctx.idx),
+    { codigo: m.codigo, nombre: m.nombre, slug: m.slug, revision: sitioRevisado(m) ? m.auto.fecha : null, reportar: m.reportar },
+    datosPendientes(m),
     boton,
   );
   if (abierta && !hayPausa) pausa(false, true);

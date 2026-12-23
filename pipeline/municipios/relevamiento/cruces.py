@@ -7,7 +7,7 @@ sin verificación humana: que una fuente nacional tenga el dato no prueba que la
 publique en su propio sitio, solo que existe.
 
 Fuentes usadas (todas en datos.gov.co, sin raspar páginas):
-- SECOP II (Colombia Compra Eficiente) -> contratación; sale de datos/intermedios/contratacion.json.
+- SECOP I y II (Colombia Compra Eficiente) -> contratación, de datos/intermedios/contratacion.json.
 - SIGEP II (Función Pública), «Caracterización del Empleo Público» -> directorio y salarios.
 - Catálogo de datos.gov.co -> los conjuntos que la propia alcaldía publica como entidad
   (datos abiertos, y los criterios cuyo nombre aparezca en el título de un conjunto).
@@ -32,7 +32,11 @@ from municipios.relevamiento.criterios import CRITERIOS, clasificar
 
 log = logging.getLogger(__name__)
 
-URL_SECOP = "https://www.datos.gov.co/d/jbjy-vk9h"
+# Indicador de cada plataforma → (nombre, conjunto de datos).
+SECOP = {
+    "contratos_numero": ("SECOP II", "https://www.datos.gov.co/d/jbjy-vk9h"),
+    "secop1_contratos_numero": ("SECOP I", "https://www.datos.gov.co/d/f789-7hwg"),
+}
 CONJUNTO_SIGEP = "h8rs-jxum"
 URL_SIGEP = f"https://www.datos.gov.co/d/{CONJUNTO_SIGEP}"
 URL_CATALOGO = "https://api.us.socrata.com/api/catalog/v1"
@@ -62,25 +66,27 @@ def _moneda(valor: float) -> str:
 
 
 def cruces_secop(observaciones: Iterable[dict[str, Any]], anio_actual: int) -> Cruces:
-    """Contratación: alcaldías con contratos firmados en SECOP II el año pasado o este."""
-    ultimo: dict[str, tuple[str, float]] = {}
+    """Contratación: alcaldías con contratos firmados en SECOP I o II el año pasado o este."""
+    ultimo: dict[str, tuple[str, float, str]] = {}
     for o in observaciones:
-        if o.get("indicador") != "contratos_numero" or not o.get("valor"):
+        if o.get("indicador") not in SECOP or not o.get("valor"):
             continue
         periodo = str(o["periodo"])
         if not periodo.isdigit() or int(periodo) < anio_actual - 1:
             continue
-        if o["divipola"] not in ultimo or periodo > ultimo[o["divipola"]][0]:
-            ultimo[o["divipola"]] = (periodo, o["valor"])
+        nuevo = (periodo, o["valor"], o["indicador"])
+        ultimo[o["divipola"]] = max(ultimo.get(o["divipola"], nuevo), nuevo)
     return {
         codigo: {
             "contratacion": Evidencia(
-                URL_SECOP,
-                f"SECOP II: {int(valor):,} contratos firmados en {periodo}".replace(",", "."),
+                SECOP[indicador][1],
+                f"{SECOP[indicador][0]}: {int(valor):,} contratos firmados en {periodo}".replace(
+                    ",", "."
+                ),
                 "cruce_secop",
             )
         }
-        for codigo, (periodo, valor) in ultimo.items()
+        for codigo, (periodo, valor, indicador) in ultimo.items()
     }
 
 

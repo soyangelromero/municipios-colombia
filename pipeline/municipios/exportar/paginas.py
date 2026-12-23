@@ -33,7 +33,8 @@ SIGLAS = {
     "mintic_": "MinTIC",
     "funcion_publica_": "Función Pública",
     "cgr_": "Contraloría (CUIPO)",
-    "cce_": "SECOP II",
+    "cce_secop1": "SECOP I",
+    "cce_secop2": "SECOP II",
     "men_": "MinEducación",
     "adres_": "ADRES",
     "dnp_": "DNP",
@@ -59,6 +60,16 @@ def _peso(valor: float) -> str:
 
 def _num(valor: float | None, decimales: int = 1) -> str:
     return formato.numero(valor, decimales) if valor is not None else "—"
+
+
+def _nota_descartados(fila: dict) -> str:
+    """Avisa cuántos contratos quedaron fuera de la suma por tener un valor imposible."""
+    dato = fila.get("datos", {}).get("contratos_descartados")
+    if not dato:
+        return ""
+    n = int(dato["valor"])
+    cuantos = "1 contrato" if n == 1 else f"{n} contratos"
+    return f" · Sin sumar {cuantos} con un valor imposible en SECOP"
 
 
 # --- piezas compartidas ---------------------------------------------------------------------
@@ -418,11 +429,11 @@ TITULOS_CAP = {
 }
 
 
-def _componentes(datos: DatosSitio, codigo: str) -> list[tuple[str, str, float]]:
-    """(id del pilar, nombre, puntaje) de los componentes con puntaje, de mayor a menor."""
+def _componentes(datos: DatosSitio, codigo: str) -> list[tuple[str, str, float, str]]:
+    """(id del pilar, nombre, puntaje, id) de los componentes con puntaje, de mayor a menor."""
     puntajes = datos.indice[codigo].get("componentes", {})
     lista = [
-        (p.id, c.nombre, puntajes[c.id]["puntaje"])
+        (p.id, c.nombre, puntajes[c.id]["puntaje"], c.id)
         for p in datos.config.pilares
         for c in p.componentes
         if puntajes.get(c.id, {}).get("puntaje") is not None
@@ -587,7 +598,8 @@ def ficha(datos: DatosSitio, codigo: str, dir_mapas: Path | None = None) -> Pagi
         contexto.append(
             f"<div><dt>{escape(ficha_ind.etiqueta)}</dt>"
             f"<dd>{escape(formato.segun_unidad(dato['valor'], ficha_ind.unidad))}"
-            f"<small>{escape(formato.periodo(dato['periodo']))} · {enlaces_fuente(datos, dato['fuentes'])}</small></dd></div>"
+            f"<small>{escape(formato.periodo(dato['periodo']))} · {enlaces_fuente(datos, dato['fuentes'])}"
+            f"{_nota_descartados(fila) if ind == 'contratos_valor' else ''}</small></dd></div>"
         )
 
     reportar = url_reporte(datos, codigo)
@@ -623,12 +635,13 @@ def ficha(datos: DatosSitio, codigo: str, dir_mapas: Path | None = None) -> Pagi
         if m.tiene_alcaldia
     )
     componentes = _componentes(datos, codigo)
+    fuertes = [c for c in componentes if c[3] not in datos.cumplidos_por_casi_todos]
     extremos = (
         '<dl class="fm__extremos">'
-        f'<div><dt>Lo más fuerte</dt><dd><a href="#cap-{componentes[0][0]}">{escape(componentes[0][1])}</a></dd></div>'
+        f'<div><dt>Lo más fuerte</dt><dd><a href="#cap-{fuertes[0][0]}">{escape(fuertes[0][1])}</a></dd></div>'
         f'<div><dt>Lo más débil</dt><dd><a href="#cap-{componentes[-1][0]}">{escape(componentes[-1][1])}</a></dd></div>'
         "</dl>"
-        if len(componentes) > 1
+        if len(fuertes) > 1
         else ""
     )
     if fila.get("indice") is None:
@@ -1017,7 +1030,8 @@ def metodologia(datos: DatosSitio) -> Pagina:
   <ul>
     <li>El autodiagnóstico del ITA lo reporta la propia alcaldía y la mayoría declara 99 o 100; por eso pesa poco frente a la auditoría de la Procuraduría.</li>
     <li>Todavía no hay datos de acueducto, alcantarillado ni calidad del agua (no hay un conjunto de datos abierto que se pueda consultar de forma automática).</li>
-    <li>Contratación: solo SECOP II. Una alcaldía que publica solo en SECOP I aparece como «no publica».</li>
+    <li>Contratación: suma SECOP I y SECOP II. El valor de un contrato no se suma si es imposible: más que todo el gasto del municipio en ese año, o una mínima cuantía de más de 1.000 millones. Un error de digitación más pequeño no se detecta.</li>
+    <li>Casi todas las alcaldías publican algún contrato en SECOP, así que ese dato distingue poco: no dice si los publican todos ni a tiempo.</li>
     <li>Los grupos del DNP son de la medición 2020, la última en datos abiertos. Nuevo Belén de Bajirá toma el grupo de Riosucio (del que se segregó) y Barrancominas el G5.</li>
     <li>Las áreas no municipalizadas y San Andrés (administrado por el departamento) no tienen alcaldía ni índice: su ficha solo muestra servicios y datos de contexto.</li>
   </ul>

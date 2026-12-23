@@ -152,7 +152,7 @@ export async function manejarRed(boton) {
 // --- hoja: elegir qué dato pedir --------------------------------------------------------------------
 /**
  * Abre la hoja «Lo que no encontramos» con los datos pendientes; cada fila tiene su botón.
- * `m` = { codigo, nombre, slug, revision, reportar }, `opciones` = [{ id, nombre }]. La promesa se cumple al cerrar.
+ * `m` = { codigo, nombre, slug, revision (fecha, o null si nadie revisó el sitio), reportar }, `opciones` = [{ id, nombre }]. La promesa se cumple al cerrar.
  */
 export async function abrirHojaPedido(m, opciones, origen = null) {
   await cargarEstilos();
@@ -163,7 +163,7 @@ export async function abrirHojaPedido(m, opciones, origen = null) {
     hoja.className = 'sheet sheet--pedir';
     hoja.setAttribute('role', 'dialog');
     hoja.setAttribute('aria-modal', 'true');
-    hoja.setAttribute('aria-label', `Datos que no encontramos de ${m.nombre}`);
+    hoja.setAttribute('aria-label', `Pedir datos a ${m.nombre}`);
     const dia = m.revision ? new Date(`${m.revision}T12:00:00`) : null;
     const revision = dia && !Number.isNaN(dia.getTime())
       ? ` (revisión automática del ${dia.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}, sin verificación humana)`
@@ -179,13 +179,24 @@ export async function abrirHojaPedido(m, opciones, origen = null) {
     const sinServidor = hayServidor
       ? ''
       : `<p class="nota">Este sitio todavía no cuenta pedidos. Por ahora puedes pedirlo con el <a href="${raiz}m/${esc(m.slug)}/#reportar">formulario de la ficha</a>.</p>`;
+    const nombre = `<b>${esc(m.nombre)}</b>`;
+    const avisar = `<a href="${esc(m.reportar ?? `${raiz}m/${m.slug}/#reportar`)}" rel="noopener">avísanos</a>`;
+    let titulo = '¿Qué quieres que publique?';
+    let explicacion = `Todavía no hemos revisado el sitio web de ${nombre}: puede que ya publique algunos de estos datos. Pide los que buscaste y no hallaste.`;
+    if (m.revision && opciones.length) {
+      titulo = 'Lo que no encontramos';
+      explicacion = `No encontramos estos datos de ${nombre} en su sitio web${revision}. Si ya los publica, ${avisar}.`;
+    } else if (m.revision) {
+      titulo = 'Nada pendiente por pedir';
+      explicacion = `Encontramos los datos que buscamos de ${nombre}, en su sitio web o en una fuente oficial${revision}. Si alguno no abre o está desactualizado, ${avisar}.`;
+    }
     hoja.innerHTML = `
-      <div class="sheet__cabecera"><h2>Lo que no encontramos</h2>
+      <div class="sheet__cabecera"><h2>${titulo}</h2>
         <button type="button" class="st-btn" data-cerrar aria-label="Cerrar">✕</button></div>
-      <p class="nota">No encontramos estos datos de <b>${esc(m.nombre)}</b> en su sitio web${revision}. Si ya los publica, <a href="${esc(m.reportar ?? `${raiz}m/${m.slug}/#reportar`)}" rel="noopener">avísanos</a>.</p>
-      <p class="nota">Súmate al pedido: cada persona cuenta una vez y el total muestra cuánta gente quiere que ${esc(m.nombre)} publique ese dato. No mide calidad ni acusa a nadie.</p>
+      <p class="nota">${explicacion}</p>
+      ${opciones.length ? `<p class="nota">Súmate al pedido: cada persona cuenta una vez y el total muestra cuánta gente quiere que ${esc(m.nombre)} publique ese dato. No mide calidad ni acusa a nadie.</p>` : ''}
       ${sinServidor}
-      <ul class="pedir-lista">${filas || '<li class="pedir-fila"><span>No hay datos pendientes que pedir.</span></li>'}</ul>
+      <ul class="pedir-lista">${filas}</ul>
       <p class="nota" data-aviso role="status"></p>`;
     const aviso = hoja.querySelector('[data-aviso]');
     const nombreDe = (id) => opciones.find((o) => o.id === id)?.nombre ?? id;

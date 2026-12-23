@@ -12,5 +12,7 @@ def test_diciembre_sigue_siendo_un_anio_sin_terminar():
     filas = [
         {"nit_entidad": "890905211", "anio": a, "contratos": 1, "valor": 5} for a in (2025, 2026)
     ]
-    resultado = secop.normalizar(filas, {"890905211": "05001"}, date(2026, 12, 1))
+    resultado = secop.normalizar(
+        filas, lambda fila: {"890905211": "05001"}.get(fila["nit_entidad"]), date(2026, 12, 1)
+    )
     assert {o.periodo for o in resultado.observaciones} == {"2025", "2026-01/2026-12"}
