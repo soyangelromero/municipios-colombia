@@ -3,7 +3,9 @@
 dist/ no se versiona: es lo que se sube a GitHub Pages o a cualquier hosting.
 """
 
+import hashlib
 import logging
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -15,13 +17,40 @@ from municipios.exportar.plantillas import Pagina, documento
 log = logging.getLogger(__name__)
 
 
-# Página activa en la navegación, según la primera parte de la ruta.
-def _escribir(destino: Path, pagina: Pagina, sitio: dict) -> None:
+# Estilos, módulos e imágenes de interfaz enlazados desde una página o desde otro módulo.
+ENLACE_HTML = re.compile(r'((?:href|src)="(?:\.\./|/)*assets/(?:css|js|img)/[\w.-]+)"')
+ENLACE_JS = re.compile(r"""(['"])(\.{1,2}/(?:css/|img/)?[\w-]+\.(?:js|css|svg))\1""")
+
+
+def _version(destino: Path) -> str:
+    """Huella de la interfaz y los datos: cambia si cambia cualquiera de sus archivos."""
+    huella = hashlib.sha256()
+    archivos = [a for sub in ("css", "js", "img") for a in (destino / "assets" / sub).glob("*")]
+    for archivo in sorted([*archivos, *(destino / "data").glob("*.json")]):
+        huella.update(archivo.name.encode() + archivo.read_bytes())
+    return huella.hexdigest()[:10]
+
+
+def versionar_html(html: str, version: str) -> str:
+    """Añade ?v= a los archivos de interfaz.
+
+    El servidor deja guardarlos 10 minutos: sin esto, tras publicar, una página nueva puede
+    pintarse con los estilos viejos que el navegador tenía guardados.
+    """
+    return ENLACE_HTML.sub(rf'\1?v={version}"', html)
+
+
+def versionar_js(codigo: str, version: str) -> str:
+    """Lo mismo para los módulos y estilos que un módulo carga por su cuenta."""
+    return ENLACE_JS.sub(rf"\1\2?v={version}\1", codigo)
+
+
+def _escribir(destino: Path, pagina: Pagina, sitio: dict, version: str) -> None:
     ruta = destino / (
         pagina.ruta + "index.html" if pagina.ruta.endswith("/") or not pagina.ruta else pagina.ruta
     )
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(documento(pagina, sitio), encoding="utf-8")
+    ruta.write_text(versionar_html(documento(pagina, sitio), version), encoding="utf-8")
 
 
 def construir(datos: DatosSitio, dir_web: Path, destino: Path, origen_mapas: Path) -> int:
@@ -47,8 +76,13 @@ def construir(datos: DatosSitio, dir_web: Path, destino: Path, origen_mapas: Pat
         *(paginas.departamento(datos, cod, dir_mapas) for cod in datos.por_departamento()),
         *(paginas.ficha(datos, codigo, dir_mapas) for codigo in datos.municipios),
     ]
+    version = _version(destino)
+    for modulo in (destino / "assets" / "js").glob("*.js"):
+        modulo.write_text(
+            versionar_js(modulo.read_text(encoding="utf-8"), version), encoding="utf-8"
+        )
     for pagina in lista:
-        _escribir(destino, pagina, datos.sitio)
+        _escribir(destino, pagina, datos.sitio, version)
 
     _sitemap(destino, [p.ruta for p in lista if p.ruta != "404.html"], datos.sitio)
     (destino / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: servir tal cual

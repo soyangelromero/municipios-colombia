@@ -4,6 +4,7 @@ from municipios.exportar import formato
 from municipios.exportar.paginas import sigla, tramo
 from municipios.exportar.plantillas import Pagina, barra, documento, semaforo
 from municipios.exportar.portada import _de_cada
+from municipios.exportar.sitio import versionar_html, versionar_js
 
 
 @pytest.mark.parametrize(
@@ -118,3 +119,12 @@ def test_documento_incluye_seo_basico():
 
 def test_los_hallazgos_usan_proporciones_faciles_de_decir():
     assert [_de_cada(x) for x in (0.588, 0.329, 0.874, 0.51)] == [(6, 10), (1, 3), (9, 10), (1, 2)]
+
+
+def test_los_archivos_de_interfaz_llevan_la_version_publicada():
+    html = '<link href="../../assets/css/carta.css"><img src="assets/fotos/1.webp">'
+    assert versionar_html(html, "abc") == html.replace("carta.css", "carta.css?v=abc")
+    js = "import './comun.js'; new URL('../css/historia.css', u); f('data/x.json')"
+    assert versionar_js(js, "abc") == js.replace("comun.js", "comun.js?v=abc").replace(
+        "historia.css", "historia.css?v=abc"
+    )

@@ -1,7 +1,7 @@
 // Interacción de los mapas SVG: dato al pasar el cursor o enfocar, y clic para navegar.
 // Los colores iniciales ya vienen en el HTML (funcionan sin JavaScript); aquí solo se agrega
 // la interacción y, si se pide, el cambio de capa.
-import { raiz, tramo } from './comun.js';
+import { raiz, tramo, version } from './comun.js';
 
 /**
  * @param {HTMLElement} figura  contenedor .mapa con el <svg> adentro
@@ -73,7 +73,7 @@ export function colorear(figura, valores) {
 
 /** Carga el SVG de un mapa (por ejemplo «antioquia») dentro del contenedor. */
 export async function insertarMapa(contenedor, nombre) {
-  const respuesta = await fetch(`${raiz}data/mapas/${nombre}.svg`);
+  const respuesta = await fetch(`${raiz}data/mapas/${nombre}.svg${version}`);
   if (!respuesta.ok) throw new Error(`Mapa ${nombre} no disponible`);
   const texto = await respuesta.text();
   const plantilla = document.createElement('template');

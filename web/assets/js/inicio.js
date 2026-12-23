@@ -1,12 +1,12 @@
 // Portada: mapa de todos los municipios, panel de lectura, capas y acercamiento al departamento.
-import { cargarJSON, formatoNumero, municipios, raiz, tramo } from './comun.js';
+import { cargarJSON, formatoNumero, municipios, raiz, tramo, version } from './comun.js';
 
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const portada = document.querySelector('[data-portada]');
 
 /** Pone los municipios debajo de los departamentos, que quedan transparentes y reciben el cursor. */
 async function capaMunicipal(svg) {
-  const respuesta = await fetch(`${raiz}data/mapas/colombia-municipios.svg`);
+  const respuesta = await fetch(`${raiz}data/mapas/colombia-municipios.svg${version}`);
   if (!respuesta.ok) throw new Error('Mapa municipal no disponible');
   const nuevo = new DOMParser().parseFromString(await respuesta.text(), 'image/svg+xml').documentElement;
   const grupo = nuevo.querySelector('g.municipios');

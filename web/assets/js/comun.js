@@ -5,12 +5,15 @@ export const raiz = document.querySelector('meta[name="raiz"]')?.content ?? '';
 
 const cache = new Map();
 
+/** «?v=…» de esta publicación (lo pone el generador): evita mezclar módulos nuevos con datos viejos. */
+export const version = new URL(import.meta.url).search;
+
 /** Carga un JSON del sitio (una sola vez por página). */
 export function cargarJSON(ruta) {
   if (!cache.has(ruta)) {
     cache.set(
       ruta,
-      fetch(raiz + ruta).then((respuesta) => {
+      fetch(raiz + ruta + version).then((respuesta) => {
         if (!respuesta.ok) throw new Error(`No se pudo cargar ${ruta}`);
         return respuesta.json();
       }),
@@ -89,7 +92,7 @@ export function pildoraSemaforo(semaforo, valor) {
 /** Sin foto libre: dibuja el contorno del municipio, tomado del mapa SVG de su departamento. */
 export async function dibujarSilueta(departamentoSlug, codigo, contenedor, clase) {
   try {
-    const r = await fetch(`${raiz}data/mapas/${departamentoSlug}.svg`);
+    const r = await fetch(`${raiz}data/mapas/${departamentoSlug}.svg${version}`);
     if (!r.ok) return;
     const doc = new DOMParser().parseFromString(await r.text(), 'image/svg+xml');
     const trazo = doc.getElementById(`e-${codigo}`);

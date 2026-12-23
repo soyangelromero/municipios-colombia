@@ -366,11 +366,11 @@ main.contenedor, .pagina-departamento main.contenedor, .pagina-ranking main.cont
 }
 
 /* --- Comparador ----------------------------------------------------------------------------- */
-.vs__elegir { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(16px, 4vw, 48px); }
+.vs__elegir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(16px, 4vw, 48px); }
 .vs__lado > label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: var(--t2); font-weight: 600; }
 .vs .busqueda { position: relative; max-width: none; margin: 0; }
 .vs .busqueda input { height: 56px; padding: 0 16px; border: 1.5px solid var(--fg); font-size: var(--t3); }
-.vs__marca { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--fg); background: var(--fg); }
+.vs__marca { display: inline-block; flex: none; width: 18px; height: 18px; border: 2px solid var(--fg); background: var(--fg); }
 .vs__marca--a { border-radius: 50%; }
 .vs__marca--b { background: var(--marca); transform: rotate(45deg) scale(0.86); }
 .vs__foto { aspect-ratio: 5 / 2; margin-top: 14px; overflow: hidden; border-radius: 6px; background: var(--superficie-2); }
@@ -403,6 +403,19 @@ main.contenedor, .pagina-departamento main.contenedor, .pagina-ranking main.cont
 .vs__tabla td { font-size: var(--t3); font-weight: 600; }
 .vs__tabla th:first-child { padding-left: 0; text-align: left; font-weight: 550; }
 .vs__tabla small { display: block; font-size: var(--t1); font-weight: 400; color: var(--mute); }
+@media (max-width: 620px) {
+  .vs__quien h2 { font-size: min(var(--t5), 6.2vw); overflow-wrap: anywhere; }
+  .vs__tabla { table-layout: fixed; }
+  .vs__tabla th:first-child { width: 42%; }
+  .vs__tabla th, .vs__tabla td { padding-left: 10px; overflow-wrap: anywhere; hyphens: auto; }
+  .vs__tabla td { font-size: var(--t2); }
+}
+@media (max-width: 350px) {
+  .top__nav a, .top__menu summary, .top__tema { padding-inline: 6px; font-size: min(var(--t2), 4.4vw); }
+  .top__tema svg { flex: none; }
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .vs__tabla th, .vs__tabla td { padding-left: 6px; font-size: var(--t1); }
+}
 .vs__vacio h2 { margin-top: 0; }
 .vs__vacio ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 12px 0 0; padding: 0; list-style: none; font-size: var(--t3); }
 .vs__vacio a { display: inline-flex; align-items: center; min-height: 44px; }

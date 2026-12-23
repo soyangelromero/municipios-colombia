@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Corregido: textos encimados justo después de publicar
+- El navegador podía pintar la página nueva con los estilos viejos que tenía guardados. Ahora estilos, módulos, íconos y datos se piden con la versión publicada (`?v=…`), así que nunca se mezclan dos versiones.
+- El comparador, el encabezado y los títulos ya no se salen de la pantalla en celulares angostos ni con la letra agrandada.
+
 ### Cambiado: la portada empieza por lo que se entiende sin conocer el índice
 - «Lo que muestran los datos» hablaba de puntos, niveles y grupos. Ahora son cuatro hechos en lenguaje común (contratación, transparencia, ingresos y homicidios), cada uno con su fuente. «Qué mide el índice» sube, antes de la primera sección que lo usa.
 
