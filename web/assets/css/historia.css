@@ -1,18 +1,19 @@
-/* Ficha en formato historias (e2e/06). Capa a pantalla completa construida por js/historia.js. */
+/* Ficha en formato historias. Capa a pantalla completa construida por js/historia.js. */
 
 .hi {
   /* La historia es siempre oscura (va sobre foto), aunque el sitio esté en modo claro. */
-  --ink: #0b0d10;
-  --ink-2: #14171c;
+  --ink: #0e1917;
+  --ink-2: #162421;
   --fg: #f4f5f7;
   --mute: rgb(244 245 247 / 68%);
   --line: rgb(255 255 255 / 14%);
   --glass: rgb(255 255 255 / 8%);
   --glass-hover: rgb(255 255 255 / 16%);
-  --ok: #22c55e;
-  --warn: #eab308;
-  --bad: #ef4444;
-  --acc: #4a85ff;
+  --ok: #5cc2b0;
+  --warn: #e0ae52;
+  --bad: #ef8460;
+  --acc: #ffd21f;
+  --acc-fg: #10211d;
   --q-info: #b58cf0;
   --texto: var(--fg);
   --texto-suave: var(--mute);
@@ -34,7 +35,7 @@
 .hi-bg {
   position: absolute;
   inset: -6%;
-  background-color: #0b0d10;
+  background-color: #0e1917;
   background-size: cover;
   background-position: center;
   animation: hi-kb-0 11s linear both;
@@ -67,7 +68,7 @@
 }
 
 .hi-bg--sin {
-  background-image: radial-gradient(120% 90% at 30% 20%, #1e242c, #0e1115 70%);
+  background-image: radial-gradient(120% 90% at 30% 20%, #1f3a34, #0e1917 70%);
 }
 
 @keyframes hi-kb-0 { from { transform: scale(1.05) translate(0, 0); } to { transform: scale(1.18) translate(-1.5%, -2%); } }

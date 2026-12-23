@@ -54,7 +54,7 @@ export function formatoSegunUnidad(valor, unidad = '') {
     return `$ ${formatoNumero(valor, 0)}`;
   }
   if (u.startsWith('%')) return `${formatoNumero(valor)} %`;
-  if (u.includes('por km²')) return `${formatoNumero(valor, 0)} hab./km²`;
+  if (u.includes('por km²')) return `${formatoNumero(valor, valor >= 10 ? 0 : 1)} hab./km²`;
   if (u.includes('km²')) return `${formatoNumero(valor, 0)} km²`;
   return formatoNumero(valor, Number.isInteger(valor) ? 0 : 1);
 }
@@ -78,7 +78,7 @@ export function tramo(valor) {
   return 'e5';
 }
 
-export const TEXTO_SEMAFORO = { verde: 'Verde', amarillo: 'Amarillo', rojo: 'Rojo' };
+export const TEXTO_SEMAFORO = { verde: 'Alto', amarillo: 'Medio', rojo: 'Bajo' };
 
 export function pildoraSemaforo(semaforo, valor) {
   if (!semaforo) return '<span class="semaforo semaforo--sin">Sin índice</span>';

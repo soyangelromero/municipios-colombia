@@ -63,20 +63,7 @@ h3 {
   font-weight: 650;
 }
 
-/* Titulares con pesos mezclados: una palabra liviana, otra negra y de acento. */
-.t-liviano {
-  font-weight: 300;
-}
-
-.t-negro {
-  font-weight: 900;
-}
-
-.t-mono {
-  font-family: var(--fuente-mono);
-}
-
-/* --- Escala editorial del sistema (ver e2e/02) ---------------------------------------------
+/* --- Escala editorial del sistema ---------------------------------------------
    Los titulares mezclan pesos (250 liviano / 800 negro) y una palabra en el acento. */
 .lt {
   font-weight: 250;
@@ -215,23 +202,9 @@ main.contenedor {
   margin: 0;
 }
 
-.entradilla {
-  max-width: 46rem;
-  font-size: 1.12rem;
-  color: var(--texto-suave);
-}
-
 .nota {
   font-size: 0.9rem;
   color: var(--texto-suave);
-}
-
-.centrado {
-  text-align: center;
-}
-
-.acento {
-  color: var(--acento);
 }
 
 @media (prefers-reduced-motion: reduce) {

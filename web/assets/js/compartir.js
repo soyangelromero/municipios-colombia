@@ -1,8 +1,8 @@
 // Tarjeta para compartir: hoja con dos formatos (feed e historias) dibujados en <canvas>.
 import { formatoNumero } from './comun.js';
 
-const COLORES = { verde: '#22C55E', amarillo: '#EAB308', rojo: '#EF4444', sin: '#97a3b8' };
-const TEXTO = { verde: 'Verde', amarillo: 'Amarillo', rojo: 'Rojo', sin: 'Sin índice' };
+const COLORES = { verde: '#4FB8A6', amarillo: '#E0AE52', rojo: '#E8764F', sin: '#97a3b8' };
+const TEXTO = { verde: 'Alto', amarillo: 'Medio', rojo: 'Bajo', sin: 'Sin índice' };
 const FORMATOS = [
   { id: 'feed', nombre: 'Feed', ancho: 1080, alto: 1350 },
   { id: 'historias', nombre: 'Historias', ancho: 1080, alto: 1920 },
@@ -111,7 +111,7 @@ function rectRedondeado(ctx, x, y, w, h, r) {
 }
 
 function fondo(ctx, ancho, alto, foto, color) {
-  ctx.fillStyle = '#0a0d12';
+  ctx.fillStyle = '#0e1917';
   ctx.fillRect(0, 0, ancho, alto);
   if (foto) {
     const escala = Math.max(ancho / foto.width, alto / foto.height);
@@ -121,20 +121,20 @@ function fondo(ctx, ancho, alto, foto, color) {
   } else {
     const halo = ctx.createRadialGradient(ancho / 2, alto * 0.4, 40, ancho / 2, alto * 0.4, ancho);
     halo.addColorStop(0, `${color}33`);
-    halo.addColorStop(1, 'rgba(10,13,18,0)');
+    halo.addColorStop(1, 'rgba(14,25,23,0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, ancho, alto);
   }
   const velo = ctx.createLinearGradient(0, 0, 0, alto);
-  velo.addColorStop(0, 'rgba(10,13,18,0.30)');
-  velo.addColorStop(0.45, 'rgba(10,13,18,0.50)');
-  velo.addColorStop(0.7, 'rgba(10,13,18,0.90)');
-  velo.addColorStop(1, 'rgba(10,13,18,0.97)');
+  velo.addColorStop(0, 'rgba(14,25,23,0.62)');
+  velo.addColorStop(0.45, 'rgba(14,25,23,0.50)');
+  velo.addColorStop(0.7, 'rgba(14,25,23,0.90)');
+  velo.addColorStop(1, 'rgba(14,25,23,0.97)');
   ctx.fillStyle = velo;
   ctx.fillRect(0, 0, ancho, alto);
 }
 
-/** Medidor semicircular: pista tenue, arco de rojo a verde hasta el valor y una perilla. */
+/** Medidor semicircular: pista tenue, arco del color del nivel hasta el valor y una perilla. */
 function medidor(ctx, cx, cy, radio, valor, color) {
   ctx.lineCap = 'round';
   ctx.lineWidth = 46;
@@ -144,11 +144,7 @@ function medidor(ctx, cx, cy, radio, valor, color) {
   ctx.stroke();
   if (valor === null || valor === undefined) return;
   const fin = Math.PI + (Math.PI * Math.min(Math.max(valor, 0), 100)) / 100;
-  const degradado = ctx.createLinearGradient(cx - radio, 0, cx + radio, 0);
-  degradado.addColorStop(0, '#EF4444');
-  degradado.addColorStop(0.5, '#EAB308');
-  degradado.addColorStop(1, '#22C55E');
-  ctx.strokeStyle = degradado;
+  ctx.strokeStyle = color;
   ctx.beginPath();
   ctx.arc(cx, cy, radio, Math.PI, fin);
   ctx.stroke();
@@ -177,18 +173,17 @@ function dibujar(ctx, info, ancho, alto, foto) {
   ctx.textAlign = 'left';
 
   // Cabecera: marca y departamento.
-  [36, 52, 68].forEach((h, i) => {
-    ctx.fillStyle = '#f4f5f7';
-    rectRedondeado(ctx, margen + i * 30, 124 - h, 22, h, 6);
-    ctx.fill();
-  });
+  ctx.fillStyle = '#ffd21f';
+  rectRedondeado(ctx, margen, 44, 76, 76, 18);
+  ctx.fill();
+  ctx.fillStyle = '#10211d';
+  [46, 30, 39].forEach((largo, i) => ctx.fillRect(margen + 15, 63 + i * 15, largo, 8));
   ctx.fillStyle = '#f4f5f7';
   ctx.font = '600 38px "Geist", system-ui, sans-serif';
-  ctx.fillText('Municipios Colombia', margen + 104, 120);
-  ctx.fillStyle = '#b7c0cf';
-  ctx.font = '500 32px "Geist Mono", monospace';
+  ctx.fillText('Municipios Colombia', margen + 98, 95);
+  ctx.font = '500 34px "Geist", system-ui, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText((info.departamento ?? '').toUpperCase(), ancho - margen, 118);
+  ctx.fillText(info.departamento ?? '', ancho - margen, 95);
   ctx.textAlign = 'left';
 
   // Nombre: el cuerpo más grande en que cabe en una línea.
@@ -241,7 +236,7 @@ function dibujar(ctx, info, ancho, alto, foto) {
   (info.pilares ?? []).slice(0, 4).forEach((p, i) => {
     const x = margen + (i % 2) * (anchoCaja + 24);
     const y = y0 + Math.floor(i / 2) * (alturaCaja + 14);
-    ctx.fillStyle = 'rgba(20,25,34,0.78)';
+    ctx.fillStyle = 'rgba(22,36,33,0.78)';
     rectRedondeado(ctx, x, y, anchoCaja, alturaCaja, 26);
     ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.12)';

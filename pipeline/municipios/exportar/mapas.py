@@ -26,6 +26,10 @@ DEPARTAMENTOS_EN_RECUADRO = {"88"}
 DEPARTAMENTOS_EN_PANELES = {"88"}
 
 
+# El mapa nacional por municipios se descarga al abrir la portada: se dibuja con menos detalle.
+TOLERANCIA_NACIONAL = 1.0
+
+
 @dataclass
 class ResultadoMapas:
     archivos: list[Path] = field(default_factory=list)
@@ -103,8 +107,26 @@ def construir(
     resultado.archivos.insert(0, archivo)
     log.info("Mapa colombia: %d departamentos, %d KB", len(departamentos), _kb(archivo))
 
+    archivo = destino / "colombia-municipios.svg"
+    archivo.write_text(mapa_municipal(f for fs in por_departamento.values() for f in fs), "utf-8")
+    resultado.archivos.insert(1, archivo)
+
     _escribir_vista_previa(destino, resultado.archivos)
     return resultado
+
+
+def mapa_municipal(formas: Iterable[Forma]) -> str:
+    """Colombia con todos sus municipios, en el mismo encuadre que `colombia.svg`."""
+    sin_nombre = [Forma(f.codigo, "", "", f.poligonos) for f in formas]
+    islas = {f.codigo for f in sin_nombre if f.codigo[:2] in DEPARTAMENTOS_EN_RECUADRO}
+    return svg(
+        sin_nombre,
+        "Municipios de Colombia",
+        "municipios",
+        recuadro=islas,
+        tolerancia=TOLERANCIA_NACIONAL,
+        reticula=True,
+    )
 
 
 def _kb(ruta: Path) -> int:

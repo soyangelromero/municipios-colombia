@@ -50,7 +50,7 @@ def segun_unidad(valor: float | int | str | None, unidad: str) -> str:
     if "100.000" in u:
         return numero(valor, 1)
     if "por km²" in u:
-        return f"{numero(valor, 0)} hab./km²"
+        return f"{numero(valor, 0 if valor >= 10 else 1)} hab./km²"
     if "km²" in u:
         return f"{numero(valor, 0)} km²"
     if float(valor).is_integer():
@@ -59,6 +59,11 @@ def segun_unidad(valor: float | int | str | None, unidad: str) -> str:
 
 
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def licencia(texto: str) -> str:
+    """Nombre de la licencia de una foto, en español."""
+    return "dominio público" if texto.strip().lower() == "public domain" else texto
 
 
 def periodo(texto: str) -> str:

@@ -34,11 +34,13 @@ En los componentes «entre pares», el puntaje es el **percentil dentro del grup
 
    con P0 = 20.000. La ficha muestra la tasa sin suavizar.
 
-## Semáforo
+## Niveles
 
-- **Rojo:** menos de 40.
-- **Amarillo:** de 40 a 69,9.
-- **Verde:** 70 o más.
+- **Bajo:** menos de 40.
+- **Medio:** de 40 a 69,9.
+- **Alto:** 70 o más.
+
+En los datos (`semaforo`) las claves siguen siendo `rojo`, `amarillo` y `verde`.
 
 ## Qué tan estable es el puesto
 

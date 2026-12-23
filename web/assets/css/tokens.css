@@ -1,21 +1,22 @@
-/* Tokens de diseño (ver e2e/02-sistema-de-diseno.md y e2e/11-adaptacion-colombia.md).
-   Modo oscuro por defecto; el claro se activa con data-tema="claro".
-   Al final quedan alias con los nombres anteriores para migrar el resto del CSS sin romperlo. */
+/* Tokens de diseño «carta geográfica». El modo claro es el de entrada (data-tema="claro" en <html>);
+   el oscuro se activa con el botón. Al final quedan alias con los nombres anteriores. */
 :root {
   color-scheme: dark;
 
-  /* Color */
-  --ink: #0b0d10; /* fondo de todo el sitio */
-  --ink-2: #14171c; /* superficies: inputs, tarjetas, modales */
-  --fg: #f4f5f7; /* texto principal */
-  --mute: rgb(244 245 247 / 68%); /* texto secundario */
-  --line: rgb(255 255 255 / 14%); /* bordes y separadores */
-  --acc: #4a85ff; /* único acento fuerte (azul bandera) */
-  --acc-fg: #06101f; /* texto sobre el acento */
-  --ok: #22c55e; /* semáforo verde */
-  --warn: #eab308; /* semáforo amarillo */
-  --bad: #ef4444; /* semáforo rojo */
-  --q-grad: linear-gradient(90deg, #ef4444, #eab308 50%, #22c55e); /* escala continua */
+  /* Color. La escala va de «tierra» a «agua»: se distingue con daltonismo rojo-verde. */
+  --marca: #ffd21f; /* amarillo de marca: solo resalta, nunca significa un puntaje */
+  --marca-fg: #10211d;
+  --ink: #0e1917; /* fondo de todo el sitio */
+  --ink-2: #162421; /* superficies: inputs, tarjetas, modales */
+  --fg: #eef4f1; /* texto principal */
+  --mute: rgb(238 244 241 / 70%); /* texto secundario */
+  --line: rgb(238 244 241 / 16%); /* bordes y separadores */
+  --acc: #8fc7e6; /* único acento fuerte (azul bandera) */
+  --acc-fg: #0b1a22; /* texto sobre el acento */
+  --ok: #5cc2b0; /* semáforo verde */
+  --warn: #e0ae52; /* semáforo amarillo */
+  --bad: #ef8460; /* semáforo rojo */
+  --q-grad: linear-gradient(90deg, #ef8460, #e0ae52 50%, #5cc2b0); /* escala continua */
   --q-info: #b58cf0; /* datos informativos que no puntúan (violeta) */
   --q-info-grad: linear-gradient(90deg, #5a4a9e, #b58cf0 55%, #d9c7fb);
 
@@ -23,24 +24,24 @@
   --glass: rgb(255 255 255 / 8%);
   --glass-hover: rgb(255 255 255 / 16%);
   --glass-card: rgb(255 255 255 / 7.5%);
-  --panel: rgb(15 18 23 / 92%);
+  --panel: rgb(18 32 29 / 94%);
 
   /* Espaciado, radios y sombras */
   --gut: clamp(16px, 4vw, 48px);
-  --ancho: 1400px;
+  --ancho: 1280px;
   --ancho-texto: 880px;
-  --r-card: 22px;
-  --r-modal: 22px;
-  --r-panel: 26px;
-  --r-sheet: 24px;
-  --r-pill: 99px;
-  --r-input: 16px;
+  --r-card: 10px;
+  --r-modal: 14px;
+  --r-panel: 14px;
+  --r-sheet: 14px;
+  --r-pill: 8px;
+  --r-input: 10px;
   --r-chip: 99px;
-  --r-kpi: 13px;
+  --r-kpi: 8px;
   --sh-sug: 0 18px 40px rgb(0 0 0 / 50%);
   --sh-panel: 0 30px 80px rgb(0 0 0 / 50%);
 
-  /* Movimiento (ver e2e/10-movimiento-y-accesibilidad.md) */
+  /* Movimiento */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -52,27 +53,27 @@
   --fondo: var(--ink);
   --fondo-2: var(--ink-2);
   --superficie: var(--ink-2);
-  --superficie-2: #1b2029;
+  --superficie-2: #1d2f2b;
   --texto: var(--fg);
   --texto-suave: var(--mute);
   --linea: var(--line);
   --acento: var(--acc);
-  --acento-fuerte: #2a5fe0;
-  --acento-suave: #0e1a38;
+  --acento-fuerte: #5aa3cb;
+  --acento-suave: #14303f;
   --acento-texto: var(--acc-fg);
   --enfoque: var(--acc);
   --verde: var(--ok);
-  --verde-suave: #0c2a18;
+  --verde-suave: #143a34;
   --amarillo: var(--warn);
-  --amarillo-suave: #2e2406;
+  --amarillo-suave: #3a2e14;
   --rojo: var(--bad);
-  --rojo-suave: #331111;
-  --escala-e1: var(--bad);
-  --escala-e2: #f0954a;
-  --escala-e3: var(--warn);
-  --escala-e4: #92bf55;
-  --escala-e5: var(--ok);
-  --escala-sin: #3a4350;
+  --rojo-suave: #43211a;
+  --escala-e1: #d2603a;
+  --escala-e2: #e29a63;
+  --escala-e3: #e0cfa2;
+  --escala-e4: #7cc0b2;
+  --escala-e5: #2f9686;
+  --escala-sin: #3b4a46;
   --margen: var(--gut);
   --radio: var(--r-card);
   --radio-chico: var(--r-kpi);
@@ -84,37 +85,37 @@
 :root[data-tema="claro"] {
   color-scheme: light;
 
-  --ink: #f4f1ea;
+  --ink: #eef2f0;
   --ink-2: #ffffff;
-  --fg: #11151b;
-  --mute: rgb(17 21 27 / 70%);
-  --line: rgb(17 21 27 / 14%);
-  --acc: #1c4fd8;
+  --fg: #10211d;
+  --mute: rgb(16 33 29 / 72%);
+  --line: rgb(16 33 29 / 17%);
+  --acc: #175a86;
   --acc-fg: #ffffff;
-  --ok: #12763a;
-  --warn: #8d5a05;
-  --bad: #b91c1c;
+  --ok: #146157;
+  --warn: #80570c;
+  --bad: #a63d1c;
   --q-info: #7c4fd6;
   --glass: rgb(17 21 27 / 6%);
   --glass-hover: rgb(17 21 27 / 12%);
   --glass-card: rgb(17 21 27 / 5%);
   --panel: rgb(255 255 255 / 94%);
 
-  --superficie-2: #eef0f3;
+  --superficie-2: #e3eae7;
   --linea: var(--line);
-  --acento-fuerte: #13328f;
-  --acento-suave: #e6edff;
+  --acento-fuerte: #0f4163;
+  --acento-suave: #dcebf4;
   /* Fondos de las etiquetas de semáforo: tonos claros (los del modo oscuro son casi negros). */
-  --verde-suave: #eaf7ee;
-  --amarillo-suave: #fdf3d0;
-  --rojo-suave: #fadada;
+  --verde-suave: #d5ebe6;
+  --amarillo-suave: #f6e7c4;
+  --rojo-suave: #f7ddd3;
   --texto-suave: var(--mute);
-  --escala-sin: #c9cfd7;
+  --escala-sin: #c3cdc9;
   /* Escala del mapa: tonos vivos (los de texto, más oscuros, no sirven de relleno). */
-  --escala-e1: #d64545;
-  --escala-e2: #ee8a3c;
-  --escala-e3: #e8b923;
-  --escala-e4: #8cc152;
-  --escala-e5: #2f9e55;
+  --escala-e1: #a63d1c;
+  --escala-e2: #dc8f55;
+  --escala-e3: #ead6a6;
+  --escala-e4: #83bbae;
+  --escala-e5: #17685f;
   --sombra: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 16px rgb(15 23 42 / 6%);
 }

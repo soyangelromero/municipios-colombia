@@ -1,4 +1,4 @@
-// Tablas ordenables ([data-ordenable]) y filtros del ranking ([data-filtros]).
+// Tablas ordenables ([data-ordenable]).
 import { normalizar } from './comun.js';
 
 function ordenable(tabla) {
@@ -38,33 +38,4 @@ function ordenable(tabla) {
   });
 }
 
-function filtros(formulario, tabla) {
-  formulario.hidden = false;
-  const conteo = formulario.querySelector('.filtros__conteo');
-  const filas = [...tabla.tBodies[0].rows];
-  const aplicar = () => {
-    const datos = new FormData(formulario);
-    const texto = normalizar(datos.get('texto') || '');
-    let visibles = 0;
-    for (const fila of filas) {
-      const ok =
-        (!texto || normalizar(fila.dataset.nombre).includes(texto)) &&
-        (!datos.get('dep') || fila.dataset.dep === datos.get('dep')) &&
-        (!datos.get('grupo') || fila.dataset.grupo === datos.get('grupo')) &&
-        (!datos.get('semaforo') || fila.dataset.semaforo === datos.get('semaforo'));
-      fila.hidden = !ok;
-      if (ok) visibles += 1;
-    }
-    conteo.textContent = `${visibles} municipios`;
-  };
-  const consulta = new URLSearchParams(window.location.search).get('q');
-  if (consulta) formulario.elements.texto.value = consulta;
-  formulario.addEventListener('input', aplicar);
-  formulario.addEventListener('submit', (e) => e.preventDefault());
-  aplicar();
-}
-
 document.querySelectorAll('table[data-ordenable]').forEach(ordenable);
-const formulario = document.querySelector('[data-filtros]');
-const tabla = document.querySelector('table[data-ordenable]');
-if (formulario && tabla) filtros(formulario, tabla);

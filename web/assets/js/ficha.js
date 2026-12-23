@@ -55,3 +55,27 @@ if (botonHistoria && ficha) {
   if (location.hash.slice(1) === ficha.dataset.codigo || location.hash.slice(1) === ficha.dataset.slug) abrirHistoria(ficha.dataset.codigo);
 }
 mapaDelDepartamento().catch(() => {});
+
+/** Marca en el índice de la ficha la sección que se está leyendo. */
+function seguirSecciones() {
+  const indice = document.querySelector('[data-indice-ficha]');
+  if (!indice) return;
+  const enlaces = new Map([...indice.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        enlaces.forEach((a) => a.removeAttribute('aria-current'));
+        const actual = enlaces.get(e.target.id);
+        actual.setAttribute('aria-current', 'true');
+        indice.scrollTo({ left: actual.offsetLeft - indice.clientWidth / 2 + actual.offsetWidth / 2 });
+      }
+    },
+    { rootMargin: '-30% 0px -65% 0px' },
+  );
+  enlaces.forEach((_, id) => {
+    const seccion = document.getElementById(id);
+    if (seccion) observador.observe(seccion);
+  });
+}
+seguirSecciones();

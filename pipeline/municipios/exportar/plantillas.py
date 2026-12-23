@@ -6,11 +6,10 @@ el sitio funciona igual en un dominio propio o en una subcarpeta (GitHub Pages).
 """
 
 import json
-import math
 from dataclasses import dataclass
 from html import escape
 
-SEMAFORO_TEXTO = {"verde": "Verde", "amarillo": "Amarillo", "rojo": "Rojo"}
+SEMAFORO_TEXTO = {"verde": "Alto", "amarillo": "Medio", "rojo": "Bajo"}
 
 
 @dataclass(frozen=True)
@@ -70,19 +69,14 @@ def documento(pagina: Pagina, sitio: dict) -> str:
         + "</script>\n"
         for d in pagina.jsonld
     )
-    intro = (
-        "if(!localStorage.getItem('intro-vista')&&!matchMedia('(prefers-reduced-motion: reduce)')."
-        "matches){d.classList.add('con-intro');setTimeout(function(){d.classList.remove('con-intro')},9000)}"
-        if "pagina-inicio" in pagina.clase
-        else ""
-    )
     scripts = "".join(
         f'<script type="module" src="{raiz}assets/js/{escape(s)}"></script>' for s in pagina.scripts
     )
     # La página 404 se sirve en cualquier URL inexistente: sus rutas relativas parten de la base.
     base = f'<base href="{escape(sitio["url_base"])}">\n' if pagina.ruta == "404.html" else ""
+    fecha = "/".join(reversed(sitio["actualizado"][:10].split("-")))
     return f"""<!doctype html>
-<html lang="{sitio["idioma"]}">
+<html lang="{sitio["idioma"]}" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -96,38 +90,39 @@ def documento(pagina: Pagina, sitio: dict) -> str:
 <meta property="og:description" content="{escape(pagina.descripcion)}">
 <meta property="og:url" content="{escape(url)}">
 {og_imagen}
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#eef2f0">
 <meta name="raiz" content="{raiz}">
 {datos_estructurados}
 <link rel="icon" href="{raiz}assets/img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="{raiz}assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<script>var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t;{intro}}}catch(e){{}}</script>
+<script>var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="{raiz}assets/css/tokens.css">
 <link rel="stylesheet" href="{raiz}assets/css/base.css">
 <link rel="stylesheet" href="{raiz}assets/css/componentes.css">
 <link rel="stylesheet" href="{raiz}assets/css/editorial.css">
+<link rel="stylesheet" href="{raiz}assets/css/carta.css">
 </head>
 <body class="{escape(pagina.clase)}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-mapa" viewBox="0 0 20 20"><path d="M10 2 3 6v8l7 4 7-4V6z"/><path d="M10 2v14M3 6l7 4 7-4"/></symbol>
-  <symbol id="i-comparar" viewBox="0 0 20 20"><path d="M4 4v12M10 2v16M16 6v8"/></symbol>
-  <symbol id="i-contacto" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="m3 6 7 5 7-5"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="m13 13 4 4"/></symbol>
-  <symbol id="i-cerrar" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
 </svg>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="top" data-top>
+<header class="top">
   <a class="top__marca" href="{raiz}" aria-label="{escape(sitio["nombre"])}, inicio">
-    <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="top__nombre"><b>Municipios</b> <span>Colombia</span></span>
   </a>
-  <div class="top__acciones">
-    <a class="pill" href="{raiz}" aria-label="Mapa"><svg class="ico"><use href="#i-mapa"/></svg><span>Mapa</span></a>
-    <a class="pill" href="{raiz}comparar/" aria-label="Comparar"><svg class="ico"><use href="#i-comparar"/></svg><span>Comparar</span></a>
-    <a class="pill" href="{raiz}acerca/#contacto" aria-label="Contacto"><svg class="ico"><use href="#i-contacto"/></svg><span>Contacto</span></a>
-    <button type="button" class="pill pill--icono" data-tema-boton hidden
-      aria-label="Cambiar entre modo oscuro y claro"><span aria-hidden="true">◐</span></button>
-  </div>
+  <nav class="top__nav" aria-label="Principal">
+    <a href="{raiz}ranking/">Ranking</a>
+    <a href="{raiz}comparar/">Comparar</a>
+    <a class="top__extra" href="{raiz}metodologia/">Cómo se mide</a>
+    <a class="top__extra" href="{raiz}acerca/#contacto">Contacto</a>
+    <button type="button" class="top__tema" data-tema-boton hidden
+      aria-label="Cambiar entre modo oscuro y claro"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg></button>
+    <details class="top__menu"><summary>Más</summary>
+      <div><a href="{raiz}metodologia/">Cómo se mide</a><a href="{raiz}fuentes/">Fuentes</a><a href="{raiz}acerca/#contacto">Contacto</a></div>
+    </details>
+  </nav>
 </header>
 <main id="contenido" class="contenedor">
 {pagina.contenido}
@@ -145,11 +140,10 @@ def documento(pagina: Pagina, sitio: dict) -> str:
       <a href="{escape(sitio["repositorio"])}">Código abierto (MIT)</a>
       <a href="{escape(sitio["repositorio"])}/issues/new/choose">Reportar un error</a>
     </nav>
-    <p class="mono pie__fecha">Datos actualizados el {escape(sitio["actualizado"])}.</p>
+    <p class="mono pie__fecha">Datos actualizados el {fecha}.</p>
     <p class="pie__credito">Creado y mantenido por <a href="mailto:{escape(sitio["correo"])}">Angel Romero</a>.</p>
   </div>
 </footer>
-<script>addEventListener('scroll',function(){{var t=document.querySelector('[data-top]');if(t)t.classList.toggle('solid',scrollY>40)}},{{passive:true}})</script>
 <script type="module" src="{raiz}assets/js/tema.js"></script>
 <script type="module" src="{raiz}assets/js/busqueda.js"></script>
 {scripts}
@@ -163,6 +157,35 @@ def semaforo(color: str | None, valor: float | None = None) -> str:
         return '<span class="semaforo semaforo--sin">Sin índice</span>'
     numero = "" if valor is None else f"{valor:.1f}".replace(".", ",") + " · "
     return f'<span class="semaforo semaforo--{color}">{numero}{SEMAFORO_TEXTO[color]}</span>'
+
+
+TRAMOS = ((40, "e1"), (50, "e2"), (60, "e3"), (70, "e4"), (101, "e5"))
+
+
+def tramo(valor: float | None) -> str:
+    if valor is None:
+        return "sin"
+    return next(t for limite, t in TRAMOS if valor < limite)
+
+
+def regla(
+    valor: float | None, etiqueta: str, pares: float | None = None, escala: bool = False
+) -> str:
+    """Regla 0-100 con el valor y una marca en el promedio de sus pares.
+
+    Con `escala` muestra de fondo los cinco tramos de color; sin ella, se llena hasta el valor.
+    """
+    if valor is None:
+        return '<span class="regla regla--vacia">Sin dato</span>'
+    marca_pares = (
+        f'<i class="regla__pares" style="left:{pares:.1f}%"></i>' if pares is not None else ""
+    )
+    texto_pares = f"; promedio de sus pares, {_dec(pares)}" if pares is not None else ""
+    return (
+        f'<span class="regla{" regla--escala" if escala else ""}" style="--v:{valor:.1f}%;'
+        f'--c:var(--escala-{tramo(valor)})" role="img" aria-label="{escape(etiqueta)}: {_dec(valor)} de 100{texto_pares}">'
+        f'{marca_pares}<i class="regla__valor" style="left:{valor:.1f}%"></i></span>'
+    )
 
 
 def barra(puntaje: float | None, etiqueta: str = "") -> str:
@@ -189,61 +212,6 @@ def _dec(valor: float, decimales: int = 1) -> str:
     return f"{valor:.{decimales}f}".replace(".", ",")
 
 
-def medidor(
-    valor: float | None, etiqueta: str = "Índice municipal", color: str | None = None
-) -> str:
-    """Medidor semicircular (gauge) con aguja. Sin dato: aviso plano."""
-    color = color or color_puntaje(valor)
-    if valor is None:
-        return '<figure class="gauge gauge--vacio"><p class="gauge__sin">Sin dato</p></figure>'
-    fraccion = max(0.0, min(1.0, valor / 100))
-    angulo = math.pi - fraccion * math.pi
-    # El arco se dibuja exactamente hasta la aguja (no con un recorte del trazo completo):
-    # así el color nunca se pasa del punto, con o sin animación.
-    fin_x = 100 + 80 * math.cos(angulo)
-    fin_y = 100 - 80 * math.sin(angulo)
-    arco = (
-        f'<path class="gauge__arco gauge__arco--{color}" d="M20 100 A80 80 0 0 1 {fin_x:.2f} {fin_y:.2f}"'
-        ' pathLength="1"></path>'
-        if fraccion > 0.002
-        else ""
-    )
-    return (
-        f'<figure class="gauge" role="img" aria-label="{escape(etiqueta)}: {_dec(valor)} de 100, '
-        f'estado {SEMAFORO_TEXTO.get(color or "", "sin dato")}">'
-        '<svg viewBox="0 0 200 108" aria-hidden="true">'
-        '<path class="gauge__pista" d="M20 100 A80 80 0 0 1 180 100"></path>'
-        f"{arco}"
-        f'<circle class="gauge__aguja" cx="{fin_x:.1f}" cy="{fin_y:.1f}" r="7"></circle>'
-        "</svg>"
-        f'<figcaption><span class="gauge__valor">{_dec(valor)}</span>'
-        f'<span class="gauge__de">de 100</span>{semaforo(color)}</figcaption>'
-        "</figure>"
-    )
-
-
-def anillo(valor: float | None, color: str | None, etiqueta: str, *, unidad: str = "%") -> str:
-    """Anillo de progreso 0-100 con la etiqueta debajo."""
-    if valor is None:
-        return (
-            '<div class="ring ring--vacio"><span class="ring__sin">s/d</span>'
-            f'<span class="ring__etiq">{escape(etiqueta)}</span></div>'
-        )
-    circ = 2 * math.pi * 34
-    offset = circ * (1 - max(0.0, min(100.0, valor)) / 100)
-    return (
-        f'<div class="ring ring--{color or color_puntaje(valor)}">'
-        f'<svg viewBox="0 0 80 80" role="img" aria-label="{escape(etiqueta)}: {_dec(valor)}{unidad}">'
-        '<circle class="ring__pista" cx="40" cy="40" r="34"></circle>'
-        f'<circle class="ring__arco" cx="40" cy="40" r="34" '
-        f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}"></circle>'
-        "</svg>"
-        f'<span class="ring__valor">{_dec(valor)}<small>{unidad}</small></span>'
-        f'<span class="ring__etiq">{escape(etiqueta)}</span>'
-        "</div>"
-    )
-
-
 def bar2(puntaje: float | None, color: str | None = None, etiqueta: str = "") -> str:
     """Barra fina (10 px) que crece de izquierda a derecha según el puntaje."""
     if puntaje is None:
@@ -253,12 +221,6 @@ def bar2(puntaje: float | None, color: str | None = None, etiqueta: str = "") ->
         f'<span class="bar2" role="img" aria-label="{escape(etiqueta)} {_dec(puntaje)} de 100">'
         f'<i class="bar2__f bar2__f--{color}" style="width:{max(puntaje, 1):.1f}%"></i></span>'
     )
-
-
-def chip(texto: str, color: str | None = None, *, activo: bool = False) -> str:
-    punto = f'<span class="chip__punto chip__punto--{color}"></span>' if color else ""
-    clase = "chip chip--on" if activo else "chip"
-    return f'<span class="{clase}">{punto}{escape(texto)}</span>'
 
 
 def kpi(etiqueta: str, valor: str, detalle: str = "", color: str | None = None) -> str:

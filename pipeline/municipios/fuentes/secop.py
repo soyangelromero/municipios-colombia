@@ -107,7 +107,7 @@ def normalizar(filas: list[dict[str, Any]], nits: dict[str, str], hoy: date) -> 
             continue  # otra entidad territorial (gobernación, hospital, instituto…)
         alcaldias.add(codigo)
         anio = int(fila["anio"])
-        per = periodos.anual(anio, hoy.month) if anio == hoy.year else periodos.anual(anio)
+        per = periodos.en_curso(anio, hoy.month) if anio == hoy.year else periodos.anual(anio)
         numero, valor = float(fila["contratos"]), float(fila.get("valor") or 0)
         valores[(codigo, "contratos_numero", per)] += numero
         valores[(codigo, "contratos_valor", per)] += valor

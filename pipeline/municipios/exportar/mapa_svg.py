@@ -8,6 +8,8 @@ recursos: un **recuadro** (por ejemplo, San Andrés en el mapa nacional) y los *
 (cada entidad en su propio marco, como las islas de San Andrés y Providencia).
 """
 
+import math
+from collections import Counter
 from collections.abc import Collection
 from dataclasses import dataclass, replace
 from xml.sax.saxutils import escape, quoteattr
@@ -113,8 +115,8 @@ def trazo(poligonos: list[Poligono], t: Transformacion) -> str:
     return "".join(partes)
 
 
-def _camino(forma: Forma, t: Transformacion) -> str:
-    poligonos = simplificar(forma.poligonos, TOLERANCIA_PX / t.escala, AREA_MINIMA_PX / t.escala**2)
+def _camino(forma: Forma, t: Transformacion, tolerancia: float = TOLERANCIA_PX) -> str:
+    poligonos = simplificar(forma.poligonos, tolerancia / t.escala, AREA_MINIMA_PX / t.escala**2)
     return (
         f"<path id={quoteattr('e-' + forma.codigo + forma.sufijo)}"
         f" data-codigo={quoteattr(forma.codigo)} data-slug={quoteattr(forma.slug)}"
@@ -122,19 +124,28 @@ def _camino(forma: Forma, t: Transformacion) -> str:
     )
 
 
-def _islas_principales(forma: Forma) -> list[Forma]:
+def _islas_principales(formas: list[Forma]) -> list[Forma]:
     """Una forma por cada polígono de al menos FRACCION_ISLA_PRINCIPAL del área del mayor.
 
     En un recuadro, los cayos lejanos agrandan el encuadre y la distancia entre islas las achica
     hasta volverlas ilegibles. Por eso cada isla principal va en su propia celda, de oeste a este,
     y los cayos se omiten (a esa escala no se verían de todos modos).
+
+    El reparto depende de las islas y no de cómo vengan agrupadas: así el mapa por municipios
+    coincide con el de departamentos cuando se superponen.
     """
-    mayor = max(area(p[0]) for p in forma.poligonos)
-    islas = [p for p in forma.poligonos if area(p[0]) >= FRACCION_ISLA_PRINCIPAL * mayor]
-    islas.sort(key=lambda p: min(x for x, _ in p[0]))
-    if len(islas) == 1:
-        return [replace(forma, poligonos=islas)]
-    return [replace(forma, poligonos=[p], sufijo=f"-{i}") for i, p in enumerate(islas, 1)]
+    piezas = [(area(p[0]), p, f) for f in formas for p in f.poligonos]
+    mayor = max(a for a, _, _ in piezas)
+    islas = [(p, f) for a, p, f in piezas if a >= FRACCION_ISLA_PRINCIPAL * mayor]
+    islas.sort(key=lambda isla: min(x for x, _ in isla[0][0]))
+    por_forma = Counter(f.codigo for _, f in islas)
+    numero: Counter[str] = Counter()
+    resultado = []
+    for p, f in islas:
+        numero[f.codigo] += 1
+        sufijo = f"-{numero[f.codigo]}" if por_forma[f.codigo] > 1 else ""
+        resultado.append(replace(f, poligonos=[p], sufijo=sufijo))
+    return resultado
 
 
 def _con_relleno(marco: Marco) -> Marco:
@@ -142,6 +153,26 @@ def _con_relleno(marco: Marco) -> Marco:
     return Marco(
         marco.x + RELLENO, marco.y + RELLENO, marco.ancho - 2 * RELLENO, marco.alto - 2 * RELLENO
     )
+
+
+def _reticula(t: Transformacion, alto: float) -> str:
+    """Paralelos y meridianos cada 4°, rotulados, como en una carta geográfica."""
+    metros = 20037508.342789244 / 180  # Web Mercator: metros por grado de longitud
+    partes = []
+    for lon in range(-74, -66, 4):
+        x = _numero(t.aplicar(lon * metros, 0)[0])
+        partes.append(
+            f'<path d="M{x} 0V{_numero(alto)}"/><text x="{x}" y="22" dx="8">{-lon}° O</text>'
+        )
+    for lat in range(-4, 13, 4):
+        norte = math.degrees(math.log(math.tan(math.radians(45 + lat / 2)))) * metros
+        y = t.aplicar(0, norte)[1]
+        rotulo = f"{abs(lat)}° {'S' if lat < 0 else 'N'}" if lat else "Ecuador"
+        partes.append(
+            f'<path d="M0 {_numero(y)}H{ANCHO}"/>'
+            f'<text x="{ANCHO}" y="{_numero(y - 6)}" text-anchor="end">{rotulo}</text>'
+        )
+    return f'<g class="reticula">{"".join(partes)}</g>\n'
 
 
 def _rectangulo(marco: Marco) -> str:
@@ -157,6 +188,8 @@ def svg(
     clase: str,
     recuadro: Collection[str] = (),
     paneles: bool = False,
+    tolerancia: float = TOLERANCIA_PX,
+    reticula: bool = False,
 ) -> str:
     """Genera el SVG completo.
 
@@ -164,6 +197,7 @@ def svg(
     - `recuadro`: códigos que se dibujan en un recuadro arriba a la izquierda, a su propia escala
       (cada isla principal en su celda; ver `_islas_principales`).
     - `paneles`: cada forma en su propio marco, una al lado de la otra.
+    - `reticula`: agrega paralelos y meridianos debajo de las formas.
     """
     ordenadas = sorted(formas, key=lambda f: f.codigo)
     dibujos: list[tuple[list[Forma], Marco]] = []
@@ -181,8 +215,9 @@ def svg(
         ancho_util = ANCHO - 2 * MARGEN
         alto = ancho_util * _proporcion(principales)
         dibujos.append((principales, Marco(MARGEN, MARGEN, ancho_util, alto)))
-        islas = [isla for f in ordenadas if f.codigo in recuadro for isla in _islas_principales(f)]
-        if islas:
+        aparte = [f for f in ordenadas if f.codigo in recuadro]
+        if aparte:
+            islas = _islas_principales(aparte)
             bordes.append(Marco(MARGEN, MARGEN, TAM_RECUADRO, TAM_RECUADRO))
             ancho_celda = TAM_RECUADRO / len(islas)
             for i, isla in enumerate(islas):
@@ -193,14 +228,16 @@ def svg(
     contenido = [_rectangulo(marco) for marco in bordes]
     for grupo, marco in dibujos:
         t = transformacion_para(grupo, marco)
-        contenido.extend(_camino(f, t) for f in grupo)
+        contenido.extend(_camino(f, t, tolerancia) for f in grupo)
 
+    fondo = _reticula(transformacion_para(*dibujos[0]), alto_total) if reticula else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {alto_total}"'
         f' role="img" aria-labelledby="titulo-mapa">'
         f'<title id="titulo-mapa">{escape(titulo)}</title>'
         f"<style>{ESTILO_BASE}</style>"
-        f'<g class={quoteattr(clase)} fill-rule="evenodd">\n'
+        + fondo
+        + f'<g class={quoteattr(clase)} fill-rule="evenodd">\n'
         + "\n".join(contenido)
         + "\n</g></svg>\n"
     )

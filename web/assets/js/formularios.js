@@ -26,21 +26,23 @@ function alterno(form, datos, tipo) {
         template: 'error-en-dato.yml',
         title: `[Dato] ${datos.municipio || 'Municipio'}: `,
         municipio: datos.municipio || '',
-        body: `${datos.mensaje || ''}\n\nContacto: ${datos.contacto || '—'}`,
+        detalle: datos.mensaje || '',
       });
     window.open(url, '_blank', 'noopener');
-    return 'Se abrió GitHub para enviar el reporte.';
+    return 'Se abrió GitHub con tu mensaje. Complétalo y publícalo allí.';
   }
   const asunto = datos.asunto || (tipo === 'pedido' ? 'Petición de un dato' : 'Contacto');
-  const url =
-    `mailto:${form.dataset.correo}?` +
-    new URLSearchParams({ subject: `[${datos.municipio || 'Municipios'}] ${asunto}`, body: datos.mensaje || '' });
+  // URLSearchParams escribe los espacios como «+» y los programas de correo los muestran así.
+  const titulo = encodeURIComponent(`[${datos.municipio || 'Municipios Colombia'}] ${asunto}`);
+  const url = `mailto:${form.dataset.correo}?subject=${titulo}&body=${encodeURIComponent(datos.mensaje || '')}`;
   window.location.href = url;
-  return 'Se abrió tu correo para enviar el mensaje.';
+  return 'Se abrió tu correo con el mensaje listo para enviar.';
 }
 
 for (const form of document.querySelectorAll('[data-formulario]')) {
   const tiempo = form.querySelector('[data-tiempo]');
+  const correo = form.querySelector('[data-solo-servidor]');
+  if (correo) correo.hidden = !endpoint;
   if (tiempo) tiempo.value = String(Date.now());
 
   form.addEventListener('submit', async (evento) => {

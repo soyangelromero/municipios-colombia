@@ -37,6 +37,11 @@ class Municipio:
     lat: float | None
     lon: float | None
 
+    @property
+    def tiene_alcaldia(self) -> bool:
+        """Falso en las áreas no municipalizadas y en San Andrés (lo administra el departamento)."""
+        return self.tipo == "municipio"
+
 
 @dataclass(frozen=True, slots=True)
 class Observacion:

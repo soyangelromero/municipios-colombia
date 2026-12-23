@@ -1,4 +1,4 @@
-// Ficha en formato historias (e2e/06): capa a pantalla completa con un capítulo por pantalla.
+// Ficha en formato historias: capa a pantalla completa con un capítulo por pantalla.
 // Cada capítulo se arma con los JSON del sitio (data/m/<código>.json, indice.json, pais.json).
 import { cargarJSON, dibujarSilueta, escapar as esc, formatoNumero as num, formatoSegunUnidad as fmt, raiz } from './comun.js';
 import { compartir, infoTarjeta } from './compartir.js';
@@ -6,7 +6,7 @@ import { CRITERIOS, ICONO_ALTAVOZ, abrirHojaPedido, cargarEstilos as estilosPedi
 
 const DURACION = 9000; // ms por capítulo
 const SIN_MOVIMIENTO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEXTO = { verde: 'Verde', amarillo: 'Amarillo', rojo: 'Rojo' };
+const TEXTO = { verde: 'Alto', amarillo: 'Medio', rojo: 'Bajo' };
 const CAPITULOS = ['portada', 'T', 'S', 'G', 'C', 'contexto', 'resumen'];
 const TITULOS = {
   portada: 'Portada',
@@ -59,7 +59,7 @@ async function base() {
       .filter((m) => m[f('indice')] !== null)
       .sort((a, b) => b[f('indice')] - a[f('indice')])
       .map((m) => ({ codigo: m[f('codigo')], slug: m[f('slug')] }));
-    const porSlug = Object.fromEntries(pais.municipios.map((m) => [m[f('slug')], m[f('codigo')]]));
+    const porSlug = Object.fromEntries(orden.map((o) => [o.slug, o.codigo]));
     datosGlobales = { idx, pais, orden, porSlug };
   }
   return datosGlobales;
@@ -133,7 +133,7 @@ function portada(m, { idx, pais }) {
        <div><dt>En su grupo</dt><dd>${num(p.grupo, 0)}<small> de ${num(p.grupo_de, 0)}</small></dd></div></dl>`
     : '';
   const cred = m.foto
-    ? `<p class="hi-cred mono">Foto: ${esc(m.foto.autor.slice(0, 60))} · <a href="${esc(m.foto.url_licencia || m.foto.url_pagina)}" target="_blank" rel="noopener">${esc(m.foto.licencia)}</a> · <a href="${esc(m.foto.url_pagina)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`
+    ? `<p class="hi-cred mono">Foto: ${esc(m.foto.autor.slice(0, 60))} · <a href="${esc(m.foto.url_licencia || m.foto.url_pagina)}" target="_blank" rel="noopener">${esc(/^public domain$/i.test(m.foto.licencia) ? 'dominio público' : m.foto.licencia)}</a> · <a href="${esc(m.foto.url_pagina)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`
     : '';
   return `${ojo(0, `Portada · ${m.departamento}`, botonesCapitulo('portada'))}
     ${cred}
@@ -292,14 +292,14 @@ function resumen(m, ctx) {
         ? `<span class="lt">Hay</span> <span class="neg">${rojos} ${pl(rojos, 'señal', 'señales')}</span> <span class="lt">para mirar de cerca</span>`
         : ambar
           ? `<span class="lt">Hay</span> <span class="neg">${ambar} ${pl(ambar, 'aspecto', 'aspectos')}</span> <span class="lt">para mejorar</span>`
-          : '<span class="neg">Buenos resultados</span> <span class="lt">frente a sus pares</span>';
+          : '<span class="neg">Buenos resultados</span> <span class="lt">en todo lo que se pudo medir</span>';
   const lista = s
     .map(
       (x) => `<li class="hi-senal hi-senal--${x.e}"><i></i><span>${esc(x.nombre)} · <b>${esc(x.texto)}</b></span>
       <button type="button" class="hi-metodo mono" data-metodo="${x.id}" aria-label="Cómo se calcula: ${esc(x.nombre)}">Método</button></li>`,
     )
     .join('');
-  const rango = m.rango_puestos ? `Si se mueven ±10 puntos los pesos de los pilares, su puesto va del ${num(m.rango_puestos[0], 0)} al ${num(m.rango_puestos[1], 0)}.` : '';
+  const rango = m.rango_puestos ? m.rango_puestos[0] === m.rango_puestos[1] ? `Si los pesos de los pilares cambian en ±10 puntos, sigue en el puesto ${num(m.rango_puestos[0], 0)}.` : `Si los pesos de los pilares cambian en ±10 puntos, queda entre el puesto ${num(m.rango_puestos[0], 0)} y el ${num(m.rango_puestos[1], 0)}.` : '';
   return `${ojo(6, TITULOS.resumen, botonesCapitulo('resumen'))}
     <h2 class="hi-h">${titular}</h2>
     <ul class="hi-veredicto">${lista}</ul>

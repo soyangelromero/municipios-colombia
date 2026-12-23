@@ -1,182 +1,153 @@
-// Comparador a pantalla completa (#cmp): dos municipios, «VS» y un duelo por rubro.
+// Comparador: dos municipios sobre la misma regla de 0 a 100, pilar por pilar.
 // Los códigos viajan en la URL (?a=05001&b=11001) para que la comparación se comparta.
-import {
-  cargarJSON,
-  dibujarSilueta,
-  escapar,
-  formatoNumero,
-  formatoSegunUnidad,
-  raiz,
-} from './comun.js';
+import { cargarJSON, dibujarSilueta, escapar as esc, formatoNumero, formatoSegunUnidad, municipios, raiz } from './comun.js';
 
-const capa = document.querySelector('#cmp');
+const seccion = document.querySelector('[data-comparador]');
 const resultado = document.querySelector('[data-cmp-resultado]');
+const elegidos = { a: null, b: null };
+const vacio = resultado?.innerHTML;
+let pais;
+let porCodigo;
+let turno = 0;
 
-const fichaJSON = (codigo) => cargarJSON(`data/m/${codigo}.json`);
+const valor = (v) => (v === null || v === undefined ? '—' : v.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const enlaceFicha = (m) => `<a href="${raiz}m/${m.slug}/">${esc(m.nombre)}</a>`;
 
-const valor = (v) => (v === null || v === undefined ? '—' : formatoNumero(v, 1));
-
-/** Color de un valor 0-100 (mismos cortes que el índice). */
-function colorPuntaje(v) {
-  if (v === null || v === undefined) return 'sin';
-  return v < 40 ? 'rojo' : v >= 70 ? 'verde' : 'amarillo';
+function pintarLado(campo) {
+  const m = elegidos[campo];
+  const quien = seccion.querySelector(`[data-quien="${campo}"]`);
+  if (!m) return void (quien.innerHTML = '');
+  const dep = pais.departamentos[m.dep];
+  quien.innerHTML = `<div class="vs__foto"><img src="${raiz}assets/fotos/${m.codigo}-1080.webp" alt=""></div>
+    <h2>${enlaceFicha(m)}</h2>
+    <p>${esc(dep?.nombre ?? '')} · ${esc(pais.grupos[m.grupo] ?? 'Sin grupo')}</p>`;
+  const foto = quien.querySelector('.vs__foto');
+  foto.firstChild.addEventListener('error', () => {
+    foto.replaceChildren();
+    foto.classList.add('vs__foto--silueta');
+    if (dep) dibujarSilueta(dep.slug, m.codigo, foto, 'vs__silueta');
+  });
 }
 
-function fuente(indice, claves) {
-  const nombres = (claves || [])
-    .map((c) => indice.fuentes?.[c]?.organismo)
-    .filter(Boolean);
-  return [...new Set(nombres)].join(' · ') || '—';
-}
-
-function ponerFondo(lado, codigo, depSlug) {
-  const fondo = capa.querySelector(`[data-fondo="${lado}"]`);
-  if (!fondo) return;
-  fondo.style.backgroundImage = '';
-  fondo.classList.remove('cmp-fondo--silueta');
-  fondo.querySelector('.cmp-silueta')?.remove();
-  if (!codigo) return;
-  const img = new Image();
-  img.onload = () => {
-    fondo.style.backgroundImage = `url('${raiz}assets/fotos/${codigo}-1080.webp')`;
-  };
-  img.onerror = () => {
-    fondo.classList.add('cmp-fondo--silueta');
-    if (depSlug) dibujarSilueta(depSlug, codigo, fondo, 'cmp-silueta');
-  };
-  img.src = `${raiz}assets/fotos/${codigo}-1080.webp`;
-}
-
-/** Una barra doble: A hacia la izquierda, B hacia la derecha; el ganador en verde. */
-function barraDoble(pa, pb, ganaA, ganaB) {
-  return `<div class="cmp-duelo__barras">
-    <span class="cmp-duelo__mitad cmp-duelo__mitad--a">
-      <i class="cmp-duelo__f ${ganaA ? 'cmp-duelo__f--gana' : ''}" style="width:${pa}%"></i></span>
-    <span class="cmp-duelo__mitad cmp-duelo__mitad--b">
-      <i class="cmp-duelo__f ${ganaB ? 'cmp-duelo__f--gana' : ''}" style="width:${pb}%"></i></span>
-  </div>`;
-}
-
-function dueloMedido(rotulo, va, vb) {
+/** Una fila: los dos municipios como puntos de la misma regla, unidos por su diferencia. */
+function fila(nombre, va, vb, { principal = false, comparable = true } = {}) {
   const hay = va !== null && vb !== null;
-  const ganaA = hay && va > vb;
-  const ganaB = hay && vb > va;
-  return `<div class="cmp-duelo">
-    <div class="cmp-duelo__cab"><span class="cmp-duelo__rotulo">${escapar(rotulo)}</span>
-      <span class="cmp-duelo__sentido">puntaje 0 a 100, más alto es mejor</span></div>
-    <div class="cmp-duelo__valores">
-      <span class="cmp-duelo__valor ${ganaA ? 'cmp-duelo__valor--gana' : ''}">${va === null ? '—' : `${valor(va)}<small>/100</small>`}</span>
-      <span class="cmp-duelo__valor cmp-duelo__valor--b ${ganaB ? 'cmp-duelo__valor--gana' : ''}">${vb === null ? '—' : `${valor(vb)}<small>/100</small>`}</span>
-    </div>
-    ${barraDoble(va ?? 0, vb ?? 0, ganaA, ganaB)}
-  </div>`;
+  const diferencia = hay ? Math.abs(va - vb) : null;
+  const punto = (v, campo) => (v === null ? '' : `<i class="vs__marca vs__marca--${campo}" style="left:${v}%"></i>`);
+  const texto = !comparable ? 'Cada uno frente a su grupo' : !hay ? 'Falta el dato de uno' : diferencia < 0.05 ? 'Iguales' : `${formatoNumero(diferencia, 1)} de diferencia`;
+  return `<li class="vs__fila${principal ? ' vs__fila--principal' : ''}">
+    <h3>${esc(nombre)}<small>${texto}</small></h3>
+    <b class="${hay && comparable && va > vb ? 'gana' : ''}">${valor(va)}</b>
+    <span class="vs__pista" aria-hidden="true">${hay && comparable ? `<i class="vs__tramo" style="left:${Math.min(va, vb)}%;width:${diferencia}%"></i>` : ''}${punto(va, 'a')}${punto(vb, 'b')}</span>
+    <b class="${hay && comparable && vb > va ? 'gana' : ''}">${valor(vb)}</b></li>`;
 }
 
-function dueloInfo(indice, id, a, b) {
-  const da = a.datos?.[id];
-  const db = b.datos?.[id];
-  if (!da && !db) return '';
-  const unidad = indice.indicadores?.[id]?.unidad;
-  const va = da ? formatoSegunUnidad(da.valor, unidad) : '—';
-  const vb = db ? formatoSegunUnidad(db.valor, unidad) : '—';
-  const max = Math.max(Math.abs(da?.valor ?? 0), Math.abs(db?.valor ?? 0)) || 1;
-  const pa = da ? (Math.abs(da.valor) / max) * 100 : 0;
-  const pb = db ? (Math.abs(db.valor) / max) * 100 : 0;
-  const fa = da ? fuente(indice, da.fuentes) : '—';
-  const fb = db ? fuente(indice, db.fuentes) : '—';
-  return `<div class="cmp-duelo cmp-duelo--info">
-    <div class="cmp-duelo__cab"><span class="cmp-duelo__rotulo">${escapar(indice.indicadores?.[id]?.etiqueta ?? id)}</span>
-      <span class="cmp-duelo__sentido">contexto, no puntúa</span></div>
-    <div class="cmp-duelo__valores">
-      <span class="cmp-duelo__valor">${escapar(va)}</span>
-      <span class="cmp-duelo__valor cmp-duelo__valor--b">${escapar(vb)}</span>
-    </div>
-    ${barraDoble(pa, pb, false, false)}
-    <p class="cmp-duelo__pie mono">${escapar(fa)} · ${escapar(fb)}</p>
-  </div>`;
+function contexto(indice, a, b) {
+  const celda = (m, id, unidad) => {
+    const d = m.datos?.[id];
+    return d ? `${esc(formatoSegunUnidad(d.valor, unidad))}<small>${esc(d.periodo ?? '')}</small>` : '—';
+  };
+  const filas = (indice.contexto ?? [])
+    .filter((id) => a.datos?.[id] || b.datos?.[id])
+    .map((id) => {
+      const { etiqueta = id, unidad } = indice.indicadores?.[id] ?? {};
+      const claves = [...(a.datos?.[id]?.fuentes ?? []), ...(b.datos?.[id]?.fuentes ?? [])];
+      const fuentes = [...new Set(claves.map((c) => indice.fuentes?.[c]?.organismo).filter(Boolean))].join(', ');
+      return `<tr><th scope="row">${esc(etiqueta)}<small>${esc(fuentes)}</small></th><td>${celda(a, id, unidad)}</td><td>${celda(b, id, unidad)}</td></tr>`;
+    });
+  return filas.length
+    ? `<h2>Datos de contexto</h2><p class="nota">No puntúan: tener más o menos no es bueno ni malo por sí solo.</p>
+      <table class="vs__tabla"><thead><tr><th scope="col">Dato</th><th scope="col">${esc(a.nombre)}</th><th scope="col">${esc(b.nombre)}</th></tr></thead><tbody>${filas.join('')}</tbody></table>`
+    : '';
 }
 
-function titular(a, b, ganaA, ganaB, total) {
-  const mejor = ganaA === ganaB ? null : ganaA > ganaB ? a : b;
-  const resumen = mejor
-    ? `Le va mejor a <b>${escapar(mejor.nombre)}</b> en <b>${Math.max(ganaA, ganaB)}</b> de ${total} rubros comparables.`
-    : `Van parejos: cada uno gana <b>${ganaA}</b> de ${total} rubros comparables.`;
-  return `<p class="cmp-titular">Índice municipal: <b>${escapar(a.nombre)}</b> ${valor(a.indice)} y
-    <b>${escapar(b.nombre)}</b> ${valor(b.indice)} de 100. ${resumen}</p>`;
+function frase(a, b, pilares) {
+  if (a.indice === null || b.indice === null) {
+    const sin = [a, b].filter((m) => m.indice === null).map((m) => esc(m.nombre));
+    return `${sin.join(' y ')} no ${sin.length > 1 ? 'tienen' : 'tiene'} índice, así que solo se comparan los datos de contexto.`;
+  }
+  const [alto, bajo] = a.indice >= b.indice ? [a, b] : [b, a];
+  const comparables = pilares.filter((p) => p.comparable && p.a !== null && p.b !== null);
+  const campo = alto === a ? ['a', 'b'] : ['b', 'a'];
+  const gana = comparables.filter((p) => p[campo[0]] > p[campo[1]]).length;
+  const distancia = alto.indice - bajo.indice;
+  const inicio =
+    distancia < 0.05
+      ? 'Los dos tienen el mismo índice.'
+      : `${esc(alto.nombre)} tiene ${formatoNumero(distancia, 1)} puntos más que ${esc(bajo.nombre)}.`;
+  const sujeto = distancia < 0.05 ? `${esc(alto.nombre)} está` : 'Está';
+  return `${inicio} ${sujeto} por encima en ${gana} de ${comparables.length} pilares${comparables.length < pilares.length ? ' comparables' : ''}.`;
+}
+
+/** Con un solo municipio elegido, propone otros de su mismo grupo y de población parecida. */
+function sugerir(campo) {
+  const m = elegidos[campo];
+  const otro = campo === 'a' ? 'b' : 'a';
+  const cerca = [...porCodigo.values()]
+    .filter((x) => x !== m && x.grupo === m.grupo && x.indice !== null && x.poblacion)
+    .sort((x, y) => Math.abs(x.poblacion - (m.poblacion ?? 0)) - Math.abs(y.poblacion - (m.poblacion ?? 0)))
+    .slice(0, 6);
+  const lista = cerca
+    .map((x) => `<li><a href="?${campo}=${m.codigo}&${otro}=${x.codigo}">${esc(x.nombre)}</a> <small>${esc(pais.departamentos[x.dep]?.nombre ?? '')}</small></li>`)
+    .join('');
+  resultado.innerHTML = `<div class="vs__vacio"><h2>Falta elegir con quién</h2><p>Estos son de su mismo grupo y tienen una población parecida:</p><ul>${lista}</ul></div>`;
 }
 
 async function pintar() {
-  const a = elegidos.a;
-  const b = elegidos.b;
-  if (!a || !b) {
-    resultado.innerHTML = '<p class="nota">Elige los dos municipios para ver el duelo, rubro por rubro.</p>';
-    return;
-  }
+  const mio = ++turno;
+  const { a, b } = elegidos;
+  if (!a || !b) return void (a || b ? sugerir(a ? 'a' : 'b') : (resultado.innerHTML = vacio));
   const [fa, fb, indice] = await Promise.all([
-    fichaJSON(a),
-    fichaJSON(b),
+    cargarJSON(`data/m/${a.codigo}.json`),
+    cargarJSON(`data/m/${b.codigo}.json`),
     cargarJSON('data/indice.json'),
   ]);
-  const rubros = [
-    { nombre: 'Índice municipal', va: fa.indice, vb: fb.indice },
-    ...indice.pilares.map((p) => ({
-      nombre: p.nombre,
-      va: fa.pilares?.[p.id]?.puntaje ?? null,
-      vb: fb.pilares?.[p.id]?.puntaje ?? null,
-    })),
-  ];
-  let ganaA = 0;
-  let ganaB = 0;
-  let total = 0;
-  for (const r of rubros) {
-    if (r.va === null || r.vb === null) continue;
-    total += 1;
-    if (r.va > r.vb) ganaA += 1;
-    else if (r.vb > r.va) ganaB += 1;
-  }
-  const duelos = rubros.map((r) => dueloMedido(r.nombre, r.va, r.vb)).join('');
-  const info = (indice.contexto || []).map((id) => dueloInfo(indice, id, fa, fb)).join('');
-  resultado.innerHTML = `${titular(fa, fb, ganaA, ganaB, total)}${duelos}${info}
-    <p class="nota">El verde marca el mejor puntaje de cada rubro. Los puntajes «entre pares» comparan
-    cada municipio con su propio grupo de capacidades: dos municipios de grupos distintos pueden tener
-    puntajes parecidos con valores muy diferentes.</p>`;
+  if (mio !== turno) return;
+  const puntaje = (m, id) => (m.pilares?.[id]?.valido ? m.pilares[id].puntaje : null);
+  const pilares = indice.pilares.map((p) => ({
+    nombre: p.nombre,
+    a: puntaje(fa, p.id),
+    b: puntaje(fb, p.id),
+    // Un pilar con componentes «entre pares» solo se compara dentro del mismo grupo.
+    comparable: a.grupo === b.grupo || !p.componentes.some((c) => c.puntaje === 'pares'),
+  }));
+  const hayDos = fa.indice !== null && fb.indice !== null;
+  const aviso =
+    hayDos && a.grupo !== b.grupo
+      ? `<p class="vs__aviso"><b>Ojo:</b> son de grupos distintos. Servicios y Gestión se puntúan contra los pares de cada uno, así que esos dos pilares no se pueden comparar directamente. <a href="${raiz}metodologia/#pares">Por qué</a></p>`
+      : '';
+  resultado.innerHTML = `<p class="vs__frase">${frase(fa, fb, pilares)}</p>${aviso}
+    ${hayDos ? `<ul class="vs__filas">${fila('Índice municipal', fa.indice, fb.indice, { principal: true })}${pilares.map((p) => fila(p.nombre, p.a, p.b, p)).join('')}</ul>` : ''}
+    ${contexto(indice, fa, fb)}`;
 }
-
-const elegidos = { a: null, b: null };
 
 async function iniciar() {
-  if (!capa) return;
-  const pais = await cargarJSON('data/pais.json');
-  const lista = pais.municipios.map((fila) =>
-    Object.fromEntries(pais.campos.map((c, i) => [c, fila[i]])),
-  );
-  const porCodigo = Object.fromEntries(lista.map((m) => [m.codigo, m]));
-  const nombreDep = (cod) => pais.departamentos?.[cod]?.nombre ?? '';
-  const parametros = new URLSearchParams(window.location.search);
+  if (!seccion) return;
+  const [lista, datos] = await Promise.all([municipios(), cargarJSON('data/pais.json')]);
+  pais = datos;
+  porCodigo = new Map(lista.map((m) => [m.codigo, m]));
+  const elegir = (campo, codigo) => {
+    elegidos[campo] = porCodigo.get(codigo) ?? null;
+    pintarLado(campo);
+  };
+  const parametros = new URLSearchParams(location.search);
   for (const campo of ['a', 'b']) {
-    const codigo = parametros.get(campo);
-    if (codigo && porCodigo[codigo]) {
-      elegidos[campo] = codigo;
-      capa.querySelector(`[data-busqueda-campo="${campo}"] input`).value = porCodigo[codigo].nombre;
-      ponerFondo(campo, codigo, pais.departamentos?.[porCodigo[codigo].dep]?.slug);
-      const dep = capa.querySelector(`[data-dep="${campo}"]`);
-      if (dep) dep.textContent = nombreDep(porCodigo[codigo].dep);
-    }
+    elegir(campo, parametros.get(campo));
+    if (elegidos[campo]) seccion.querySelector(`#cmp-${campo}`).value = elegidos[campo].nombre;
   }
-  capa.addEventListener('municipio-elegido', (evento) => {
+  seccion.addEventListener('municipio-elegido', (evento) => {
     const campo = evento.target.dataset.busquedaCampo;
-    elegidos[campo] = evento.detail.codigo;
-    ponerFondo(campo, evento.detail.codigo, pais.departamentos?.[evento.detail.dep]?.slug);
-    const dep = capa.querySelector(`[data-dep="${campo}"]`);
-    if (dep) dep.textContent = nombreDep(evento.detail.dep);
-    const url = new URL(window.location.href);
+    elegir(campo, evento.detail.codigo);
+    const url = new URL(location.href);
     url.searchParams.set(campo, evento.detail.codigo);
-    window.history.replaceState(null, '', url);
-    pintar();
+    history.replaceState(null, '', url);
+    pintar().catch(fallo);
   });
-  pintar();
+  await pintar();
 }
 
-iniciar().catch(() => {
-  if (resultado) resultado.innerHTML = '<p class="nota">No se pudieron cargar los datos del comparador.</p>';
-});
+function fallo() {
+  resultado.innerHTML = '<p class="nota">No se pudieron cargar los datos. Revisa tu conexión y recarga la página.</p>';
+}
+
+iniciar().catch(fallo);

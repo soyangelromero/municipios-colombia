@@ -40,6 +40,7 @@ Fases siguientes: `indice/` (pares, puntajes, sensibilidad), más exportaciones 
 - Al leer cada entidad se pre-simplifica a 10 m para no tener millones de puntos en memoria. Luego cada mapa se simplifica a su escala: 0,6 unidades del viewBox de 1.000 de ancho. Se descartan islotes de menos de 2 unidades², pero ninguna entidad queda sin dibujo.
 - Salida en `datos/mapas/`, **versionada** (el MGN cambia una vez al año y su servidor falla a menudo). `sitio` la copia a `dist/data/mapas/`; `todo` no descarga el MGN. Para renovarla: `python -m municipios --refrescar mapas` y commit.
   - `colombia.svg` (departamentos) y `<departamento>.svg` (municipios), de entre 4 y 110 KB cada uno;
+  - `colombia-municipios.svg` (todos los municipios y la retícula, unos 75 KB comprimido): la portada lo carga debajo de `colombia.svg`, así que ambos deben compartir encuadre (`tests/test_mapa_municipal.py`);
   - `index.html`, una vista previa para revisar;
   - `territorio.json`, la superficie oficial de cada municipio (no se publica).
 - Cada `<path>` lleva `data-codigo` (DIVIPOLA) y `data-slug`. Los colores los pone la web con CSS. El SVG trae un estilo base con `:where()` (especificidad cero), fácil de reemplazar.
@@ -48,8 +49,9 @@ Fases siguientes: `indice/` (pares, puntajes, sensibilidad), más exportaciones 
 ## Web: `web/` (fuente) y `dist/` (generado)
 
 - **`web/`:** lo escrito a mano.
-  - `assets/css/`: `tokens.css` (colores y tipografía, modo claro y oscuro), `base.css` y `componentes.css`.
-  - `assets/css/`: `editorial.css` (portada, héroes, siluetas, carrusel y modo historia) además de los anteriores.
+  - `assets/css/`: `tokens.css` (colores y tipografía, modo claro y oscuro), `base.css`, `componentes.css` y `editorial.css` (piezas compartidas).
+  - `assets/css/carta.css`: identidad «carta geográfica» (portada, ficha, ranking, comparador, departamento y textos). Se carga al final. `historia.css` y `pedidos.css` se cargan solo cuando hacen falta.
+  - Color: la escala de cinco tramos va de «tierra» a «agua» y se distingue con daltonismo rojo-verde. El amarillo de marca (`--marca`) nunca significa un puntaje.
   - `assets/js/`: módulos ES sin dependencias.
     - `comun.js`: carga de datos y formato.
     - `busqueda.js`: buscador accesible.
@@ -57,12 +59,12 @@ Fases siguientes: `indice/` (pares, puntajes, sensibilidad), más exportaciones 
     - `tema.js`: cambio entre modo oscuro y claro.
     - `compartir.js`: tarjeta de imagen (canvas) para compartir una ficha.
     - `formularios.js`: envío opcional de los formularios (a PHP, GitHub o correo).
-    - `inicio.js`, `departamento.js`, `ficha.js` (mapa, compartir y modo historia), `tablas.js` (orden y filtros) y `comparar.js`.
+    - `inicio.js`, `departamento.js`, `ficha.js` (mapa, compartir y modo historia), `ranking.js` (orden y filtros), `tablas.js` (tablas ordenables) y `comparar.js`.
   - `assets/img/` y `assets/fonts/` (Geist y Geist Mono).
   - `api/` (fase 6): PHP 8.1+ con PDO SQLite. La configuración y la base viven en `privado/`, fuera de la carpeta pública.
 - **`dist/`:** lo genera `python -m municipios sitio` y no se versiona.
   - Copia `web/`.
-  - Escribe todas las páginas HTML (`exportar/paginas.py`, con las cifras ya en el HTML) y los datos JSON compactos en `data/`:
+  - Escribe todas las páginas HTML (`exportar/portada.py` y `exportar/paginas.py`, con las cifras ya en el HTML) y los datos JSON compactos en `data/`:
     - `pais.json`: resumen de todos los municipios;
     - `m/<codigo>.json`: ficha de cada municipio;
     - `indice.json`: configuración, fichas y fuentes;

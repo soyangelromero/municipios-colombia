@@ -102,7 +102,7 @@ export async function sumar(codigo, dato) {
   return { yaPedido: cuerpo.yaPedido, total: cuerpo.total };
 }
 
-// --- compartir el reclamo (enlaces de la web, sin SDK ni rastreadores) -------------------------------
+// --- compartir el pedido (enlaces de la web, sin SDK ni rastreadores) -------------------------------
 const I = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
 const REDES = [
   { id: 'whatsapp', nombre: 'WhatsApp', icono: I('<path d="M3 17l1.2-3.8A7 7 0 1 1 7.5 15.5z"/><path d="M7.5 8c.5 2 2.5 4 4.5 4.5"/>'), url: (u, t) => `https://wa.me/?text=${encodeURIComponent(`${t} ${u}`)}` },
@@ -121,7 +121,7 @@ export function htmlCompartir(url, texto) {
     (r) => `<button type="button" class="red" data-red="${r.id}" data-url="${esc(url)}" data-texto="${esc(texto)}">
       <span class="red__ico">${r.icono}</span><span class="red__t">${r.nombre}</span></button>`,
   ).join('');
-  return `<div class="redes" role="group" aria-label="Compartir el reclamo">${botones}</div>`;
+  return `<div class="redes" role="group" aria-label="Compartir el pedido">${botones}</div>`;
 }
 
 /** Atiende el clic en un botón de red; devuelve el aviso a mostrar (o '' si se abrió la red). */
@@ -208,7 +208,7 @@ export async function abrirHojaPedido(m, opciones, origen = null) {
       const texto = `${quien} que ${m.nombre} publique ${nombreDe(id).toLowerCase()}. Súmate.`;
       acc.innerHTML = `<div class="pedir-ok"><span class="pedir-ok__chip" role="status">✓ Ya lo pediste</span>
         <small>${numero ? `Eres el vecino número ${num(numero, 0)} que lo pide` : 'Tu pedido ya está contado'}</small></div>
-        <p class="pedir-comp">Comparte el reclamo</p>${htmlCompartir(urlFicha, texto)}`;
+        <p class="pedir-comp">Comparte el pedido</p>${htmlCompartir(urlFicha, texto)}`;
     };
     detalle(m.codigo).then((d) => {
       if (!d) return;

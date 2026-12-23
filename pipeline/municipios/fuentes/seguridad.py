@@ -51,7 +51,7 @@ def descargar(
 def periodo(anio: int, ultima_fecha: date) -> str:
     """Año completo ('2025') o rango parcial del año en curso ('2026-01/2026-08')."""
     if anio == ultima_fecha.year and (ultima_fecha.month, ultima_fecha.day) != (12, 31):
-        return periodos.anual(anio, ultima_fecha.month)
+        return periodos.en_curso(anio, ultima_fecha.month)
     return periodos.anual(anio)
 
 

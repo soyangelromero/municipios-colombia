@@ -4,6 +4,29 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). S
 
 ## [Sin publicar]
 
+### Cambiado: identidad propia, «la carta geográfica»
+- Portada con el mapa de todos los municipios, cinco capas y acercamiento al departamento; hallazgos calculados con los datos; departamentos con su rango y el mejor municipio de cada grupo. Salen la introducción animada, el carrusel y la lista repetida.
+- Ficha con lo principal en la primera pantalla (índice, pilares, comparación con sus pares, lo más fuerte y lo más débil) e índice fijo de secciones.
+- Ranking con los cuatro pilares por fila; al tocar un municipio se abre su ficha (antes, la historia). Comparador sobre una misma regla de 0 a 100. Departamento con mapa y reparto por nivel.
+- Escala de color «de tierra a agua», legible con daltonismo. Los niveles se llaman Alto, Medio y Bajo (mismos cortes y mismas claves en los datos). Modo claro de entrada.
+- `departamentos.json` incluye `tramos`: municipios por tramo de color.
+
+### Corregido: diciembre contaba como año completo
+- Desde el 1 de diciembre, los contratos del año en curso se tomaban como un año terminado y el índice los usaba, contra lo que dice la metodología. Ahora el año en curso siempre es parcial (`periodos.en_curso`) y se usa 2025. Con los datos del 22 de diciembre de 2026, 62 municipios cambian más de 5 puntos y 29 cambian de nivel. La misma corrección cubre homicidios y hurtos.
+
+### Corregido: formularios
+- El correo de quien reportaba un error se agregaba al reporte de GitHub, que es público. Ya no se envía ni se pide en ese caso, y el mensaje llega al campo «Detalle» (antes se perdía).
+- Los mensajes por correo ya no muestran «+» en lugar de espacios.
+
+### Corregido: áreas sin alcaldía
+- Las 18 áreas no municipalizadas y San Andrés aparecían con «No reportó» y «No publica sus contratos», sin tener alcaldía a la cual exigírselo. Su ficha muestra solo servicios y cifras del territorio.
+
+### Mejorado: textos y fuentes
+- Licencia real de los 15 conjuntos de datos.gov.co (CC BY-SA 4.0) en lugar de «Por verificar»; pesos con decimales, grupos por su nombre y sin códigos internos en Metodología.
+
+### Corregido: comparaciones que no se podían hacer
+- El comparador contaba el índice como un rubro más junto a los pilares que lo forman, y comparaba Servicios y Gestión entre municipios de grupos distintos, aunque se puntúan contra los pares de cada uno. Ahora avisa y no los cuenta.
+
 ### Corregido: la publicación mensual ya no depende del DANE ni publica datos incompletos
 - La actualización del 1 de noviembre y la del 2 de diciembre de 2026 fallaron: `todo` descargaba el MGN (~240 MB) y el servidor del DANE no respondió. Los mapas y la superficie se versionan ahora en `datos/mapas/`; `mapas` sale de `todo` y se corre a mano.
 - Si una fuente falla o llega incompleta, se conserva su última descarga buena (en GitHub, artefacto `datos-buenos`, 90 días). Antes se publicaba el índice sin esos datos: sin el FURAG, por ejemplo, 422 municipios habrían salido en rojo.

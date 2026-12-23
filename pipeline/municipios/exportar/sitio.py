@@ -8,7 +8,7 @@ import shutil
 from html import escape
 from pathlib import Path
 
-from municipios.exportar import paginas
+from municipios.exportar import paginas, portada
 from municipios.exportar.datos_web import DIR_FOTOS, DatosSitio, exportar
 from municipios.exportar.plantillas import Pagina, documento
 
@@ -37,7 +37,7 @@ def construir(datos: DatosSitio, dir_web: Path, destino: Path, origen_mapas: Pat
     shutil.rmtree(dir_mapas, ignore_errors=True)
     shutil.copytree(origen_mapas, dir_mapas, ignore=shutil.ignore_patterns("*.json"))
     lista = [
-        paginas.inicio(datos, dir_mapas),
+        portada.inicio(datos, dir_mapas),
         paginas.ranking(datos),
         paginas.comparar(datos),
         paginas.metodologia(datos),

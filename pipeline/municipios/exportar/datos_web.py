@@ -8,8 +8,10 @@ JSON publicados en dist/data/ (los lee el JavaScript; las páginas HTML ya traen
 
 import csv
 import tomllib
+from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field
+from functools import cached_property
 from pathlib import Path
 from statistics import mean
 from typing import Any
@@ -32,6 +34,7 @@ NOMBRES_GRUPOS = {
 }
 
 
+CORTES_ESCALA = (40, 50, 60, 70)  # límites de los cinco tramos de color
 RUTA_TRANSPARENCIA_AUTO = RAIZ / "datos" / "relevamiento" / "transparencia_automatica.csv"
 DIR_FOTOS = RAIZ / "datos" / "fotos"
 
@@ -122,6 +125,26 @@ class DatosSitio:
             return fila.get("indice")
         pilar = fila.get("pilares", {}).get(campo)
         return pilar["puntaje"] if pilar and pilar.get("valido") else None
+
+    @cached_property
+    def promedios_grupo(self) -> dict[str, dict[str, float | None]]:
+        """Promedio del índice y de cada pilar en cada grupo de capacidades."""
+        codigos: dict[str, list[str]] = defaultdict(list)
+        for codigo, fila in self.indice.items():
+            if fila.get("grupo"):
+                codigos[fila["grupo"]].append(codigo)
+        return {
+            grupo: {campo: self.promedio(lista, campo) for campo in ("indice", "T", "S", "G", "C")}
+            for grupo, lista in codigos.items()
+        }
+
+    def tramos(self, codigos: list[str], campo: str = "indice") -> list[int]:
+        """Cuántos municipios hay en cada tramo de la escala de color (de menor a mayor)."""
+        conteo = [0] * (len(CORTES_ESCALA) + 1)
+        for c in codigos:
+            if (v := self.valor(c, campo)) is not None:
+                conteo[bisect_right(CORTES_ESCALA, v)] += 1
+        return conteo
 
     def ranking(self) -> list[str]:
         con = [c for c, f in self.indice.items() if f.get("indice") is not None]
@@ -245,7 +268,16 @@ def exportar(datos: DatosSitio, destino: Path) -> None:
         destino / "departamentos.json",
         {
             "generado": datos.sitio["actualizado"],
-            "departamentos": departamentos,
+            "departamentos": {
+                cod: d
+                | {
+                    "tramos": {
+                        campo: datos.tramos([m.divipola for m in por_dep.get(cod, [])], campo)
+                        for campo in ("indice", "T", "S", "G", "C")
+                    }
+                }
+                for cod, d in departamentos.items()
+            },
             "grupos": NOMBRES_GRUPOS,
         },
         compacto=True,

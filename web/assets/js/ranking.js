@@ -1,98 +1,81 @@
-// Ranking completo (e2e/09): pestañas por indicador, filtros, «Ver más» y apertura de la historia en su sitio.
-import { formatoNumero, normalizar } from './comun.js';
-import { enlazarHistorias } from './historia-enlaces.js';
+// Ranking completo: orden por indicador, filtros y «Ver más». Los datos ya vienen en el HTML.
+import { formatoNumero, normalizar, tramo } from './comun.js';
 
 const lista = document.querySelector('[data-rk]');
 const controles = document.querySelector('[data-rk-controles]');
-const POR_PAGINA = 50;
-const INICIAL = 100;
+const TANDA = 100;
+const CAMPOS = ['indice', 't', 's', 'g', 'c'];
 
-const estado = { campo: 'indice', texto: '', dep: '', grupo: '', sem: '', visibles: INICIAL };
+const filas = [...(lista?.children ?? [])].map((li) => ({
+  li,
+  nombre: normalizar(li.querySelector('b').textContent),
+  valores: Object.fromEntries(CAMPOS.map((c) => [c, li.dataset[c] === undefined ? null : Number(li.dataset[c])])),
+}));
+const estado = { campo: 'indice', texto: '', dep: '', grupo: '', nivel: '', visibles: TANDA };
 
-const filas = lista ? [...lista.children] : [];
-const nombres = new Map(filas.map((f) => [f, normalizar(f.querySelector('b').textContent)]));
-const valor = (fila, campo) => {
-  const v = parseFloat(fila.dataset[campo.toLowerCase()]);
-  return Number.isNaN(v) ? null : v;
-};
-const clase = (v) => (v === null ? 'sin' : v < 40 ? 'rojo' : v >= 70 ? 'verde' : 'amarillo');
-
-function pasa(fila) {
-  return (
-    (!estado.texto || nombres.get(fila).includes(estado.texto)) &&
-    (!estado.dep || fila.dataset.dep === estado.dep) &&
-    (!estado.grupo || fila.dataset.grupo === estado.grupo) &&
-    (!estado.sem || fila.dataset.semaforo === estado.sem)
-  );
-}
+const pasa = ({ li, nombre }) =>
+  (!estado.texto || nombre.includes(estado.texto)) &&
+  (!estado.dep || li.dataset.dep === estado.dep) &&
+  (!estado.grupo || li.dataset.grupo === estado.grupo) &&
+  (!estado.nivel || li.dataset.semaforo === estado.nivel);
 
 function pintar() {
-  const campo = estado.campo;
-  const ordenadas = filas
-    .map((f) => [f, valor(f, campo)])
-    .sort((a, b) => (b[1] ?? -1) - (a[1] ?? -1))
-    .map(([f]) => f);
-  const coinciden = ordenadas.filter(pasa);
-  const mostrar = new Set(coinciden.slice(0, estado.visibles));
-  lista.append(...ordenadas);
-  let puesto = 0;
-  for (const fila of ordenadas) {
-    const ok = pasa(fila);
-    fila.hidden = !mostrar.has(fila);
-    if (!ok) continue;
-    puesto += 1;
-    const v = valor(fila, campo);
-    fila.querySelector('.rk__puesto').textContent = String(puesto).padStart(2, '0');
-    fila.querySelector('.rk__valor').textContent = v === null ? '—' : formatoNumero(v, 0);
-    const barra = fila.querySelector('.bar2__f');
-    barra.style.width = `${Math.max(v ?? 0, 1)}%`;
-    barra.className = `bar2__f bar2__f--${clase(v)}`;
-  }
+  const { campo } = estado;
+  const coinciden = filas.filter(pasa).sort((a, b) => (b.valores[campo] ?? -1) - (a.valores[campo] ?? -1));
+  const mostrar = coinciden.slice(0, estado.visibles);
+  filas.forEach(({ li }) => (li.hidden = true));
+  mostrar.forEach(({ li, valores }, i) => {
+    const v = valores[campo];
+    li.hidden = false;
+    li.querySelector('.rq__n').textContent = formatoNumero(i + 1, 0);
+    li.querySelector('strong').textContent = v === null ? '—' : v.toLocaleString('es-CO', { minimumFractionDigits: 1 });
+    const barra = li.querySelector('.rq__b');
+    barra.style.setProperty('--v', `${v ?? 0}%`);
+    barra.style.setProperty('--c', `var(--escala-${tramo(v)})`);
+  });
+  lista.append(...mostrar.map(({ li }) => li));
+  const n = coinciden.length;
   document.querySelector('[data-rk-conteo]').textContent =
-    `${formatoNumero(coinciden.length, 0)} municipios` +
-    (coinciden.length > mostrar.size ? ` · mostrando ${formatoNumero(mostrar.size, 0)}` : '');
+    `${formatoNumero(n, 0)} ${n === 1 ? 'municipio' : 'municipios'}` +
+    (n > mostrar.length ? `, se muestran ${formatoNumero(mostrar.length, 0)}` : '');
+  document.querySelector('[data-rk-vacio]').hidden = n > 0;
   const mas = document.querySelector('[data-rk-mas]');
-  const quedan = coinciden.length - mostrar.size;
-  mas.hidden = quedan <= 0;
-  mas.querySelector('small').textContent = `+${Math.min(POR_PAGINA, quedan)}`;
+  mas.hidden = n <= mostrar.length;
+  mas.textContent = `Ver ${formatoNumero(Math.min(TANDA, n - mostrar.length), 0)} más`;
 }
 
 function cambiar(parcial) {
-  Object.assign(estado, parcial, { visibles: INICIAL });
+  Object.assign(estado, parcial, { visibles: TANDA });
   pintar();
 }
 
 function iniciar() {
   if (!lista || !controles) return;
   controles.hidden = false;
-  enlazarHistorias();
-
-  controles.querySelectorAll('[data-campo]').forEach((b) =>
-    b.addEventListener('click', () => {
-      controles.querySelectorAll('[data-campo]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      cambiar({ campo: b.dataset.campo });
-    }),
-  );
-  controles.querySelectorAll('[data-sem]').forEach((b) =>
-    b.addEventListener('click', () => {
-      controles.querySelectorAll('[data-sem]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      cambiar({ sem: b.dataset.sem });
-    }),
-  );
-  controles.querySelector('[data-rk-dep]').addEventListener('change', (e) => cambiar({ dep: e.target.value }));
-  controles.querySelector('[data-rk-grupo]').addEventListener('change', (e) => cambiar({ grupo: e.target.value }));
   const texto = controles.querySelector('[data-rk-texto]');
+  const selectores = { dep: '[data-rk-dep]', grupo: '[data-rk-grupo]', nivel: '[data-rk-nivel]' };
+  for (const [clave, selector] of Object.entries(selectores)) {
+    controles.querySelector(selector).addEventListener('change', (e) => cambiar({ [clave]: e.target.value }));
+  }
   texto.addEventListener('input', () => cambiar({ texto: normalizar(texto.value) }));
+  controles.querySelectorAll('[data-campo]').forEach((b, _, todos) =>
+    b.addEventListener('click', () => {
+      todos.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cambiar({ campo: b.dataset.campo.toLowerCase() });
+    }),
+  );
   document.querySelector('[data-rk-mas]').addEventListener('click', () => {
-    estado.visibles += POR_PAGINA;
+    estado.visibles += TANDA;
     pintar();
   });
-
-  const q = new URLSearchParams(location.search).get('q');
-  if (q) {
-    texto.value = q;
-    estado.texto = normalizar(q);
-  }
+  document.querySelector('[data-rk-limpiar]').addEventListener('click', () => {
+    texto.value = '';
+    Object.values(selectores).forEach((s) => (controles.querySelector(s).value = ''));
+    cambiar({ texto: '', dep: '', grupo: '', nivel: '' });
+    texto.focus();
+  });
+  texto.value = new URLSearchParams(location.search).get('q') ?? '';
+  estado.texto = normalizar(texto.value);
   pintar();
 }
 

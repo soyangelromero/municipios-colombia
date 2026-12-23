@@ -37,7 +37,7 @@ function tarjeta(x, i) {
     <p class="vp-card__n num" data-total>${num(x.total, 0)}</p>
     <p class="vp-card__q">${x.total === 1 ? 'pedido de vecinos' : 'pedidos de vecinos'}. El más pedido: <b>${esc(nombreDato(top).toLowerCase())}</b> (${num(topN, 0)}).</p>
     ${barras(x)}
-    <button type="button" class="vp-btn" data-sumar>Súmate al reclamo</button>
+    <button type="button" class="vp-btn" data-sumar>Súmate al pedido</button>
     <p class="vp-aviso" role="status"></p>
     ${htmlCompartir(urlDe(m), textoCompartir(x, m))}
   </li>`;
@@ -51,7 +51,7 @@ function fila(x, i) {
     <span class="vp-li__nm"><b><a href="${raiz}m/${m.slug}/" data-historia="${m.slug}">${esc(m.nombre)}</a></b>
       <small>${esc(deps[m.dep] ?? '')} · más pedido: ${esc(nombreDato(top).toLowerCase())}</small></span>
     <b class="vp-li__t num" data-total>${num(x.total, 0)}${x.hoy ? `<small>+${num(x.hoy, 0)} hoy</small>` : ''}</b>
-    <div class="vp-li__acc"><button type="button" class="vp-btn" data-sumar>Súmate al reclamo</button>${htmlCompartir(urlDe(m), textoCompartir(x, m))}</div>
+    <div class="vp-li__acc"><button type="button" class="vp-btn" data-sumar>Súmate al pedido</button>${htmlCompartir(urlDe(m), textoCompartir(x, m))}</div>
     <p class="vp-aviso" role="status"></p>
   </li>`;
 }
@@ -81,8 +81,8 @@ function cinta(reciente) {
   const m = reciente && muni.get(reciente.municipio);
   if (!caja || !m) return;
   const minutos = Math.max(0, Math.round((Date.now() - Date.parse(reciente.creado)) / 60000));
-  const cuando = minutos < 2 ? 'recién' : minutos < 60 ? `hace ${minutos} min` : minutos < 1440 ? `hace ${Math.round(minutos / 60)} h` : 'hace días';
-  caja.innerHTML = `<span class="vp-vivo" aria-hidden="true"></span><span>Alguien de <b>${esc(m.nombre)}</b> acaba de pedir ${esc(nombreDato(reciente.dato).toLowerCase())}</span> <small>${cuando}</small>`;
+  const cuando = minutos < 2 ? 'ahora mismo' : minutos < 60 ? `hace ${minutos} min` : minutos < 1440 ? `hace ${Math.round(minutos / 60)} h` : 'hace días';
+  caja.innerHTML = `<span class="vp-vivo" aria-hidden="true"></span><span>Último pedido: <b>${esc(m.nombre)}</b>, ${esc(nombreDato(reciente.dato).toLowerCase())}</span> <small>${cuando}</small>`;
   caja.hidden = false;
 }
 
@@ -103,7 +103,7 @@ async function sumarDesde(boton) {
     }
   } catch (error) {
     boton.disabled = false;
-    boton.textContent = 'Súmate al reclamo';
+    boton.textContent = 'Súmate al pedido';
     aviso.textContent = error.message;
   }
 }
@@ -115,7 +115,7 @@ function buscar(entrada) {
     lista.hidden = true;
     return;
   }
-  const hallados = [...muni.values()].filter((m) => normalizar(m.nombre).includes(q)).slice(0, 8);
+  const hallados = [...muni.values()].filter((m) => m.indice !== null && normalizar(m.nombre).includes(q)).slice(0, 8);
   lista.innerHTML = hallados
     .map((m) => `<li><a href="${raiz}m/${m.slug}/" data-historia="${m.slug}">${esc(m.nombre)} <small>${esc(deps[m.dep] ?? '')}</small></a></li>`)
     .join('');
